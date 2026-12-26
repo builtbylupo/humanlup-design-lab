@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Mirrell, perfumers in Savannah</title>
+    <meta
+      name="description"
+      content="Five eaux de parfum, mixed forty bottles at a time on Tannery Lane in Savannah. 50 ml $148, a set of all five $38."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&display=swap"
+    />
+
+    <script>
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        --breakpoint-sm: 40rem;
+        --breakpoint-lg: 64rem;
+
+        --spacing: 4px;
+
+        /* HUMANLUP: studio frame (overlay only on this page). */
+        --color-accent: #2b44c7;
+
+        /* BRAND: Mirrell. Bone ground, tar ink, five heart colors set by script. */
+        --color-bg: #ebe2d0;
+        --color-deep: #f4eee2;
+        --color-fg: #17130f;
+        --color-soft: #5c5144;
+        --color-line: #cdbfa6;
+        --color-tint: #e2d7c1;
+        --color-brand: #17130f;
+        --color-on-brand: #f4eee2;
+        --font-display: "Marcellus", "Hanken Grotesk", serif;
+        --font-body: "Hanken Grotesk", system-ui, sans-serif;
+        --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+        --text-caption: 12px;
+        --text-caption--line-height: 1.5;
+        --text-small: 14px;
+        --text-small--line-height: 1.5;
+        --text-body: 16px;
+        --text-body--line-height: 1.55;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead--line-height: 1.45;
+        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
+        --text-title--line-height: 1.25;
+        --text-title--letter-spacing: -0.01em;
+        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
+        --text-heading--line-height: 1.1;
+        --text-heading--letter-spacing: -0.01em;
+        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline--line-height: 1;
+        --text-headline--letter-spacing: -0.015em;
+        --text-display: clamp(44px, 8vw, 76px);
+        --text-display--line-height: 0.98;
+        --text-display--letter-spacing: -0.02em;
+        --text-poster: clamp(64px, 14vw, 184px);
+        --text-poster--line-height: 0.86;
+        --text-poster--letter-spacing: -0.03em;
+
+        --radius-xs: 2px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+
+        --shadow-control: 0 0 0 1px #17130f1a, 0 2px 3px 0 #17130f26, inset 0 1px 0 0 #ffffff33;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @layer base {
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+          --heart: #c8402a;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+          scroll-behavior: smooth;
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          background: var(--color-bg);
+          color: var(--color-fg);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3 {
+          font-family: var(--font-display);
+          font-weight: 400;
+          text-wrap: balance;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 2px solid var(--color-fg);
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-fg);
+          color: var(--color-bg);
+        }
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+        .hl-motion [data-reveal] {
+          opacity: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      }
+
+      @layer components {
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        .hl-sub {
+          display: grid;
+          grid-template-columns: subgrid;
+          column-gap: var(--gutter);
+        }
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 14%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+
+        /* The bloom: the page's one grid break. On phone and tablet it sits above the copy and runs off the
+           right edge; on desktop it fills the hero behind the copy and runs off the top and right. */
+        .bloom-stage {
+          position: relative;
+          width: 100vw;
+          margin-inline: calc(50% - 50vw);
+          height: min(108vw, 620px);
+        }
+        .bloom-stage canvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+        @media (min-width: 1024px) {
+          .hero {
+            position: relative;
+            min-height: max(720px, min(100svh, 940px));
+          }
+          .bloom-stage {
+            position: absolute;
+            inset: 0;
+            width: auto;
+            height: auto;
+            margin: 0;
+          }
+        }
+        .grain {
+          position: fixed;
+          inset: 0;
+          z-index: 60;
+          pointer-events: none;
+          opacity: 0.16;
+          mix-blend-mode: multiply;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          background-size: 240px 240px;
+        }
+
+        .pick {
+          border: 1px solid var(--color-line);
+          color: var(--color-fg);
+          background: color-mix(in oklch, var(--color-bg) 70%, transparent);
+          transition:
+            background-color 200ms var(--ease-out),
+            color 200ms var(--ease-out),
+            border-color 200ms var(--ease-out),
+            transform 140ms var(--ease-out);
+        }
+        .pick:hover {
+          border-color: var(--color-soft);
+          transform: translateY(-1px);
+        }
+        .pick[aria-pressed="true"] {
+          background: var(--color-fg);
+          color: var(--color-bg);
+          border-color: var(--color-fg);
+        }
+        .pick[aria-pressed="true"] .pick-no {
+          color: color-mix(in oklch, var(--color-bg) 70%, var(--color-fg));
+        }
+        .pick .dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 99px;
+          flex: none;
+          box-shadow: inset 0 0 0 1px #17130f40;
+        }
+        .note .swatch {
+          box-shadow: inset 0 0 0 1px #17130f26;
+        }
+
+        .stage-btn {
+          color: var(--color-soft);
+          transition:
+            background-color 200ms var(--ease-out),
+            color 200ms var(--ease-out);
+        }
+        .stage-btn:hover {
+          color: var(--color-fg);
+        }
+        .stage-btn[aria-pressed="true"] {
+          background: var(--color-tint);
+          color: var(--color-fg);
+          box-shadow: inset 0 0 0 1px var(--color-line);
+        }
+
+        .note {
+          transition: color 280ms var(--ease-out);
+        }
+        .note[data-on="false"] {
+          color: var(--color-soft);
+        }
+        .note .swatch {
+          transition:
+            transform 280ms var(--ease-spring),
+            opacity 280ms var(--ease-out);
+        }
+        .note[data-on="false"] .swatch {
+          opacity: 0.55;
+          transform: scale(0.8);
+        }
+
+        .field {
+          background: var(--color-deep);
+          border: 1px solid var(--color-line);
+          color: var(--color-fg);
+          border-radius: var(--radius-md);
+          transition: border-color 140ms var(--ease-out);
+        }
+        .field:hover {
+          border-color: var(--color-soft);
+        }
+        .field:focus-visible {
+          border-color: var(--color-fg);
+          outline-offset: 1px;
+        }
+        select.field {
+          appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b3a68f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 14px center;
+          padding-right: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a
+      href="#main"
+      class="hl-hit absolute left-4 top-4 z-50 -translate-y-24 rounded-md bg-fg px-4 py-3 text-small text-bg focus:translate-y-0"
+      >Skip to the scents</a
+    >
+
+    <header class="hl-grid relative z-20 items-center py-4">
+      <nav class="col-span-4 flex items-center justify-between gap-4 sm:col-span-8 lg:col-span-12" aria-label="Main">
+        <a href="#top" class="hl-hit inline-flex items-center font-display text-title tracking-[0.18em]">MIRRELL</a>
+        <div class="flex items-center gap-2 rounded-lg sm:gap-4 sm:bg-deep/90 sm:py-1 sm:pr-1 sm:pl-4 sm:shadow-control lg:gap-6 lg:pl-6">
+          <a href="#five" class="hl-hit hidden items-center text-small text-soft hover:text-fg sm:inline-flex">The five</a>
+          <a href="#skin" class="hl-hit hidden items-center text-small text-soft hover:text-fg sm:inline-flex">On skin</a>
+          <a href="#visit" class="hl-hit hidden items-center text-small text-soft hover:text-fg lg:inline-flex">Visit</a>
+          <a
+            href="#order"
+            class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 text-small font-medium text-on-brand shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
+          >
+            <i data-lucide="package" class="size-4" aria-hidden="true"></i>
+            Order a set
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero -mt-[76px] lg:pt-[76px]" aria-labelledby="hero-h">
+        <div class="bloom-stage" id="stage">
+          <canvas id="bloom" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="hl-grid relative z-10 pb-16 lg:pb-12 lg:pt-16">
+          <div class="col-span-4 sm:col-span-6 lg:col-span-5" data-reveal="0">
+            <h1 id="hero-h" class="text-display">One scent, for years.</h1>
+            <p class="mt-6 max-w-[34rem] text-lead text-soft">
+              Five eaux de parfum, mixed forty bottles at a time on Tannery Lane in Savannah. Most people leave with
+              one and come back for the same one.
+            </p>
+          </div>
+
+          <div class="col-span-4 mt-12 sm:col-span-8 lg:col-span-5 lg:col-start-1" data-reveal="1">
+            <p class="text-small text-soft" id="pick-label">Choose a scent</p>
+            <div class="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-labelledby="pick-label" id="picks"></div>
+          </div>
+
+          <div class="col-span-4 mt-8 sm:col-span-8 lg:col-span-5 lg:col-start-1" data-reveal="2" aria-live="polite" id="readout">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 class="text-heading" id="r-name">Hot Pavement</h2>
+              <p class="text-small text-soft"><span id="r-no">No. 1</span>, 50 ml $148</p>
+            </div>
+            <p class="mt-2 text-body text-soft" id="r-line">Rain coming off a hot street in July. Smoky at the end.</p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p class="text-small text-soft" id="stage-label">On skin</p>
+              <div class="inline-flex rounded-md border border-line p-1" role="group" aria-labelledby="stage-label" id="stages">
+                <button type="button" class="stage-btn hl-hit whitespace-nowrap rounded-sm px-3 text-small" data-stage="0" aria-pressed="false">First spray</button>
+                <button type="button" class="stage-btn hl-hit whitespace-nowrap rounded-sm px-3 text-small" data-stage="1" aria-pressed="true">An hour in</button>
+                <button type="button" class="stage-btn hl-hit whitespace-nowrap rounded-sm px-3 text-small" data-stage="2" aria-pressed="false">By evening</button>
+              </div>
+            </div>
+
+            <ol class="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-4" id="notes"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="five" class="hl-grid border-t border-line py-16 lg:py-24" aria-labelledby="five-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-4" data-reveal="0">
+          <h2 id="five-h" class="text-headline">The five</h2>
+          <p class="mt-4 max-w-[26rem] text-body text-soft">
+            We don't add a sixth. When one runs out of a good batch of iris or fig, it waits until the next one.
+          </p>
+        </div>
+        <ul class="hl-sub col-span-4 mt-10 sm:col-span-8 lg:col-span-12" id="rows"></ul>
+      </section>
+
+      <section id="skin" class="hl-grid border-t border-line py-16 lg:py-24" aria-labelledby="skin-h">
+        <h2 id="skin-h" class="col-span-4 text-headline sm:col-span-8 lg:col-span-6" data-reveal="0">
+          It changes as it dries. That's the part you keep.
+        </h2>
+        <div class="hl-sub col-span-4 mt-10 gap-y-10 sm:col-span-8 lg:col-span-12">
+          <article class="col-span-4 sm:col-span-4 lg:col-span-4 lg:border-l lg:border-line lg:pl-6" data-reveal="0">
+            <i data-lucide="sparkles" class="size-6 text-soft" aria-hidden="true"></i>
+            <h3 class="mt-4 text-title">First spray</h3>
+            <p class="mt-2 text-small text-soft">The top. Bright, loud and gone in fifteen minutes. Don't judge a scent here.</p>
+          </article>
+          <article class="col-span-4 sm:col-span-4 lg:col-span-4 lg:border-l lg:border-line lg:pl-6" data-reveal="1">
+            <i data-lucide="sun" class="size-6 text-soft" aria-hidden="true"></i>
+            <h3 class="mt-4 text-title">An hour in</h3>
+            <p class="mt-2 text-small text-soft">The heart. This is what people notice when you lean in, from lunch until about five.</p>
+          </article>
+          <article class="col-span-4 sm:col-span-4 lg:col-span-4 lg:border-l lg:border-line lg:pl-6" data-reveal="2">
+            <i data-lucide="moon" class="size-6 text-soft" aria-hidden="true"></i>
+            <h3 class="mt-4 text-title">By evening</h3>
+            <p class="mt-2 text-small text-soft">The base. Close to the skin, and still on your scarf the next morning.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="order" class="hl-grid border-t border-line py-16 lg:py-24" aria-labelledby="order-h">
+        <h2 id="order-h" class="col-span-4 text-headline sm:col-span-8 lg:col-span-5" data-reveal="0">Two ways in.</h2>
+        <div class="hl-sub col-span-4 mt-10 gap-y-4 sm:col-span-8 lg:col-span-12">
+          <article class="col-span-4 rounded-lg border border-line bg-tint p-6 sm:col-span-4 lg:col-span-5 lg:p-8" data-reveal="0">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-heading">Discovery set</h3>
+              <p class="font-display text-heading">$38</p>
+            </div>
+            <ul class="mt-6 space-y-3 text-small text-soft">
+              <li class="flex gap-3"><i data-lucide="droplets" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>All five, 2 ml each. About ten wears of every one.</li>
+              <li class="flex gap-3"><i data-lucide="receipt" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>The $38 comes off your first bottle within 60 days.</li>
+              <li class="flex gap-3"><i data-lucide="mail" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>Fits a letterbox. Ships free in the US.</li>
+            </ul>
+          </article>
+          <article class="col-span-4 rounded-lg border border-line p-6 sm:col-span-4 lg:col-span-5 lg:col-start-7 lg:p-8" data-reveal="1">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-heading">Bottle</h3>
+              <p class="font-display text-heading">$148</p>
+            </div>
+            <ul class="mt-6 space-y-3 text-small text-soft">
+              <li class="flex gap-3"><i data-lucide="flask-conical" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>50 ml eau de parfum. Lasts most people a year.</li>
+              <li class="flex gap-3"><i data-lucide="refresh-cw" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>Bring it back empty and we refill it for $96.</li>
+              <li class="flex gap-3"><i data-lucide="hash" class="mt-0.5 size-4 flex-none" aria-hidden="true"></i>Every bottle carries its batch number in pencil.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="visit" class="hl-grid border-t border-line py-16 lg:py-24" aria-labelledby="visit-h">
+        <div class="col-span-4 sm:col-span-8 lg:col-span-5" data-reveal="0">
+          <h2 id="visit-h" class="text-headline">Bring a scarf you wear often.</h2>
+          <p class="mt-4 max-w-[28rem] text-body text-soft">
+            We test on cloth, not paper. You'll smell the base on the walk home, which is the point.
+          </p>
+          <ul class="mt-8 space-y-4 text-body">
+            <li class="flex gap-3"><i data-lucide="map-pin" class="mt-1 size-5 flex-none text-soft" aria-hidden="true"></i>14 Tannery Lane, Savannah, Georgia</li>
+            <li class="flex gap-3"><i data-lucide="clock" class="mt-1 size-5 flex-none text-soft" aria-hidden="true"></i>Thursday to Sunday, 11 to 6</li>
+            <li class="flex items-center gap-3"><i data-lucide="phone" class="size-5 flex-none text-soft" aria-hidden="true"></i><a class="hl-hit -my-3 inline-flex items-center underline-offset-4 hover:underline" href="tel:+19125550187">(912) 555-0187</a></li>
+          </ul>
+        </div>
+
+        <form class="col-span-4 mt-12 rounded-lg border border-line bg-deep p-6 sm:col-span-8 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:p-8" id="hold" novalidate data-reveal="1">
+          <h3 class="text-title">Hold one for pickup</h3>
+          <p class="mt-1 text-small text-soft">Held for a week. You pay at the counter.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-2 text-small text-soft">Scent
+              <select class="field hl-hit px-4 text-body" id="f-scent"></select>
+            </label>
+            <label class="grid gap-2 text-small text-soft">Size
+              <select class="field hl-hit px-4 text-body" id="f-size">
+                <option value="set">Discovery set, $38</option>
+                <option value="bottle">Bottle 50 ml, $148</option>
+              </select>
+            </label>
+            <label class="grid gap-2 text-small text-soft sm:col-span-2">Name
+              <input class="field hl-hit px-4 text-body" id="f-name" autocomplete="name" required />
+            </label>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-medium text-on-brand shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
+            >
+              <i data-lucide="bookmark" class="size-4" aria-hidden="true"></i>
+              Hold it
+            </button>
+            <p class="text-small text-soft" id="f-out" role="status"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="hl-grid border-t border-line py-8">
+      <a href="https://humanlup.com" class="hl-hit col-span-4 inline-flex items-center text-caption text-soft hover:text-fg">Built by Lupo</a>
+    </footer>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        // ---------- Studio frame: G overlay and reveals ----------
+        const root = document.documentElement;
+        const mq = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduce = mq.matches;
+        const overlay = document.querySelector(".hl-overlay");
+        const HL = (window.HL = {
+          get reduce() {
+            return reduce;
+          },
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+
+        // ---------- The five ----------
+        const SCENTS = [
+          {
+            no: 1, name: "Hot Pavement", line: "Rain coming off a hot street in July. Smoky at the end.",
+            notes: [["bergamot", "#e2c46a"], ["red poppy", "#d2462c"], ["birch tar", "#9a6440"]],
+            shape: { petals: 5, depth: 0.3, ruffle: 0.06, freq: 13, wobble: 0.07, seed: 1, rot: 14 },
+          },
+          {
+            no: 2, name: "Fig Shade", line: "A fig leaf crushed in your hand, in the shade of the tree.",
+            notes: [["fig leaf", "#93b552"], ["fig milk", "#ddd2b0"], ["cedar", "#b07f50"]],
+            shape: { petals: 6, depth: 0.22, ruffle: 0.035, freq: 10, wobble: 0.06, seed: 7, rot: -8 },
+          },
+          {
+            no: 3, name: "Late Orchard", line: "Quince on the sill in October. Moss on the north side of the wall.",
+            notes: [["quince", "#e6be4c"], ["apricot skin", "#e88c4c"], ["oakmoss", "#8b9a52"]],
+            shape: { petals: 5, depth: 0.38, ruffle: 0.085, freq: 16, wobble: 0.08, seed: 13, rot: 38 },
+          },
+          {
+            no: 4, name: "Cold Iron", line: "A garden gate in January. Clean, a little powdery.",
+            notes: [["juniper", "#8fb8ac"], ["iris", "#a9b6e0"], ["ambrette", "#d8c9ae"]],
+            shape: { petals: 4, depth: 0.32, ruffle: 0.025, freq: 8, wobble: 0.05, seed: 19, rot: -24 },
+          },
+          {
+            no: 5, name: "Ember Wool", line: "A wool coat that stood too close to the fire. Warm all evening.",
+            notes: [["pink pepper", "#ec8496"], ["saffron", "#f0962f"], ["sandalwood", "#cf9f6e"]],
+            shape: { petals: 7, depth: 0.2, ruffle: 0.05, freq: 18, wobble: 0.06, seed: 31, rot: 6 },
+          },
+        ];
+        const STAGES = [
+          { ruffle: 1.3, depth: 1.08, scale: 1, heart: 0.19 },
+          { ruffle: 0.75, depth: 0.9, scale: 0.97, heart: 0.235 },
+          { ruffle: 0.3, depth: 0.68, scale: 0.93, heart: 0.28 },
+        ];
+
+        // ---------- Noise: compact 2D simplex, seeded ----------
+        const perm = new Uint8Array(512);
+        {
+          const p = Array.from({ length: 256 }, (_, i) => i);
+          let s = 42;
+          for (let i = 255; i > 0; i--) {
+            s = (s * 16807) % 2147483647;
+            const j = s % (i + 1);
+            [p[i], p[j]] = [p[j], p[i]];
+          }
+          for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+        }
+        const G3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[1,0],[-1,0],[0,1],[0,-1],[0,1],[0,-1]];
+        const F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+        function noise(x, y) {
+          const s = (x + y) * F2, i = Math.floor(x + s), j = Math.floor(y + s);
+          const t = (i + j) * G2, x0 = x - (i - t), y0 = y - (j - t);
+          const i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1;
+          const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2, x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+          const ii = i & 255, jj = j & 255;
+          let n = 0, q, g;
+          q = 0.5 - x0 * x0 - y0 * y0;
+          if (q > 0) { g = G3[perm[ii + perm[jj]] % 12]; q *= q; n += q * q * (g[0] * x0 + g[1] * y0); }
+          q = 0.5 - x1 * x1 - y1 * y1;
+          if (q > 0) { g = G3[perm[ii + i1 + perm[jj + j1]] % 12]; q *= q; n += q * q * (g[0] * x1 + g[1] * y1); }
+          q = 0.5 - x2 * x2 - y2 * y2;
+          if (q > 0) { g = G3[perm[ii + 1 + perm[jj + 1]] % 12]; q *= q; n += q * q * (g[0] * x2 + g[1] * y2); }
+          return 70 * n;
+        }
+
+        // ---------- The bloom outline: radius at each angle, as a multiple of the base radius ----------
+        const STEPS = 360;
+        function outline(o) {
+          const r = new Float32Array(STEPS);
+          for (let k = 0; k < STEPS; k++) {
+            const th = (k / STEPS) * Math.PI * 2 + (o.rot * Math.PI) / 180;
+            const lobe = Math.pow(Math.abs(Math.cos((o.petals * th) / 2)), 0.6);
+            let v = 1 - o.depth + o.depth * lobe;
+            const idx = Math.floor((((th / (Math.PI * 2)) % 1) + 1) % 1 * o.petals);
+            v *= 1 + noise(idx * 10 + o.seed, o.seed * 3) * 0.07;
+            const c = Math.cos(th), s = Math.sin(th);
+            v += noise(c * 3.6 + o.seed * 7, s * 3.6 + o.seed * 7) * o.wobble;
+            v += noise(c * o.freq + o.seed * 13, s * o.freq + o.seed * 13) * o.ruffle;
+            v += noise(c * o.freq * 2.5 + o.seed * 19, s * o.freq * 2.5 + o.seed * 19) * o.ruffle * 0.5 * lobe;
+            r[k] = v;
+          }
+          return r;
+        }
+
+        // A full drawable state for one scent at one stage: four outlines, creases, stamens, heart color.
+        function stateFor(i, stage, bud = false) {
+          const sc = SCENTS[i], sh = sc.shape, st = STAGES[stage];
+          const shape = bud
+            ? { ...sh, depth: 0.04, ruffle: 0.02, wobble: 0.02 }
+            : { ...sh, depth: sh.depth * st.depth, ruffle: sh.ruffle * st.ruffle };
+          const heartR = st.heart;
+          const creases = [];
+          for (let p = 0; p < sh.petals; p++) {
+            const a = (sh.rot * Math.PI) / 180 + (p / sh.petals) * Math.PI * 2 + Math.PI / sh.petals;
+            creases.push([a, 0.62 + noise(p * 5 + sh.seed, sh.seed) * 0.12, noise(p * 3 + sh.seed, sh.seed * 2) * 0.14]);
+          }
+          const stamens = [];
+          const n = 7 + (sh.seed % 3);
+          for (let p = 0; p < n; p++) stamens.push([(p / n) * Math.PI * 2 + sh.seed, 0.58 + noise(p + sh.seed, sh.seed) * 0.14]);
+          return {
+            body: outline(shape),
+            under: outline({ ...shape, rot: shape.rot + 2.5, ruffle: shape.ruffle * 0.8 }),
+            heart: outline({ petals: 8, depth: 0.08, ruffle: 0.06, freq: 10, wobble: 0.05, seed: sh.seed + 50, rot: sh.rot + 30 }),
+            core: outline({ petals: 6, depth: 0.05, ruffle: 0.04, freq: 8, wobble: 0.04, seed: sh.seed + 80, rot: sh.rot - 15 }),
+            scale: bud ? 0.16 : st.scale,
+            heartR: bud ? 0.1 : heartR,
+            color: hex(sc.notes[stage][1]),
+            creases,
+            stamens,
+            alpha: bud ? 0 : 1,
+          };
+        }
+        function hex(h) {
+          const n = parseInt(h.slice(1), 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+        const lerp = (a, b, t) => a + (b - a) * t;
+        function mix(A, B, t) {
+          const tc = Math.min(1, Math.max(0, t));
+          const arr = (a, b) => {
+            const o = new Float32Array(STEPS);
+            for (let k = 0; k < STEPS; k++) o[k] = lerp(a[k], b[k], t);
+            return o;
+          };
+          return {
+            body: arr(A.body, B.body),
+            under: arr(A.under, B.under),
+            heart: arr(A.heart, B.heart),
+            core: arr(A.core, B.core),
+            scale: lerp(A.scale, B.scale, t),
+            heartR: lerp(A.heartR, B.heartR, t),
+            color: A.color.map((c, k) => Math.round(lerp(c, B.color[k], tc))),
+            fade: [A, B],
+            tc,
+          };
+        }
+
+        // ---------- Drawing ----------
+        function pathFrom(ctx, r, cx, cy, R) {
+          ctx.beginPath();
+          const pt = (k) => {
+            const th = (k / STEPS) * Math.PI * 2;
+            const v = r[((k % STEPS) + STEPS) % STEPS] * R;
+            return [cx + v * Math.cos(th), cy + v * Math.sin(th)];
+          };
+          let [x, y] = pt(0);
+          ctx.moveTo(x, y);
+          for (let k = 0; k < STEPS; k++) {
+            const p0 = pt(k - 1), p1 = pt(k), p2 = pt(k + 1), p3 = pt(k + 2);
+            ctx.bezierCurveTo(
+              p1[0] + (p2[0] - p0[0]) * 0.3, p1[1] + (p2[1] - p0[1]) * 0.3,
+              p2[0] - (p3[0] - p1[0]) * 0.3, p2[1] - (p3[1] - p1[1]) * 0.3,
+              p2[0], p2[1]
+            );
+          }
+          ctx.closePath();
+        }
+
+        function drawDetails(ctx, S, cx, cy, R, a) {
+          if (a <= 0.01) return;
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(1, R * 0.006);
+          ctx.strokeStyle = "rgba(214, 178, 110, 0.13)";
+          for (const [ang, len, bend] of S.creases) {
+            const r0 = R * 0.2, r1 = R * len;
+            ctx.beginPath();
+            ctx.moveTo(cx + r0 * Math.cos(ang), cy + r0 * Math.sin(ang));
+            ctx.quadraticCurveTo(
+              cx + r1 * 0.6 * Math.cos(ang + bend), cy + r1 * 0.6 * Math.sin(ang + bend),
+              cx + r1 * Math.cos(ang), cy + r1 * Math.sin(ang)
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function draw(ctx, S, cx, cy, R, opts = {}) {
+          const base = opts.alpha ?? 1;
+          ctx.save();
+          ctx.globalAlpha = base;
+          const RR = R * S.scale;
+          // Warm underside, a touch larger.
+          ctx.save();
+          ctx.shadowColor = "rgba(40, 28, 18, 0.28)";
+          ctx.shadowBlur = RR * 0.12;
+          ctx.shadowOffsetY = RR * 0.03;
+          pathFrom(ctx, S.under, cx, cy, RR * 1.035);
+          ctx.fillStyle = "#3b2c20";
+          ctx.fill();
+          ctx.restore();
+          // Body.
+          pathFrom(ctx, S.body, cx, cy, RR);
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, RR);
+          g.addColorStop(0, "#241d17");
+          g.addColorStop(0.55, "#120e0b");
+          g.addColorStop(1, "#0a0806");
+          ctx.fillStyle = g;
+          ctx.fill();
+          // Creases and stamens cross-fade between the two shapes during a morph.
+          if (S.fade) {
+            drawDetails(ctx, S.fade[0], cx, cy, RR, (1 - S.tc) * (S.fade[0].alpha ?? 1));
+            drawDetails(ctx, S.fade[1], cx, cy, RR, S.tc * (S.fade[1].alpha ?? 1));
+          } else drawDetails(ctx, S, cx, cy, RR, S.alpha ?? 1);
+          // Heart.
+          const hr = RR * S.heartR;
+          const [r, gg, b] = S.color;
+          pathFrom(ctx, S.heart, cx, cy, hr);
+          const hg = ctx.createRadialGradient(cx, cy, hr * 0.25, cx, cy, hr);
+          hg.addColorStop(0, `rgb(${r},${gg},${b})`);
+          hg.addColorStop(0.62, `rgb(${r},${gg},${b})`);
+          hg.addColorStop(1, `rgb(${Math.round(r * 0.6)},${Math.round(gg * 0.6)},${Math.round(b * 0.6)})`);
+          ctx.fillStyle = hg;
+          ctx.fill();
+          pathFrom(ctx, S.core, cx, cy, hr * 0.45);
+          ctx.fillStyle = "#0a0806";
+          ctx.fill();
+          // Stamens.
+          const st = S.fade ? (S.tc < 0.5 ? S.fade[0] : S.fade[1]) : S;
+          ctx.fillStyle = "rgba(226, 196, 130, 0.42)";
+          for (const [ang, d] of st.stamens) {
+            ctx.beginPath();
+            ctx.arc(cx + hr * d * Math.cos(ang), cy + hr * d * Math.sin(ang), Math.max(1, RR * 0.011), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // ---------- Hero stage ----------
+        const canvas = document.getElementById("bloom");
+        const ctx = canvas.getContext("2d");
+        const stageEl = document.getElementById("stage");
+        let W = 0, H = 0, dpr = 1;
+        function geometry() {
+          if (W >= 1024) {
+            const R = Math.min(H * 0.5, W * 0.3);
+            return { cx: W * 0.735, cy: H * 0.5, R };
+          }
+          if (W >= 640) return { cx: W * 0.66, cy: H * 0.5, R: Math.min(H * 0.58, W * 0.46) };
+          return { cx: W * 0.62, cy: H * 0.5, R: Math.min(W * 0.44, H * 0.42) };
+        }
+        function size() {
+          const box = stageEl.getBoundingClientRect();
+          W = Math.round(box.width);
+          H = Math.round(box.height);
+          dpr = Math.min(2, devicePixelRatio || 1);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+        }
+        let shown = null;
+        function paint(S) {
+          shown = S;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          const { cx, cy, R } = geometry();
+          draw(ctx, S, cx, cy, R);
+        }
+
+        // Spring: overshoots about 9 percent near the middle, lands exactly on 1 at the end.
+        const spring = (t) => (t >= 1 ? 1 : 1 - Math.pow(1 - t, 4) * Math.cos(t * 2.2 * Math.PI));
+        let anim = null;
+        function morphTo(B, dur = 1600) {
+          if (anim) cancelAnimationFrame(anim.raf);
+          const A = shown || B;
+          if (reduce || A === B) {
+            anim = null;
+            paint(B);
+            return;
+          }
+          const t0 = performance.now();
+          const tick = (now) => {
+            const t = Math.min(1, (now - t0) / dur);
+            paint(t >= 1 ? B : mix(A, B, spring(t)));
+            if (t < 1) anim.raf = requestAnimationFrame(tick);
+            else anim = null;
+          };
+          anim = { raf: requestAnimationFrame(tick) };
+        }
+
+        // ---------- State and controls ----------
+        let cur = 0, stage = 1;
+        const cache = new Map();
+        const get = (i, s) => {
+          const k = i + ":" + s;
+          if (!cache.has(k)) cache.set(k, stateFor(i, s));
+          return cache.get(k);
+        };
+
+        const picks = document.getElementById("picks");
+        SCENTS.forEach((sc, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md px-3 text-small";
+          b.dataset.i = i;
+          b.setAttribute("aria-pressed", i === cur ? "true" : "false");
+          b.innerHTML = `<span class="dot" style="background:${sc.notes[1][1]}"></span><span class="pick-no text-soft">${sc.no}</span><span>${sc.name}</span>`;
+          b.setAttribute("aria-label", `No. ${sc.no}, ${sc.name}`);
+          picks.append(b);
+        });
+        picks.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-i]");
+          if (b) choose(Number(b.dataset.i));
+        });
+        const stages = document.getElementById("stages");
+        stages.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-stage]");
+          if (!b) return;
+          stage = Number(b.dataset.stage);
+          update();
+        });
+
+        const notesEl = document.getElementById("notes");
+        const LABELS = ["Opens on", "Turns to", "Ends on"];
+        function renderNotes() {
+          const sc = SCENTS[cur];
+          notesEl.innerHTML = sc.notes
+            .map(
+              ([n, c], k) =>
+                `<li class="note" data-on="${k === stage}"><span class="swatch block h-1 w-8 rounded-xs" style="background:${c}"></span><span class="mt-3 block text-caption text-soft">${LABELS[k]}</span><span class="block text-small">${n}</span></li>`
+            )
+            .join("");
+        }
+
+        function update() {
+          const sc = SCENTS[cur];
+          document.getElementById("r-name").textContent = sc.name;
+          document.getElementById("r-no").textContent = `No. ${sc.no}`;
+          document.getElementById("r-line").textContent = sc.line;
+          root.style.setProperty("--heart", sc.notes[stage][1]);
+          picks.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.i) === cur ? "true" : "false"));
+          stages.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.stage) === stage ? "true" : "false"));
+          renderNotes();
+          morphTo(get(cur, stage));
+        }
+        function choose(i, opts = {}) {
+          if (i === cur && !opts.force) return;
+          cur = i;
+          update();
+          if (document.getElementById("f-scent")) document.getElementById("f-scent").value = String(i);
+        }
+        window.Mirrell = { choose, setStage: (s) => ((stage = s), update()), state: () => ({ cur, stage }) };
+
+        // ---------- The five: small blooms ----------
+        const rows = document.getElementById("rows");
+        SCENTS.forEach((sc, i) => {
+          const li = document.createElement("li");
+          li.className = "hl-sub col-span-4 items-center gap-y-3 border-t border-line py-6 sm:col-span-8 lg:col-span-12";
+          li.setAttribute("data-reveal", String(i % 3));
+          li.innerHTML = `
+            <canvas class="col-span-1 aspect-square w-full max-w-[96px]" width="192" height="192" aria-hidden="true" data-mini="${i}"></canvas>
+            <div class="col-span-3 sm:col-span-3 lg:col-span-3">
+              <p class="text-caption text-soft">No. ${sc.no}</p>
+              <h3 class="text-title font-display">${sc.name}</h3>
+            </div>
+            <p class="col-span-4 text-small text-soft sm:col-span-4 lg:col-span-5">${sc.line} ${cap(sc.notes[0][0])}, ${sc.notes[1][0]}, ${sc.notes[2][0]}.</p>
+            <div class="col-span-4 flex items-center gap-4 sm:col-span-8 lg:col-span-3 lg:justify-end">
+              <span class="text-small text-soft">$148</span>
+              <a href="#top" data-wear="${i}" class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-line px-4 text-small hover:border-soft">
+                See its shape <i data-lucide="arrow-up" class="size-4" aria-hidden="true"></i>
+              </a>
+            </div>`;
+          rows.append(li);
+        });
+        function cap(s) {
+          return s[0].toUpperCase() + s.slice(1);
+        }
+        rows.addEventListener("click", (e) => {
+          const a = e.target.closest("[data-wear]");
+          if (!a) return;
+          choose(Number(a.dataset.wear));
+        });
+        function paintMinis() {
+          rows.querySelectorAll("canvas[data-mini]").forEach((c) => {
+            const i = Number(c.dataset.mini);
+            const x = c.getContext("2d");
+            x.setTransform(1, 0, 0, 1, 0, 0);
+            x.clearRect(0, 0, 192, 192);
+            draw(x, get(i, 1), 96, 96, 78);
+          });
+        }
+
+        // ---------- Hold form ----------
+        const fScent = document.getElementById("f-scent");
+        fScent.innerHTML = SCENTS.map((s, i) => `<option value="${i}">No. ${s.no}, ${s.name}</option>`).join("");
+        document.getElementById("hold").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("f-name").value.trim();
+          const out = document.getElementById("f-out");
+          if (!name) {
+            out.textContent = "Add a name so we know whose it is.";
+            document.getElementById("f-name").focus();
+            return;
+          }
+          const s = SCENTS[Number(fScent.value)];
+          const size = document.getElementById("f-size").value === "set" ? "the discovery set" : `a bottle of ${s.name}`;
+          const first = name.split(/\s+/)[0];
+          out.textContent = `Thanks, ${first}. ${cap(size)} is under your name until next Thursday.`;
+        });
+
+        // ---------- Start ----------
+        size();
+        paintMinis();
+        renderNotes();
+        const first = get(0, stage);
+        if (reduce) paint(first);
+        else {
+          paint(stateFor(0, stage, true));
+          setTimeout(() => morphTo(first, 1900), 250);
+        }
+        new ResizeObserver(() => {
+          size();
+          if (anim) return;
+          if (shown) paint(shown);
+        }).observe(stageEl);
+        mq.addEventListener("change", (e) => {
+          reduce = e.matches;
+          if (reduce && anim) {
+            cancelAnimationFrame(anim.raf);
+            anim = null;
+            paint(get(cur, stage));
+          }
+        });
+
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+
+        if (window.Motion && !reduce) {
+          root.classList.add("hl-motion");
+          Motion.inView(
+            "[data-reveal]",
+            (el) => {
+              Motion.animate(
+                el,
+                { opacity: [0, 1], y: [16, 0] },
+                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
+              );
+            },
+            { amount: 0.15 }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
