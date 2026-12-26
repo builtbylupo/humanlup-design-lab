@@ -694,6 +694,10 @@
             scale: lerp(A.scale, B.scale, t),
             heartR: lerp(A.heartR, B.heartR, t),
             color: A.color.map((c, k) => Math.round(lerp(c, B.color[k], tc))),
+            // A blend carries the details of its nearer end, so a new morph can start from it.
+            creases: (tc < 0.5 ? A : B).creases,
+            stamens: (tc < 0.5 ? A : B).stamens,
+            alpha: lerp(A.alpha ?? 1, B.alpha ?? 1, tc),
             fade: [A, B],
             tc,
           };
@@ -826,7 +830,8 @@
         let anim = null;
         function morphTo(B, dur = 1600) {
           if (anim) cancelAnimationFrame(anim.raf);
-          const A = shown || B;
+          // Starting mid-morph: begin from what is on screen, without its cross-fade.
+          const A = shown && shown.fade ? { ...shown, fade: null } : shown || B;
           if (reduce || A === B) {
             anim = null;
             paint(B);
