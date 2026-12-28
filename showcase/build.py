@@ -40,7 +40,7 @@ PIECES = [  # folder, title, ground, ink, title color, caption
  ("labs/49-transom","Transom","#ff72b6","#24000f","#5c0034","Drag the sun across the wall. Same paint, all day long."),
  ("labs/50-pewter-street","Pewter Street","#c6cdd8","#160a2e","#c4002a","Pull a shot. Sour pours yellow, sweet pours cherry, bitter pours violet."),
  ("labs/51-pomelo-row","Pomelo Row","#ddeb8a","#06291a","#0c6b3c","Drag through the year. The closer to its peak, the bigger the block."),
- ("labs/52-poorwill","Poorwill","#003f45","#ffffff","#fff06a","One night on a sleeper train. Scroll from the platform to sunrise."),
+ ("labs/52-poorwill","Poorwill","#00524f","#ffffff","#fff27a","One night on a sleeper train. Scroll from the platform to sunrise."),
  ("labs/53-mirrell","Mirrell","#b391ff","#0b0a10","#3a1596","Pick a scent and it floods the whole room."),
 ]
 def lum(h):
