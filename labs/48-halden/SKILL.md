@@ -49,15 +49,15 @@ description: Make a headline that rings like a sound in a hard room, with echo g
 - Ink is the better of a very pale and a very dark tint of the same hue.
 - The second and third tones step away from the ink, so hanging panels never costs contrast. A yellow is too bright to go lighter, so it steps down and leans green, which keeps it from turning mustard.
 - Everything on the page reads those five tokens. The six felts themselves always keep their own ground and ink.
-- **The unroll:** `document.startViewTransition` holds a picture of the old room. The new one is revealed with `clip-path: inset(0 0 100% 0)` to `inset(0)`, and a felt roll with its own `view-transition-name` rides the edge and gets thinner as it goes. Text and buttons change exactly at the roll. No View Transitions, or reduced motion: the color changes at once.
+- **The unroll:** `document.startViewTransition` holds a picture of the old room. The new one is revealed with `clip-path: inset(0 0 100% 0)` to `inset(0)`, and a felt roll with its own `view-transition-name` rides the edge and gets thinner as it goes. Animate one registered number (`--down`) on `::view-transition` and work out both the clip and the roll from it. Two separate animations drift apart on big screens and the old color shows between them. Text and buttons change exactly at the roll. No View Transitions, or reduced motion: the color changes at once.
 - **The nap:** one 840 px canvas tile of 26,000 short fibers, half white, half black, at 2 to 9 percent, drawn past the edges so it repeats without a seam. The same tile sits on every color.
 
 ## The rest of the page
 
-- Every panel is 1 by 2, the true shape. On a desk, margin, gutter and gap are all 20 px, so a hung panel is exactly two of the twelve columns.
+- Every panel is 1 by 2, the true shape. On a desk, margin, gutter and gap are all 20 px, so a hung panel is exactly two of the twelve columns. Below 1024 px the six hang sideways, two by three, one row behind each line of the headline. Nothing hangs behind the small text.
 - Felts: six full-height fields. The one on the walls grows and its name spreads along the width axis.
 - Prices: one panel beside six at the same scale, with $189 on the one and $1,040 across the six.
-- Rooms: three floor plans at one scale with a mark for each panel, and echo bars where length is time.
+- Rooms: three floor plans at one scale with a mark for each panel (6, 4 and 26), and echo bars where length is time. All three end under half a second, the line the copy draws.
 
 ## Rules
 
