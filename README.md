@@ -71,6 +71,7 @@ For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and
 | 48 | Halden | Felt panels for rooms that echo. The headline rings until you hang six. |
 | 49 | Transom | Describe the room and it mixes one paint, then rolls it on the wall. |
 | 50 | Pewter Street | Pull a shot and the espresso pours down the page. |
+| 51 | Pomelo Row | Drag through the year. Each name gets heavier as it comes into season. |
 
 The numbers skip on purpose. 01 and 22 are private, and 32 to 47 are not in this repo.
 

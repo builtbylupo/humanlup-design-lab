@@ -39,6 +39,7 @@ PIECES = [  # folder, title, ground, ink, title color, caption
  ("labs/48-halden","Halden","#ebe7df","#1f1e1c","#7a3420","Felt panels for rooms that echo. The headline rings until you hang six."),
  ("labs/49-transom","Transom","#f3efe7","#1d1b18","#a8401c","Describe the room and it mixes one paint, then rolls it on the wall."),
  ("labs/50-pewter-street","Pewter Street","#efe5d6","#21150e","#9c4a1c","Pull a shot and the espresso pours down the page."),
+ ("labs/51-pomelo-row","Pomelo Row","#f4ecdf","#201c17","#1f5a3a","Drag through the year. Each name gets heavier as it comes into season."),
 ]
 def lum(h):
     h=h.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
