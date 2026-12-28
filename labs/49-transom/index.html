@@ -631,7 +631,7 @@
         <div class="hl-grid justify-items-center py-16 text-center lg:py-28">
           <h2 id="how-h" class="tight max-w-[14ch] text-headline">We read the room, not a fan deck.</h2>
           <p class="mt-6 max-w-[46ch] text-lead">
-            Every mix starts from the same clear blue. Then your words move it, the quietest one first. This is what yours did.
+            Every mix starts from the same clear blue. Then your words move it, the quietest one first. <span id="did">This is what yours did.</span>
           </p>
         </div>
         <ol id="steps"></ol>
@@ -846,6 +846,9 @@
             C = Math.max(C, c.C * 0.96);
             h = c.h + clamp(h - c.h, -3, 1);
           }
+          // Low sun can push a pink or a yellow toward orange. Stop at the edge of it.
+          if (h > 24 && h < 100 && h < Math.max(94, c.h - 3)) (h = c.h > 60 && c.h < 200 ? 101 : 20);
+          if (c.C < 0.09 && h > 20 && h < 115) C = Math.min(C, 0.006); // near-white in low sun stays white, not cream
           return linOf(L, C, h);
         };
         const GLOSS = { Flat: 0, Eggshell: 0.03, Satin: 0.07 };
@@ -870,24 +873,26 @@
           { re: /\bwalnut\b|\bmahogany\b/, h: 165, w: 0.9, L: -0.05, why: "Walnut is dark and red, so we put green next to it." },
           { re: /\bpine\b|\bbirch\b|\bmaple\b/, h: 235, w: 0.8, L: 0.03, why: "Pale yellow wood, so a clear blue behind it." },
           { re: /\bbricks?\b/, h: 158, w: 1, C: 0.02, why: "Brick is already red, so the wall goes green." },
-          { re: /\bterracotta\b|\bclay\b|\bsaltillo\b|\brust\b/, h: 3, w: 1.7, L: -0.03, C: 0.06, why: "Terracotta is already orange, so the wall goes pink beside it." },
-          { re: /\bbrown\b|\btan\b|\bbeige\b|\btaupe\b/, h: 256, w: 0.9, C: 0.02, why: "There is enough brown in here, so we went blue." },
+          { re: /\bterracotta\b|\bclay\b|\bsaltillo\b/, h: 3, w: 1.7, L: -0.03, C: 0.06, why: "Terracotta is already orange, so the wall goes pink beside it." },
+          { re: /\bbrown\b|\btan\b|\bbeige\b|\btaupe\b|\bkhaki\b|\bcamel\b/, h: 256, w: 0.9, C: 0.02, why: "There is enough brown in here, so we went blue." },
           { re: /\bconcrete\b|\bcement\b|\bsteel\b/, h: 103, w: 0.9, C: 0.03, why: "Concrete is grey enough, so we gave it yellow." },
           { re: /\btiles?\b|\bmarble\b|\bporcelain\b/, h: 200, w: 0.6, L: 0.03, why: "Hard white surfaces, so a clean aqua." },
-          { re: /\bbrass\b|\bgold\b|\bcopper\b/, h: 303, w: 0.9, why: "Brass glows against violet, so we went there." },
+          { re: /\bbrass\b|\bgold\b|\bcopper\b/, h: 303, w: 0.9, why: "Warm metal glows against violet, so we went there." },
           { re: /\blinen\b|\bcotton\b|\bwool\b/, L: 0.07, C: -0.05, why: "Soft fabrics, so we kept it light and quiet." },
-          { re: /\bvelvet\b|\bleather\b/, h: 348, w: 0.9, L: -0.08, C: 0.04, why: "Velvet can stand next to a rich color, so it gets one." },
+          { re: /\bleather\b/, h: 215, w: 0.9, C: 0.01, why: "Leather is warm and brown, so the wall goes cool behind it." },
+          { re: /\bwood(en)?\b(?! ?stove)|\btimber\b|\bteak\b|\bcedar\b/, h: 262, w: 0.8, why: "Wood is the orange in the room, so the wall goes blue." },
+          { re: /\bvelvet\b/, h: 348, w: 0.9, L: -0.08, C: 0.04, why: "Velvet can stand next to a rich color, so it gets one." },
           { re: /\bbooks?\b|\bshelves\b|\blibrary\b/, h: 158, w: 0.6, L: -0.04, why: "Books bring every color, so one steady green behind them." },
           { re: /\bplants?\b|\bferns?\b|\bgarden\b|\bleaves\b|\btrees?\b/, h: 104, w: 1, C: 0.03, why: "Plants already bring the green, so the wall goes yellow." },
           { re: /\bsea\b|\bocean\b|\bharbou?r\b|\bcoast\b|\blake\b|\bbay\b|\briver\b|\bpool\b/, h: 246, w: 1.2, C: 0.02, why: "Water outside, so the wall borrows its blue." },
-          { re: /\bsand\b|\bbeach\b|\bdunes?\b/, h: 205, w: 0.8, L: 0.03, why: "Sand is warm and dry, so we brought the water in." },
+          { re: /\bsand\b|\bbeach\b|\bdunes?\b|\bdeserts?\b/, h: 205, w: 0.8, L: 0.03, why: "Sand is warm and dry, so we brought the water in." },
           { re: /\bpeon(y|ies)\b|\broses\b|\bbougainvillea\b|\bdahlias?\b|\bflowers?\b/, h: 354, w: 1.1, C: 0.04, why: "Flowers on the table, so the wall joins in." },
           { re: /\bcoffee\b|\bespresso\b/, h: 5, w: 0.5, L: -0.03, why: "Coffee is brown enough, so we went rosy." },
           { re: /\btea\b|\bkettle\b|\bsteam\b/, h: 165, w: 0.5, L: 0.04, why: "Kettle on, so something light and green." },
           { re: /\bfireplace\b|\bfire\b|\bwood ?stove\b/, h: 280, w: 0.6, L: -0.04, why: "Fire is orange, so the wall stays blue around it." },
           // rooms
           { re: /\bbedrooms?\b/, h: 302, w: 0.35, C: -0.02, why: "Bedrooms stay calm, so we took the edge off." },
-          { re: /\bkitchens?\b/, L: 0.02, h: 155, w: 0.3, why: "Kitchens show every smudge, so it went fresher and lighter." },
+          { re: /\bkitchens?\b|\bgalley\b/, L: 0.02, h: 155, w: 0.3, why: "Kitchens show every smudge, so it went fresher and lighter." },
           { re: /\bliving\b|\blounge\b/, h: 300, w: 0.25, why: "Living rooms get the evening, so a little violet." },
           { re: /\bdining\b/, h: 0, w: 0.4, why: "Skin looks good at the table with some pink around." },
           { re: /\bbath(room)?s?\b|\bshower\b/, h: 200, w: 0.5, L: 0.02, why: "Bathrooms read fresher a little cool." },
@@ -909,8 +914,10 @@
           { re: /\bblue\b/, h: 254, w: 5, cmin: 0.14, why: "Blue, like you said." },
           { re: /\bteal\b/, h: 196, w: 5, cmin: 0.1, L: -0.2, why: "Teal, like you said.", noun: "Teal" },
           { re: /\bpink\b|\bblush\b|\brose\b/, h: 356, w: 5, cmin: 0.17, why: "Pink, like you said." },
-          { re: /\bred\b/, h: 24, w: 5, cmin: 0.2, L: -0.2, warm: true, why: "Red, like you said.", noun: "Cherry" },
-          { re: /\borange\b|\btangerine\b/, h: 52, w: 5, cmin: 0.16, warm: true, why: "Orange, like you said.", noun: "Tangerine" },
+          { re: /\bred\b/, h: 19, w: 5, cmin: 0.2, L: -0.2, why: "Red, like you said.", noun: "Cherry" },
+          { re: /\borange\b|\btangerine\b|\bpumpkin\b|\bamber\b/, h: 18, w: 5, cmin: 0.17, L: -0.02, why: "Orange turns brown in shade, so we stopped at coral pink." },
+          { re: /\brust(y)?\b|\bcinnamon\b|\bcaramel\b/, h: 12, w: 5, cmin: 0.17, L: -0.03, why: "Rust turns brown in shade, so we kept only the pink in it." },
+          { re: /\bpeach\b|\bapricot\b|\bcoral\b|\bsalmon\b/, h: 16, w: 5, cmin: 0.13, L: 0.04, why: "Kept on the pink side, so it stays clear in shade." },
           { re: /\byellow\b|\bmustard\b|\bochre\b/, h: 102, w: 5, cmin: 0.16, L: 0.1, why: "Yellow, like you said." },
           { re: /\bplum\b|\bburgundy\b/, h: 340, w: 5, cmin: 0.12, L: -0.34, why: "Plum, like you said.", noun: "Plum" },
           { re: /\bpurple\b|\bviolet\b/, h: 302, w: 5, cmin: 0.17, L: -0.22, why: "Purple, like you said." },
@@ -923,8 +930,7 @@
         const BASE = { L: 0.75, C: 0.14, h: 250, w: 0.22 };
         // Name the color by what it is: hue band, then light, middle or deep.
         const FAMILY = [
-          [12, "Peony", "Fuchsia", "Beet"], [30, "Guava", "Hibiscus", "Pomegranate"], [80, "Apricot", "Papaya", "Paprika"],
-          [112, "Lemon", "Mimosa", "Olive"], [134, "Pear", "Lime", "Moss"], [172, "Mint", "Parrot", "Ivy"],
+          [12, "Peony", "Fuchsia", "Beet"], [30, "Guava", "Hibiscus", "Pomegranate"], [112, "Lemon", "Mimosa", "Olive"], [134, "Pear", "Lime", "Moss"], [172, "Mint", "Parrot", "Ivy"],
           [214, "Mist", "Pool", "Lagoon"], [244, "Sky", "Bluebird", "Harbor"], [284, "Bluebell", "Cornflower", "Midnight"],
           [318, "Lilac", "Jacaranda", "Iris"], [342, "Orchid", "Magenta", "Plum"], [361, "Peony", "Fuchsia", "Beet"],
         ];
@@ -938,8 +944,8 @@
           for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619);
           return x >>> 0;
         };
-        // Deep yellow is brown and deep orange is rust, so their shades borrow a neighbor: bottle green, wine.
-        const shadeHue = (h) => (h > 74 && h < 130 ? 160 : h > 28 && h <= 74 ? 2 : h);
+        // Deep yellow is brown and deep coral is rust, so their shades borrow a neighbor: bottle green, wine.
+        const shadeHue = (h) => (h > 74 && h < 130 ? 160 : h > 10 && h <= 74 ? 4 : h);
         const HOURS = Array.from({ length: 29 }, (_, i) => T0 + i / 2);
 
         // Add the hits up, then make the sum a paint: no accidental brown, in gamut, and lettering that
@@ -949,8 +955,7 @@
             hx = BASE.w * Math.cos((BASE.h * Math.PI) / 180),
             hy = BASE.w * Math.sin((BASE.h * Math.PI) / 180),
             cmin = 0,
-            cmax = 1,
-            warm = false;
+            cmax = 1;
           for (const r of hits) {
             L += r.L || 0;
             C += r.C || 0;
@@ -960,15 +965,22 @@
             }
             if (r.cmin) cmin = Math.max(cmin, r.cmin);
             if (r.cmax) cmax = Math.min(cmax, r.cmax);
-            warm ||= !!r.warm;
           }
           let h = ((Math.atan2(hy, hx) * 180) / Math.PI + 360) % 360;
           C = clamp(Math.min(Math.max(C, cmin), cmax), 0.012, 0.25);
           L = clamp(L, 0.24, 0.95);
-          if (!warm && h > 24 && h < 94) h = h < 58 ? 20 : 102; // step around tan, clay and brown
+          let bent = "";
+          if (h > 24 && h < 94) {
+            // Orange, rust, tan and brown: never, whatever was said.
+            bent = h < 58 ? "That added up to orange, which turns brown in shade, so we bent it to coral." : "That added up to gold, which turns brown in shade, so we bent it to clear yellow.";
+            h = h < 58 ? 18 : 102;
+          }
           if (h > 90 && h < 118 && C > 0.06) {
-            if (L > 0.66) (L = Math.max(L, 0.9)), (h = clamp(h, 100, 104)); // yellow only looks yellow when it is light
-            else if (!hits.some((r) => r.noun)) h = 142; // and goes muddy when it is dark, so deep ones turn green
+            if (L > 0.6) (L = Math.max(L, 0.9)), (h = clamp(h, 100, 104)); // yellow only looks yellow when it is light
+            else {
+              h = 142; // and goes muddy when it is dark, so deep ones turn green
+              bent = "Yellow turns muddy this deep, so we bent it to green.";
+            }
           }
           if (h > 138 && h < 232) C = Math.min(C, 0.118); // greens and aquas past this look like a screen, not paint
           const dark = linOf(0.19, Math.min(C, 0.07), shadeHue(h)),
@@ -994,7 +1006,7 @@
           }
           C = fit(L, C, h);
           const onDark = rd >= rl;
-          return { lin, sh: shadeHue(h), hex: hexOf(lin), L, C, h, ink: hexOf(onDark ? dark : light), inkDark: onDark, holds: Math.max(rd, rl), lrv: Math.round(lum(lin) * 100) };
+          return { lin, bent, sh: shadeHue(h), hex: hexOf(lin), L, C, h, ink: hexOf(onDark ? dark : light), inkDark: onDark, holds: Math.max(rd, rl), lrv: Math.round(lum(lin) * 100) };
         }
 
         const reach = (r) => (r.w || 0) + Math.abs(r.L || 0) * 5 + Math.abs(r.C || 0) * 6;
@@ -1012,17 +1024,20 @@
             .sort((a, b) => reach(b) - reach(a));
           const c = resolve(hits, face);
           const mod = hits.find((r) => r.mod)?.mod;
-          const noun = hits.find((r) => r.noun)?.noun || family(c.L, c.C, c.h);
+          // A color you named keeps its name only if the mix still is that color.
+          const kept = hits.find((r) => r.noun && Math.abs(((c.h - r.h + 540) % 360) - 180) < 18 && ((r.L || 0) < -0.15 ? c.L < 0.6 : c.L > 0.45 || r.noun === "Olive"));
+          const noun = kept?.noun || family(c.L, c.C, c.h);
           const name = mod ? `${mod} ${noun}` : noun;
           const why = hits.slice(0, 3).map((r) => r.why);
-          if (!why.length) why.push("Nothing to go on yet, so this is the blue every mix starts from. Tell us which way the windows face.");
+          if (c.bent) why[0] = `${why[0]} ${c.bent}`;
+          if (!why.length) why.push("Nothing to go on yet, so this is the blue every mix starts from. Say which way it faces, when you use it and what is in it.");
           // The same sum, one word at a time, quietest first. Words too small to see share a row with the next.
           const order = [...hits].reverse();
           const steps = [];
           let from = resolve([], face);
           order.forEach((r, i) => {
             const to = i === order.length - 1 ? c : resolve(order.slice(0, i + 1), face);
-            steps.push({ words: [r.word], whys: [r.why], from, to });
+            steps.push({ words: [r.word], whys: [to.bent && to.bent !== from.bent ? `${r.why} ${to.bent}` : r.why], from, to });
             from = to;
           });
           while (steps.length > 1) {
@@ -1389,6 +1404,17 @@
           $("#why").textContent = c.why[0];
           $("#reads-name").textContent = c.name;
           $("#reads-why").textContent = `Then we check that lettering reads on it, in the brightest sun and the deepest shade, so a kid's name painted on top stays legible. ${c.name} holds ${c.inkDark ? "dark" : "light"} letters at ${(Math.floor(c.holds * 10) / 10).toFixed(1)} to 1 or better, all day.`;
+          $("#did").textContent = c.steps.length ? "This is what yours did." : "Yours has not moved it yet.";
+          if (!c.steps.length) {
+            const li = document.createElement("li");
+            li.className = "px-(--margin) py-16 text-center lg:py-24";
+            li.style.cssText = `background:${c.hex};color:${c.ink}`;
+            li.innerHTML = `<p class="tight mx-auto max-w-[17ch] text-word">Still the first blue.</p><p class="mx-auto mt-5 max-w-[44ch] text-lead">We could not find a room in that. Tell us which way it faces, when you use it and what is in it, and the color starts to move.</p><button type="button" class="btn mt-7" data-retell>Tell us about the room</button>`;
+            const b = li.querySelector("button");
+            b.style.cssText = `background:${c.ink};color:${c.hex}`;
+            b.style.setProperty("--ring", c.ink);
+            $("#steps").replaceChildren(li);
+          } else
           $("#steps").replaceChildren(
             ...c.steps.map((s) => {
               const li = document.createElement("li");
@@ -1501,6 +1527,10 @@
             clearTimeout(add.back);
             add.back = setTimeout(() => (add.textContent = was), 1400);
           }
+          if (e.target.closest("[data-retell]")) {
+            room.focus();
+            room.select();
+          }
           const seg = e.target.closest(".seg button");
           if (seg) {
             for (const b of seg.parentElement.children) b.setAttribute("aria-pressed", String(b === seg));
@@ -1531,7 +1561,7 @@
             <button type="button" aria-label="Put ${c.name} on the wall. ${s}">
               <span class="name tight block text-[clamp(34px,3.1vw,54px)] leading-[0.9] tracking-[-0.025em]">${c.name}</span>
               <span class="mt-3 block max-w-[30ch] lg:min-h-[96px]">${s}</span>
-              <span class="mt-2 block text-small font-medium">Number ${c.no}, LRV\u00a0${c.lrv}</span>
+              <span class="mt-2 block text-small font-medium">Number ${c.no}. Bounces back ${c.lrv}\u00a0percent.</span>
             </button>`;
           li.querySelector("button").addEventListener("click", () => {
             room.value = s;
