@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#b391ff" />
+    <title>Mirrell, perfumers in Savannah</title>
+    <meta
+      name="description"
+      content="Five eaux de parfum, mixed forty bottles at a time on Tannery Lane in Savannah. 50 ml $148, a set of all five $38."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Marcellus&display=swap"
+    />
+
+    <script>
+      (() => {
+        const warn = console.warn;
+        console.warn = (...a) => {
+          if (typeof a[0] === "string" && a[0].startsWith("The browser build of Tailwind CSS")) return;
+          warn.apply(console, a);
+        };
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-*: initial;
+        --text-*: initial;
+        --font-*: initial;
+        --radius-*: initial;
+        --breakpoint-*: initial;
+
+        --breakpoint-sm: 40rem;
+        --breakpoint-lg: 64rem;
+        --breakpoint-xl: 75rem;
+
+        --spacing: 4px;
+
+        /* HUMANLUP: studio frame (overlay only on this page). */
+        --color-accent: #2b44c7;
+
+        /* BRAND: Mirrell. One flat backdrop per scent; ink, deep and heart follow it. Set by script. */
+        --color-tar: #0b0a10;
+        --color-ground: var(--ground);
+        --color-ink: var(--ink);
+        --color-deep: var(--deep);
+        --color-pale: var(--pale);
+
+        --font-display: "Marcellus", "Inter", serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+
+        --text-small: 15px;
+        --text-small--line-height: 1.5;
+        --text-body: 17px;
+        --text-body--line-height: 1.5;
+        --text-title: clamp(21px, 1.7vw, 26px);
+        --text-title--line-height: 1.2;
+        --text-heading: clamp(32px, 3.2vw, 46px);
+        --text-heading--line-height: 1.05;
+        --text-sentence: clamp(30px, 4.6vw, 66px);
+        --text-sentence--line-height: 1.35;
+        --text-headline: clamp(44px, 7.2vw, 108px);
+        --text-headline--line-height: 0.98;
+        --text-headline--letter-spacing: -0.02em;
+        --text-notes: clamp(56px, 11.4vw, 176px);
+        --text-notes--line-height: 0.94;
+        --text-notes--letter-spacing: -0.025em;
+        --text-price: clamp(136px, 23.5vw, 380px);
+        --text-price--line-height: 0.8;
+        --text-price--letter-spacing: -0.04em;
+
+        --radius-sm: 4px;
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @layer base {
+        :root {
+          --cols: 4;
+          --gutter: 16px;
+          --margin: 20px;
+          --maxw: 1280px;
+          /* Hot Pavement, an hour in. The script keeps these in step with the pick. */
+          --page: #b391ff;
+          --ground: #b391ff;
+          --ink: #0b0a10;
+          --deep: #3d1899;
+          --pale: #cdb6ff;
+          --heart: #ff2638;
+          --heart-ink: #0b0a10;
+        }
+        @media (min-width: 640px) {
+          :root {
+            --cols: 8;
+            --gutter: 20px;
+            --margin: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          :root {
+            --cols: 12;
+            --gutter: 24px;
+            --margin: 48px;
+          }
+        }
+        html {
+          -webkit-text-size-adjust: 100%;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+          scroll-behavior: smooth;
+          background: var(--page);
+        }
+        html,
+        body {
+          overflow-x: clip;
+        }
+        body {
+          margin: 0;
+          color: var(--ink);
+          font-family: var(--font-body);
+          font-size: var(--text-body);
+          line-height: var(--text-body--line-height);
+        }
+        h1,
+        h2,
+        h3 {
+          font-family: var(--font-display);
+          font-weight: 400;
+        }
+        p {
+          text-wrap: pretty;
+        }
+        :focus-visible {
+          outline: 3px solid currentColor;
+          outline-offset: 3px;
+        }
+        ::selection {
+          background: var(--color-tar);
+          color: #ffffff;
+        }
+        .hl-grid > * {
+          grid-column: 1 / -1;
+          min-width: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      }
+
+      @layer components {
+        .hl-grid {
+          display: grid;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          column-gap: var(--gutter);
+          width: 100%;
+          max-width: calc(var(--maxw) + 2 * var(--margin));
+          margin-inline: auto;
+          padding-inline: var(--margin);
+          box-sizing: border-box;
+        }
+        .hl-hit {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        .hl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 2147483000;
+          pointer-events: none;
+        }
+        .hl-overlay[hidden] {
+          display: none;
+        }
+        .hl-overlay .hl-grid {
+          height: 100%;
+        }
+        .hl-overlay .hl-grid > span {
+          grid-column: auto;
+          height: 100%;
+          background: color-mix(in oklch, var(--color-accent) 14%, transparent);
+          box-shadow:
+            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 55%, transparent);
+        }
+        .hl-overlay .hl-grid > span:nth-child(n + 5) {
+          display: none;
+        }
+        @media (min-width: 640px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 5) {
+            display: block;
+          }
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hl-overlay .hl-grid > span:nth-child(n + 9) {
+            display: block;
+          }
+        }
+
+        /* The flood: one fixed canvas behind the page. It only shows while a color is spreading. */
+        .flood {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100lvh;
+          z-index: -1;
+          pointer-events: none;
+        }
+        .flood[hidden] {
+          display: none;
+        }
+        [data-ink] {
+          color: var(--ink);
+        }
+
+        /* A poster: big type with a bloom painted over it. Where petals cover the type, the canvas repaints it
+           in the ground color, so the words run on through the flower. */
+        .poster {
+          position: relative;
+          overflow: hidden;
+          isolation: isolate;
+        }
+        .poster > canvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+          pointer-events: none;
+        }
+        .poster > .over {
+          position: relative;
+          z-index: 2;
+        }
+
+        /* Hero */
+        .hero-poster {
+          height: 548px;
+        }
+        .hero-h {
+          font-size: min(19.4vw, 128px);
+          line-height: 0.94;
+          letter-spacing: -0.03em;
+        }
+        .rolls {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .roll {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          height: 172px;
+          padding: 16px 0;
+          writing-mode: vertical-rl;
+          background: var(--g);
+          color: var(--i);
+          font-family: var(--font-display);
+          font-size: 19px;
+          line-height: 1;
+          white-space: nowrap;
+          cursor: pointer;
+          transition:
+            background-color 260ms var(--ease-out),
+            color 260ms var(--ease-out);
+        }
+        .roll:focus-visible {
+          outline-offset: -7px;
+        }
+        .roll .dot {
+          width: 14px;
+          height: 14px;
+          border-radius: 99px;
+          flex: none;
+          background: var(--i);
+          transition:
+            background-color 260ms var(--ease-out),
+            transform 260ms var(--ease-out);
+        }
+        .roll[aria-pressed="true"] {
+          background: var(--color-tar);
+          color: var(--l);
+        }
+        .roll[aria-pressed="true"] .dot {
+          background: var(--h);
+          transform: scale(1.5);
+        }
+        @media (hover: hover) {
+          .roll:hover .dot {
+            transform: scale(1.5);
+          }
+        }
+        @media (min-width: 640px) {
+          .hero-poster {
+            height: 680px;
+          }
+        }
+        @media (min-width: 768px) {
+          .roll {
+            writing-mode: horizontal-tb;
+            height: 84px;
+            gap: 9px;
+            padding: 0 0 0 clamp(12px, 1.4vw, 20px);
+            font-size: clamp(17px, 1.8vw, 26px);
+          }
+        }
+        @media (min-width: 1200px) {
+          .hero {
+            display: grid;
+            grid-template-rows: auto auto;
+          }
+          .hero-poster {
+            grid-area: 1 / 1;
+            height: max(712px, min(calc(100svh - 84px), 940px));
+          }
+          .rolls {
+            grid-area: 2 / 1;
+          }
+          .readout {
+            grid-area: 1 / 1;
+            align-self: end;
+            position: relative;
+            z-index: 3;
+            pointer-events: none;
+          }
+          .readout > * {
+            pointer-events: auto;
+          }
+          .hero-h {
+            font-size: min(12.4vw, 19.5svh, 196px);
+            line-height: 0.88;
+          }
+        }
+
+        .stage-btn {
+          background: transparent;
+          color: var(--ink);
+          box-shadow: inset 0 0 0 1.5px var(--ink);
+          margin-left: -1.5px;
+          cursor: pointer;
+        }
+        .stage-btn:first-child {
+          margin-left: 0;
+        }
+        .stage-btn[aria-pressed="true"] {
+          background: var(--ink);
+          color: var(--ground);
+        }
+        .stage-btn:focus-visible {
+          position: relative;
+          z-index: 1;
+        }
+        @media (hover: hover) {
+          .stage-btn:not([aria-pressed="true"]):hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+          }
+        }
+        .now {
+          font-weight: 650;
+        }
+
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          min-height: 48px;
+          padding: 0 20px;
+          white-space: nowrap;
+          font-size: var(--text-small);
+          font-weight: 600;
+          border-radius: var(--radius-sm);
+          background: var(--b, var(--ink));
+          color: var(--t, var(--ground));
+          box-shadow: inset 0 0 0 2px var(--b, var(--ink));
+          cursor: pointer;
+          transition:
+            background-color 160ms var(--ease-out),
+            color 160ms var(--ease-out);
+        }
+        @media (hover: hover) {
+          .btn:hover {
+            background: transparent;
+            color: var(--b, var(--ink));
+          }
+        }
+        .btn:focus-visible {
+          outline-color: var(--b, var(--ink));
+        }
+        .link {
+          text-decoration: underline;
+          text-decoration-thickness: 1.5px;
+          text-underline-offset: 5px;
+        }
+
+        /* The five: each scent on its own sheet of color. */
+        .field {
+          --ground: var(--g);
+          --ink: var(--i);
+          background: var(--g);
+          color: var(--i);
+          min-height: 700px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding-block: 40px 44px;
+        }
+        @media (min-width: 640px) {
+          .field {
+            min-height: 860px;
+            padding-block: 56px;
+          }
+        }
+        .notes {
+          font-family: var(--font-display);
+          font-size: var(--text-notes);
+          line-height: var(--text-notes--line-height);
+          letter-spacing: var(--text-notes--letter-spacing);
+        }
+        .notes li {
+          display: block;
+          white-space: nowrap;
+        }
+
+        @media (min-width: 1024px) {
+          .field {
+            min-height: clamp(660px, 58vw, 900px);
+          }
+          .field .info {
+            max-width: 30rem;
+          }
+          .field-1 .notes {
+            grid-column: 5 / -1;
+          }
+          .field-1 .info {
+            grid-column: 8 / -1;
+          }
+          .field-2 {
+            min-height: clamp(740px, 66vw, 1020px);
+            padding-top: 13vw;
+            text-align: center;
+          }
+          .field-2 .info {
+            max-width: none;
+          }
+          .field-2 .info-act {
+            justify-content: center;
+          }
+          .field-4 .notes {
+            margin-top: 21vw;
+            font-size: min(9.1vw, 131px);
+            white-space: nowrap;
+          }
+          .field-4 .notes li {
+            display: inline;
+          }
+          .field-5 .notes li:nth-child(2) {
+            margin-left: 15%;
+          }
+          .field-5 .notes li:nth-child(3) {
+            margin-left: 30%;
+          }
+          .field-5 .info {
+            grid-column: 9 / -1;
+          }
+        }
+        @media (max-width: 1023px) {
+          .field {
+            min-height: max(780px, 112vw);
+          }
+          .field:nth-child(even) .notes {
+            text-align: center;
+          }
+          .field:nth-child(even) .info {
+            text-align: center;
+          }
+          .field:nth-child(even) .info-act {
+            justify-content: center;
+          }
+        }
+
+        /* The three hours, side by side. */
+        .hours {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          position: relative;
+          height: 230px;
+        }
+        .hours > div,
+        .hour-copy > li {
+          background: var(--tone);
+          color: var(--tone-ink);
+          transition: background-color 700ms var(--ease-out);
+        }
+        .hours > canvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+        @media (min-width: 1024px) {
+          .hours {
+            height: min(44vw, 620px);
+          }
+        }
+
+        /* Full-bleed sheets whose first column still lines up with the grid. */
+        @media (min-width: 1024px) {
+          .edge {
+            padding-left: max(48px, calc((100vw - 1280px) / 2));
+          }
+        }
+
+        .deep-half {
+          background: var(--deep);
+          color: var(--pale);
+          transition: background-color 700ms var(--ease-out);
+          --b: var(--pale);
+          --t: var(--deep);
+        }
+
+        .visit {
+          --ink: var(--heart-ink);
+          --ground: var(--heart);
+          background: var(--heart);
+          color: var(--heart-ink);
+          transition: background-color 700ms var(--ease-out);
+        }
+        .blank {
+          appearance: none;
+          background-color: transparent;
+          border: 0;
+          border-bottom: 3px solid currentColor;
+          border-radius: 0;
+          color: inherit;
+          font: inherit;
+          line-height: 1.15;
+          padding: 0 0.1em 0.04em 0;
+          min-height: 48px;
+          max-width: 100%;
+          field-sizing: content;
+          cursor: pointer;
+        }
+        .blank option {
+          background: #ffffff;
+          color: #0b0a10;
+          font-family: var(--font-body);
+          font-size: 17px;
+        }
+        .pickone {
+          position: relative;
+          display: inline-block;
+          max-width: 100%;
+        }
+        .pickone[hidden] {
+          display: none;
+        }
+        .pickone > svg {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          width: 0.62em;
+          height: 0.62em;
+          transform: translateY(-42%);
+          pointer-events: none;
+        }
+        select.blank {
+          padding-right: 0.8em;
+        }
+        .said {
+          font-family: var(--font-display);
+          font-size: var(--text-heading);
+          line-height: 1.2;
+          text-wrap: balance;
+        }
+        input.blank {
+          cursor: text;
+          min-width: min(100%, 5.6em);
+        }
+        .blank::placeholder {
+          color: inherit;
+          opacity: 1;
+        }
+        .blank:focus-visible {
+          outline-offset: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a
+      href="#rolls"
+      class="hl-hit absolute left-4 top-4 z-50 -translate-y-24 bg-tar px-4 py-3 text-small text-[#fff] focus:translate-y-0"
+      >Skip to the scents</a
+    >
+    <canvas class="flood" id="flood" aria-hidden="true" hidden></canvas>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="poster hero-poster" id="stage">
+          <canvas id="bloom" aria-hidden="true"></canvas>
+          <header class="over hl-grid pt-3 lg:pt-5" data-ink>
+            <nav class="flex items-center gap-x-5 lg:gap-x-7" aria-label="Main">
+              <a href="#top" class="hl-hit mr-auto inline-flex items-center font-display text-title tracking-[0.18em] lg:mr-2">MIRRELL</a>
+              <a href="#five" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">The five</a>
+              <a href="#skin" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">On skin</a>
+              <a href="#visit" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">Visit</a>
+              <a href="#order" class="hl-hit link inline-flex items-center whitespace-nowrap text-small font-semibold">Order a set</a>
+            </nav>
+          </header>
+          <div class="hl-grid pt-4 lg:pt-8 xl:pt-9">
+            <h1 id="hero-h" class="hero-h" data-poster-text>
+              <span class="block whitespace-nowrap"><span data-ink>One</span> <span data-ink>scent,</span></span>
+              <span class="block whitespace-nowrap"><span data-ink>for</span> <span data-ink>years.</span></span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="rolls" id="rolls" role="group" aria-label="Choose a scent" tabindex="-1"></div>
+
+        <div class="readout hl-grid py-9 lg:py-14 xl:pb-9 xl:pt-0">
+          <div class="sm:col-span-4 xl:col-span-5 xl:max-w-[440px]" data-ink>
+            <p class="max-w-[36rem]">
+              Five eaux de parfum, mixed forty bottles at a time on Tannery Lane in Savannah. Most people leave with one
+              and come back for the same one.
+            </p>
+          </div>
+          <div class="mt-8 sm:col-span-4 sm:mt-0 lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-1 xl:mt-7 xl:max-w-[440px]" data-ink aria-live="polite" id="readout">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+              <h2 class="text-heading" id="r-name">Hot Pavement</h2>
+              <p class="text-small font-medium">50 ml, $148</p>
+            </div>
+            <p class="mt-2 text-pretty" id="r-line">Rain coming off a hot street in July. Smoky at the end.</p>
+            <div class="mt-5 flex" role="group" aria-label="On skin" id="stages">
+              <button type="button" class="stage-btn hl-hit flex-1 whitespace-nowrap px-1 text-small font-medium" data-stage="0" aria-pressed="false">First spray</button>
+              <button type="button" class="stage-btn hl-hit flex-1 whitespace-nowrap px-1 text-small font-medium" data-stage="1" aria-pressed="true">An hour in</button>
+              <button type="button" class="stage-btn hl-hit flex-1 whitespace-nowrap px-1 text-small font-medium" data-stage="2" aria-pressed="false">By evening</button>
+            </div>
+            <p class="mt-3 text-small" id="r-notes"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="five" aria-labelledby="five-h">
+        <div class="hl-grid py-20 text-center lg:py-32" data-ink>
+          <h2 id="five-h" class="text-headline">The five. No sixth.</h2>
+          <p class="mx-auto mt-6 max-w-[34rem] text-balance">
+            When a good batch of iris or fig runs out, that scent waits until the next one.
+          </p>
+        </div>
+        <div id="fields"></div>
+      </section>
+
+      <section id="skin" aria-labelledby="skin-h">
+        <div class="hl-grid pb-14 pt-20 lg:pb-20 lg:pt-32" data-ink>
+          <h2 id="skin-h" class="text-headline lg:max-w-[11.5em]">It changes as it dries. That's the part you keep.</h2>
+        </div>
+        <div class="hours" id="hours" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+          <canvas id="hours-c"></canvas>
+        </div>
+        <ol class="hour-copy grid lg:grid-cols-3" id="hour-copy">
+          <li class="edge px-5 pb-8 pt-7 sm:px-8 lg:pb-16">
+            <h3 class="text-heading">First spray</h3>
+            <p class="mt-3 max-w-[24rem]">The top. Bright, loud and gone in fifteen minutes. Don't judge a scent here.</p>
+          </li>
+          <li class="px-5 pb-8 pt-7 sm:px-8 lg:pb-16 lg:pl-12">
+            <h3 class="text-heading">An hour in</h3>
+            <p class="mt-3 max-w-[24rem]">The heart. This is what people notice when you lean in, from lunch until about five.</p>
+          </li>
+          <li class="px-5 pb-10 pt-7 sm:px-8 lg:pb-16 lg:pl-12">
+            <h3 class="text-heading">By evening</h3>
+            <p class="mt-3 max-w-[24rem]">The base. Close to the skin, and still on your scarf the next morning.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="order" class="grid lg:grid-cols-2" aria-labelledby="order-h">
+        <h2 id="order-h" class="sr-only">Two ways in</h2>
+        <article class="edge flex flex-col px-5 pb-14 pt-16 sm:px-8 lg:pr-12 lg:pb-20 lg:pt-24" data-ink>
+          <h3 class="text-headline">The set</h3>
+          <p class="mt-10 font-display text-price lg:mt-16">$38</p>
+          <p class="mt-10 max-w-[30rem] lg:mt-16">
+            All five, 2 ml each. About ten wears of every one. The $38 comes off your first bottle within 60 days. Fits
+            a letterbox. Ships free in the US.
+          </p>
+          <div class="mt-8"><a class="btn" href="#hold" data-hold="set">Hold a set</a></div>
+        </article>
+        <article class="deep-half flex flex-col px-5 pb-14 pt-16 sm:px-8 lg:px-12 lg:pb-20 lg:pt-24">
+          <h3 class="text-headline">The bottle</h3>
+          <p class="mt-10 font-display text-price lg:mt-16">$148</p>
+          <p class="mt-10 max-w-[30rem] lg:mt-16">
+            50 ml eau de parfum. Lasts most people a year. Bring it back empty and we refill it for $96. Every bottle
+            carries its batch number in pencil.
+          </p>
+          <div class="mt-8"><a class="btn" href="#hold" data-hold="bottle">Hold a bottle</a></div>
+        </article>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-h">
+        <div class="hl-grid items-end gap-y-10 pb-20 pt-20 lg:pb-28 lg:pt-32">
+          <h2 id="visit-h" class="text-headline sm:col-span-8 lg:col-span-8">Bring a scarf you wear often.</h2>
+          <div class="sm:col-span-8 lg:col-span-4">
+            <p>We test on cloth, not paper. You'll smell the base on the walk home, which is the point.</p>
+            <p class="mt-5 font-semibold">
+              14 Tannery Lane, Savannah, Georgia<br />Thursday to Sunday, 11 to 6
+            </p>
+            <a class="hl-hit link inline-flex items-center font-semibold" href="tel:+19125550187">(912) 555-0187</a>
+          </div>
+        </div>
+        <form class="hl-grid scroll-mt-10 pb-24 text-center lg:pb-36" id="hold" novalidate>
+          <p class="font-display text-sentence">
+            Hold
+            <span class="pickone"
+              ><select class="blank" id="f-size" aria-label="Size">
+                <option value="set">a set, $38,</option>
+                <option value="bottle">a bottle, $148,</option></select
+              ><i data-lucide="chevron-down" aria-hidden="true"></i
+            ></span>
+            of
+            <span id="f-all">all five</span>
+            <span class="pickone"
+              ><select class="blank" id="f-scent" aria-label="Scent"></select
+              ><i data-lucide="chevron-down" aria-hidden="true"></i
+            ></span>
+            for
+            <input class="blank" id="f-name" aria-label="Your name" placeholder="your name" autocomplete="name" required />
+          </p>
+          <div class="mt-10 flex flex-col items-center gap-5 lg:mt-12">
+            <button type="submit" class="btn min-h-14 px-8 text-body">Write my note</button>
+            <p class="max-w-[46rem]" id="f-out" role="status"></p>
+            <p class="max-w-[34rem] text-balance">
+              Nothing is sent or saved from this page. Read us the note by phone and we hold yours for a week. You pay
+              at the counter.
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="hl-grid py-6" data-ink>
+      <a href="https://humanlup.com" class="hl-hit inline-flex items-center justify-self-center text-small font-medium underline-offset-4 hover:underline">Built by Lupo</a>
+    </footer>
+
+    <div class="hl-overlay" aria-hidden="true" hidden>
+      <div class="hl-grid">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+    <script>
+      (() => {
+        // ---------- Studio frame: G overlay ----------
+        const root = document.documentElement;
+        const $ = (id) => document.getElementById(id);
+        const mq = matchMedia("(prefers-reduced-motion: reduce)");
+        let reduce = mq.matches;
+        const overlay = document.querySelector(".hl-overlay");
+        const HL = (window.HL = {
+          get reduce() {
+            return reduce;
+          },
+          toggleGrid(force) {
+            overlay.hidden = typeof force === "boolean" ? !force : !overlay.hidden;
+            return !overlay.hidden;
+          },
+        });
+        addEventListener("keydown", (e) => {
+          if (e.key !== "g" && e.key !== "G") return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          HL.toggleGrid();
+        });
+        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+
+        // ---------- Color: ink is worked out from the ground, never picked by hand ----------
+        const TAR = "#0b0a10", WHITE = "#ffffff";
+        const hex = (h) => {
+          const n = parseInt(h.slice(1), 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        };
+        const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+        const lum = (h) => {
+          const [r, g, b] = hex(h).map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const contrast = (a, b) => {
+          const x = lum(a), y = lum(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        const inkOn = (g) => (contrast(TAR, g) >= contrast(WHITE, g) ? TAR : WHITE);
+
+        // ---------- The five ----------
+        // ground: the backdrop at first spray, an hour in, by evening. deep: the petal rim and the dark half.
+        // notes carry the heart color for the same three hours.
+        const SCENTS = [
+          {
+            no: 1, name: "Hot Pavement", line: "Rain coming off a hot street in July. Smoky at the end.",
+            ground: ["#cdb6ff", "#b391ff", "#9270f5"], deep: "#3d1899",
+            notes: [["bergamot", "#e8ff3a"], ["red poppy", "#ff2638"], ["birch tar", "#f4f2fb"]],
+            shape: { petals: 5, depth: 0.3, ruffle: 0.06, freq: 13, wobble: 0.07, seed: 1, rot: 14 },
+          },
+          {
+            no: 2, name: "Fig Shade", line: "A fig leaf crushed in your hand, in the shade of the tree.",
+            ground: ["#6be594", "#26c766", "#12a552"], deep: "#044a26",
+            notes: [["fig leaf", "#dcff2e"], ["fig milk", "#f3ffe9"], ["cedar", "#ff5c8a"]],
+            shape: { petals: 6, depth: 0.22, ruffle: 0.035, freq: 10, wobble: 0.06, seed: 7, rot: -8 },
+          },
+          {
+            no: 3, name: "Late Orchard", line: "Quince on the sill in October. Moss on the north side of the wall.",
+            ground: ["#ff9fcd", "#ff6db3", "#f4489a"], deep: "#7d0040",
+            notes: [["quince", "#dff24a"], ["apricot skin", "#ffe11f"], ["oakmoss", "#00a35c"]],
+            shape: { petals: 5, depth: 0.38, ruffle: 0.085, freq: 16, wobble: 0.08, seed: 13, rot: 38 },
+          },
+          {
+            no: 4, name: "Cold Iron", line: "A garden gate in January. Clean, a little powdery.",
+            ground: ["#c3eeff", "#8cdcff", "#58bdf2"], deep: "#0a4a80",
+            notes: [["juniper", "#2f55ff"], ["iris", "#7a4dff"], ["ambrette", "#ffffff"]],
+            shape: { petals: 4, depth: 0.32, ruffle: 0.025, freq: 8, wobble: 0.05, seed: 19, rot: -24 },
+          },
+          {
+            no: 5, name: "Ember Wool", line: "A wool coat that stood too close to the fire. Warm all evening.",
+            ground: ["#dc1444", "#cb0c38", "#b40a32"], deep: "#4d0014",
+            notes: [["pink pepper", "#ff9dbd"], ["saffron", "#ffe000"], ["sandalwood", "#ffd9e2"]],
+            shape: { petals: 7, depth: 0.2, ruffle: 0.05, freq: 18, wobble: 0.06, seed: 31, rot: 6 },
+          },
+        ];
+        const STAGES = [
+          { ruffle: 1.3, depth: 1.08, scale: 1, heart: 0.19 },
+          { ruffle: 0.75, depth: 0.9, scale: 0.97, heart: 0.235 },
+          { ruffle: 0.3, depth: 0.68, scale: 0.93, heart: 0.28 },
+        ];
+        // Everything one scent at one hour needs to dress the page.
+        function skinFor(i, s) {
+          const sc = SCENTS[i], ground = sc.ground[s], ink = inkOn(ground), heart = sc.notes[s][1];
+          return {
+            ground, ink, deep: sc.deep, heart,
+            heartInk: inkOn(heart),
+            pale: ink === TAR ? sc.ground[0] : WHITE,
+            // Type that crosses the petals: the ground itself, or white where the ground is too dark to read on black.
+            through: ink === TAR ? ground : WHITE,
+          };
+        }
+
+        // ---------- Noise: compact 2D simplex, seeded ----------
+        const perm = new Uint8Array(512);
+        {
+          const p = Array.from({ length: 256 }, (_, i) => i);
+          let s = 42;
+          for (let i = 255; i > 0; i--) {
+            s = (s * 16807) % 2147483647;
+            const j = s % (i + 1);
+            [p[i], p[j]] = [p[j], p[i]];
+          }
+          for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+        }
+        const G3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[1,0],[-1,0],[0,1],[0,-1],[0,1],[0,-1]];
+        const F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+        function noise(x, y) {
+          const s = (x + y) * F2, i = Math.floor(x + s), j = Math.floor(y + s);
+          const t = (i + j) * G2, x0 = x - (i - t), y0 = y - (j - t);
+          const i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1;
+          const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2, x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+          const ii = i & 255, jj = j & 255;
+          let n = 0, q, g;
+          q = 0.5 - x0 * x0 - y0 * y0;
+          if (q > 0) { g = G3[perm[ii + perm[jj]] % 12]; q *= q; n += q * q * (g[0] * x0 + g[1] * y0); }
+          q = 0.5 - x1 * x1 - y1 * y1;
+          if (q > 0) { g = G3[perm[ii + i1 + perm[jj + j1]] % 12]; q *= q; n += q * q * (g[0] * x1 + g[1] * y1); }
+          q = 0.5 - x2 * x2 - y2 * y2;
+          if (q > 0) { g = G3[perm[ii + 1 + perm[jj + 1]] % 12]; q *= q; n += q * q * (g[0] * x2 + g[1] * y2); }
+          return 70 * n;
+        }
+
+        // ---------- The bloom outline: radius at each angle, as a multiple of the base radius ----------
+        const STEPS = 360;
+        function outline(o) {
+          const r = new Float32Array(STEPS);
+          for (let k = 0; k < STEPS; k++) {
+            const th = (k / STEPS) * Math.PI * 2 + (o.rot * Math.PI) / 180;
+            const lobe = Math.pow(Math.abs(Math.cos((o.petals * th) / 2)), 0.6);
+            let v = 1 - o.depth + o.depth * lobe;
+            const idx = Math.floor((((th / (Math.PI * 2)) % 1) + 1) % 1 * o.petals);
+            v *= 1 + noise(idx * 10 + o.seed, o.seed * 3) * 0.07;
+            const c = Math.cos(th), s = Math.sin(th);
+            v += noise(c * 3.6 + o.seed * 7, s * 3.6 + o.seed * 7) * o.wobble;
+            v += noise(c * o.freq + o.seed * 13, s * o.freq + o.seed * 13) * o.ruffle;
+            v += noise(c * o.freq * 2.5 + o.seed * 19, s * o.freq * 2.5 + o.seed * 19) * o.ruffle * 0.5 * lobe;
+            r[k] = v;
+          }
+          return r;
+        }
+
+        // A full drawable state for one scent at one stage: four outlines, creases, stamens and colors.
+        function stateFor(i, stage, bud = false) {
+          const sc = SCENTS[i], sh = sc.shape, st = STAGES[stage], skin = skinFor(i, stage);
+          const shape = bud
+            ? { ...sh, depth: 0.04, ruffle: 0.02, wobble: 0.02 }
+            : { ...sh, depth: sh.depth * st.depth, ruffle: sh.ruffle * st.ruffle };
+          const creases = [];
+          for (let p = 0; p < sh.petals; p++) {
+            const a = (sh.rot * Math.PI) / 180 + (p / sh.petals) * Math.PI * 2 + Math.PI / sh.petals;
+            creases.push([a, 0.62 + noise(p * 5 + sh.seed, sh.seed) * 0.12, noise(p * 3 + sh.seed, sh.seed * 2) * 0.14]);
+          }
+          const stamens = [];
+          const n = 7 + (sh.seed % 3);
+          for (let p = 0; p < n; p++) stamens.push([(p / n) * Math.PI * 2 + sh.seed, 0.7 + noise(p + sh.seed, sh.seed) * 0.1]);
+          return {
+            body: outline(shape),
+            under: outline({ ...shape, rot: shape.rot + 2.5, ruffle: shape.ruffle * 0.8 }),
+            heart: outline({ petals: 8, depth: 0.08, ruffle: 0.06, freq: 10, wobble: 0.05, seed: sh.seed + 50, rot: sh.rot + 30 }),
+            core: outline({ petals: 6, depth: 0.05, ruffle: 0.04, freq: 8, wobble: 0.04, seed: sh.seed + 80, rot: sh.rot - 15 }),
+            scale: bud ? 0.16 : st.scale,
+            heartR: bud ? 0.1 : st.heart,
+            color: hex(skin.heart),
+            deep: hex(skin.deep),
+            through: hex(skin.through),
+            creases,
+            stamens,
+            alpha: bud ? 0 : 1,
+          };
+        }
+        const lerp = (a, b, t) => a + (b - a) * t;
+        function mix(A, B, t) {
+          const tc = Math.min(1, Math.max(0, t));
+          const arr = (a, b) => {
+            const o = new Float32Array(STEPS);
+            for (let k = 0; k < STEPS; k++) o[k] = lerp(a[k], b[k], t);
+            return o;
+          };
+          const col = (a, b) => a.map((c, k) => Math.round(lerp(c, b[k], tc)));
+          return {
+            body: arr(A.body, B.body),
+            under: arr(A.under, B.under),
+            heart: arr(A.heart, B.heart),
+            core: arr(A.core, B.core),
+            scale: lerp(A.scale, B.scale, t),
+            heartR: lerp(A.heartR, B.heartR, t),
+            color: col(A.color, B.color),
+            deep: col(A.deep, B.deep),
+            through: col(A.through, B.through),
+            // A blend carries the details of its nearer end, so a new morph can start from it.
+            creases: (tc < 0.5 ? A : B).creases,
+            stamens: (tc < 0.5 ? A : B).stamens,
+            alpha: lerp(A.alpha ?? 1, B.alpha ?? 1, tc),
+            fade: [A, B],
+            tc,
+          };
+        }
+
+        // ---------- Drawing ----------
+        function shapePath(r, cx, cy, R, path = new Path2D()) {
+          const xs = new Float32Array(STEPS), ys = new Float32Array(STEPS);
+          for (let k = 0; k < STEPS; k++) {
+            const th = (k / STEPS) * Math.PI * 2;
+            xs[k] = cx + r[k] * R * Math.cos(th);
+            ys[k] = cy + r[k] * R * Math.sin(th);
+          }
+          path.moveTo(xs[0], ys[0]);
+          for (let k = 0; k < STEPS; k++) {
+            const a = (k + STEPS - 1) % STEPS, c = (k + 1) % STEPS, d = (k + 2) % STEPS;
+            path.bezierCurveTo(
+              xs[k] + (xs[c] - xs[a]) * 0.3, ys[k] + (ys[c] - ys[a]) * 0.3,
+              xs[c] - (xs[d] - xs[k]) * 0.3, ys[c] - (ys[d] - ys[k]) * 0.3,
+              xs[c], ys[c]
+            );
+          }
+          path.closePath();
+          return path;
+        }
+
+        function drawCreases(ctx, S, through, cx, cy, R, a) {
+          if (a <= 0.01) return;
+          ctx.save();
+          ctx.globalAlpha = a * 0.2;
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(1, R * 0.005);
+          ctx.strokeStyle = rgb(through);
+          for (const [ang, len, bend] of S.creases) {
+            const r0 = R * 0.2, r1 = R * len;
+            ctx.beginPath();
+            ctx.moveTo(cx + r0 * Math.cos(ang), cy + r0 * Math.sin(ang));
+            ctx.quadraticCurveTo(
+              cx + r1 * 0.6 * Math.cos(ang + bend), cy + r1 * 0.6 * Math.sin(ang + bend),
+              cx + r1 * Math.cos(ang), cy + r1 * Math.sin(ang)
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // glyphs: letters to repaint where the petals cover them. rings: floods crossing the petals.
+        function draw(ctx, S, cx, cy, R, { glyphs = null, rings = null } = {}) {
+          const RR = R * S.scale;
+          const under = shapePath(S.under, cx, cy, RR * 1.035);
+          const body = shapePath(S.body, cx, cy, RR);
+          ctx.fillStyle = rgb(S.deep);
+          ctx.fill(under);
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, RR);
+          g.addColorStop(0, "#1f1d29");
+          g.addColorStop(0.5, "#100f16");
+          g.addColorStop(1, TAR);
+          ctx.fillStyle = g;
+          ctx.fill(body);
+          if (S.fade) {
+            drawCreases(ctx, S.fade[0], S.through, cx, cy, RR, (1 - S.tc) * (S.fade[0].alpha ?? 1));
+            drawCreases(ctx, S.fade[1], S.through, cx, cy, RR, S.tc * (S.fade[1].alpha ?? 1));
+          } else drawCreases(ctx, S, S.through, cx, cy, RR, S.alpha ?? 1);
+
+          if (glyphs || rings) {
+            ctx.save();
+            const both = new Path2D();
+            both.addPath(under);
+            both.addPath(body);
+            ctx.clip(both);
+            if (glyphs) {
+              ctx.fillStyle = rgb(S.through);
+              ctx.textBaseline = "alphabetic";
+              for (const [ch, x, y, font] of glyphs) {
+                if (ctx.font !== font) ctx.font = font;
+                ctx.fillText(ch, x, y);
+              }
+            }
+            if (rings)
+              for (const f of rings) {
+                if (f.back * f.min > RR * 1.3) continue;
+                const band = shapePath(f.shape, cx, cy, f.front);
+                if (f.back > 1) shapePath(f.shape, cx, cy, f.back, band);
+                ctx.fillStyle = f.ground;
+                ctx.fill(band, "evenodd");
+              }
+            ctx.restore();
+          }
+
+          // Heart.
+          const hr = RR * S.heartR;
+          ctx.fillStyle = rgb(S.color);
+          ctx.fill(shapePath(S.heart, cx, cy, hr));
+          ctx.fillStyle = TAR;
+          ctx.fill(shapePath(S.core, cx, cy, hr * 0.45));
+          for (const [ang, d] of S.stamens) {
+            ctx.beginPath();
+            ctx.arc(cx + hr * d * Math.cos(ang), cy + hr * d * Math.sin(ang), Math.max(1, RR * 0.009), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const cache = new Map();
+        const get = (i, s) => {
+          const k = i + ":" + s;
+          if (!cache.has(k)) cache.set(k, stateFor(i, s));
+          return cache.get(k);
+        };
+
+        // ---------- A poster: a canvas over some big type ----------
+        const range = document.createRange();
+        function makePoster(host, canvas, geometry) {
+          const ctx = canvas.getContext("2d");
+          const P = { host, canvas, ctx, W: 0, H: 0, dpr: 1, glyphs: [], geo: null };
+          P.measure = () => {
+            const box = host.getBoundingClientRect();
+            P.W = Math.round(box.width);
+            P.H = Math.round(box.height);
+            P.dpr = Math.min(2, devicePixelRatio || 1);
+            canvas.width = Math.round(P.W * P.dpr);
+            canvas.height = Math.round(P.H * P.dpr);
+            P.geo = geometry(P.W, P.H);
+            P.glyphs = [];
+            host.querySelectorAll("[data-poster-text]").forEach((el) => {
+              const cs = getComputedStyle(el);
+              const font = `${cs.fontSize} ${cs.fontFamily}`;
+              ctx.font = font;
+              const up = ctx.measureText("x").fontBoundingBoxAscent;
+              const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              for (let n; (n = walk.nextNode()); )
+                for (let k = 0; k < n.data.length; k++) {
+                  if (/\s/.test(n.data[k])) continue;
+                  range.setStart(n, k);
+                  range.setEnd(n, k + 1);
+                  const r = range.getBoundingClientRect();
+                  if (r.width) P.glyphs.push([n.data[k], r.left - box.left, r.top - box.top + up, ctx.font]);
+                }
+            });
+          };
+          P.paint = (S, rings) => {
+            ctx.setTransform(P.dpr, 0, 0, P.dpr, 0, 0);
+            ctx.clearRect(0, 0, P.W, P.H);
+            draw(ctx, S, P.geo.cx, P.geo.cy, P.geo.R, { glyphs: P.glyphs, rings });
+          };
+          return P;
+        }
+
+        // ---------- The five, one sheet of color each ----------
+        const cap = (s) => s[0].toUpperCase() + s.slice(1);
+        // Where each bloom sits on a wide sheet: center x, center y, radius, as shares of width, height, width.
+        const WIDE = [[0.11, 0.8, 0.41], [0.5, 0, 0.37], [0.96, 0.5, 0.42], [0.67, 0.1, 0.41], [0.24, 0.84, 0.36]];
+        // On a narrow sheet it hangs between the notes and the small print: center x, radius, as shares of width.
+        const TALL = [[0.74, 0.53], [0.5, 0.5], [0.24, 0.48], [0.56, 0.52], [0.7, 0.5]];
+        const fieldsEl = $("fields");
+        const fields = SCENTS.map((sc, i) => {
+          const skin = skinFor(i, 1), el = document.createElement("article");
+          el.className = `poster field field-${sc.no}`;
+          el.style.cssText = `--g:${skin.ground};--i:${skin.ink}`;
+          el.innerHTML = `
+            <canvas aria-hidden="true"></canvas>
+            <div class="hl-grid"><ul class="notes" data-poster-text aria-label="Notes">${sc.notes
+              .map(([n], k) => `<li>${k ? n : cap(n)}${k < 2 ? "," : "."}</li>`)
+              .join(" ")}</ul></div>
+            <div class="over hl-grid"><div class="info">
+              <h3 class="text-heading">${sc.name}</h3>
+              <p class="mt-2">${sc.line}</p>
+              <div class="info-act mt-5 flex items-center gap-5"><button type="button" class="btn" data-wear="${i}">Try it on<i data-lucide="arrow-up" class="size-4" aria-hidden="true"></i></button><span class="font-medium">50 ml, $148</span></div>
+            </div></div>`;
+          fieldsEl.append(el);
+          const info = el.querySelector(".info");
+          const P = makePoster(el, el.querySelector("canvas"), (W, H) => {
+            if (W >= 1024) return { cx: W * WIDE[i][0], cy: H * WIDE[i][1], R: Math.min(W, 1520) * WIDE[i][2] };
+            const top = el.getBoundingClientRect().top, notes = el.querySelector(".notes").getBoundingClientRect().bottom - top;
+            const floor = info.getBoundingClientRect().top - top - 20;
+            let low = 0;
+            get(i, 1).under.forEach((v, k) => (low = Math.max(low, v * Math.sin((k / STEPS) * Math.PI * 2))));
+            // Small enough that the heart, a quarter of the radius, stays clear of the last line of type.
+            const R = Math.min(W * TALL[i][1], (floor - notes - 8) / (low + 0.27));
+            return { cx: W * TALL[i][0], cy: floor - low * R * 1.005, R };
+          });
+          P.i = i;
+          return P;
+        });
+        const near = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              const P = fields.find((f) => f.host === e.target);
+              P.near = e.isIntersecting;
+              if (P.near) paintField(P);
+            }),
+          { rootMargin: "900px 0px" }
+        );
+        function paintField(P) {
+          P.measure();
+          P.paint(get(P.i, 1));
+        }
+        fields.forEach((P) => near.observe(P.host));
+        fieldsEl.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-wear]");
+          if (!b) return;
+          scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          choose(Number(b.dataset.wear));
+          rolls.children[cur].focus({ preventScroll: true });
+        });
+
+        // ---------- The three hours, side by side ----------
+        const hoursEl = $("hours"), hoursC = $("hours-c"), hctx = hoursC.getContext("2d");
+        function paintHours() {
+          const box = hoursEl.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(box.height);
+          const dpr = Math.min(2, devicePixelRatio || 1);
+          hoursC.width = W * dpr;
+          hoursC.height = H * dpr;
+          for (let s = 0; s < 3; s++) {
+            hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            hctx.save();
+            hctx.beginPath();
+            hctx.rect((W / 3) * s, 0, W / 3, H);
+            hctx.clip();
+            draw(hctx, get(cur, s), (W / 3) * (s + 0.5), H * 0.51, Math.min(W * 0.172, H * 0.52));
+            hctx.restore();
+          }
+        }
+        let hoursT = 0;
+        function dressHours() {
+          for (let s = 0; s < 3; s++) {
+            const g = SCENTS[cur].ground[s];
+            for (const el of [hoursEl.children[s], $("hour-copy").children[s]]) {
+              el.style.setProperty("--tone", g);
+              el.style.setProperty("--tone-ink", inkOn(g));
+            }
+          }
+          clearTimeout(hoursT);
+          hoursT = setTimeout(paintHours, reduce ? 0 : 160);
+        }
+
+        // ---------- Hero: the bloom and the flood ----------
+        let cur = 0, stage = 1;
+        const hero = makePoster($("stage"), $("bloom"), (W, H) => {
+          if (W >= 1200) {
+            const R = Math.min(H * 0.6, W * 0.322);
+            return { cx: W * 0.755, cy: H * 0.55, R };
+          }
+          if (W >= 640) return { cx: W * (W >= 1024 ? 0.7 : 0.64), cy: H * 0.64, R: Math.min(W * 0.42, H * 0.52) };
+          return { cx: W * 0.58, cy: H * 0.655, R: W * 0.56 };
+        });
+        const flood = $("flood"), fctx = flood.getContext("2d");
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        let FW = 0, FH = 0;
+        function sizeFlood() {
+          FW = flood.clientWidth || innerWidth;
+          FH = flood.clientHeight || innerHeight;
+          const d = Math.min(1.5, devicePixelRatio || 1);
+          flood.width = Math.round(FW * d);
+          flood.height = Math.round(FH * d);
+          fctx.setTransform(d, 0, 0, d, 0, 0);
+        }
+
+        // Spring: overshoots about 9 percent near the middle, lands exactly on 1 at the end.
+        const spring = (t) => (t >= 1 ? 1 : 1 - Math.pow(1 - t, 4) * Math.cos(t * 2.2 * Math.PI));
+        const MORPH = 1600, FLOOD = 1250, MAX_FLOODS = 10;
+        const VARS = ["ground", "ink", "deep", "pale"];
+
+        let shown = null; // the state on screen
+        let morph = null; // { A, B, t0, dur }
+        let floods = []; // oldest first: { skin, shape, min, t0, front, back }
+        let base = null; // the skin under every flood
+        let blocks = []; // text that changes ink when the front reaches it
+        let raf = 0;
+
+        const setRoot = (skin) => {
+          for (const v of VARS) root.style.setProperty("--" + v, skin[v]);
+          root.style.setProperty("--heart", skin.heart);
+          root.style.setProperty("--heart-ink", skin.heartInk);
+        };
+        const setPage = (skin) => {
+          root.style.setProperty("--page", skin.ground);
+          themeMeta.content = skin.ground;
+        };
+        const dress = (b, skin) => {
+          if (b.skin === skin) return;
+          b.skin = skin;
+          for (const v of VARS) b.el.style.setProperty("--" + v, skin[v]);
+        };
+
+        function run() {
+          if (!raf) raf = requestAnimationFrame(frame);
+        }
+        function frame(now) {
+          raf = 0;
+          if (morph) {
+            const t = Math.min(1, Math.max(0, (now - morph.t0) / morph.dur));
+            shown = t >= 1 ? morph.B : mix(morph.A, morph.B, spring(t));
+            if (t >= 1) morph = null;
+          }
+          if (floods.length) paintFlood(now);
+          hero.paint(shown, floods.length ? floods : null);
+          if (morph || floods.length) run();
+        }
+        function paintFlood(now) {
+          const box = hero.host.getBoundingClientRect();
+          const ox = box.left + hero.geo.cx, oy = box.top + hero.geo.cy;
+          const far = Math.hypot(Math.max(ox, FW - ox), Math.max(Math.abs(oy), Math.abs(FH - oy)));
+          const start = hero.geo.R * 0.12;
+          for (const f of floods) {
+            const p = Math.min(1, Math.max(0, (now - f.t0) / FLOOD));
+            const reach = (q) => start + (far / f.min - start) * q * q * (3 - 2 * q);
+            f.front = reach(p);
+            f.back = p > 0.1 ? reach(p - 0.1) : 0;
+            f.done = p >= 1;
+          }
+          // Anything under a finished flood is covered.
+          for (let k = floods.length - 1; k >= 0; k--)
+            if (floods[k].done) {
+              base = floods[k].skin;
+              setPage(base);
+              floods = floods.slice(k + 1);
+              break;
+            }
+          for (const b of blocks) {
+            const r = b.el.getBoundingClientRect();
+            const d = Math.hypot(r.left + r.width / 2 - ox, r.top + r.height / 2 - oy);
+            let skin = base;
+            for (const f of floods) if (d < f.front * (f.min + 0.12)) skin = f.skin;
+            dress(b, skin);
+          }
+          if (!floods.length) {
+            endFlood();
+            return;
+          }
+          fctx.fillStyle = base.ground;
+          fctx.fillRect(0, 0, FW, FH);
+          for (const f of floods) {
+            fctx.fillStyle = f.ground;
+            fctx.fill(shapePath(f.shape, ox, oy, f.front));
+          }
+        }
+        function endFlood() {
+          floods = [];
+          flood.hidden = true;
+          for (const b of blocks) for (const v of VARS) b.el.style.removeProperty("--" + v);
+          blocks = [];
+        }
+
+        function show(B, skin, dur = MORPH) {
+          const now = performance.now();
+          if (reduce) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            morph = null;
+            endFlood();
+            base = skin;
+            setRoot(skin);
+            setPage(skin);
+            shown = B;
+            hero.paint(B);
+            return;
+          }
+          // Starting mid-morph: begin from what is on screen, without its cross-fade.
+          const A = shown && shown.fade ? { ...shown, fade: null } : shown || B;
+          morph = { A, B, t0: now, dur };
+          if (!floods.length) {
+            flood.hidden = false;
+            sizeFlood();
+            fctx.fillStyle = base.ground;
+            fctx.fillRect(0, 0, FW, FH);
+            blocks = [...document.querySelectorAll("[data-ink]")].map((el) => ({ el, skin: null }));
+            for (const b of blocks) dress(b, base);
+          }
+          let min = 9;
+          for (const v of B.body) if (v < min) min = v;
+          floods.push({ skin, ground: skin.ground, shape: B.body, min, t0: now, front: 0, back: 0 });
+          if (floods.length > MAX_FLOODS) base = floods.shift().skin;
+          setRoot(skin);
+          run();
+        }
+
+        // ---------- State and controls ----------
+        const rolls = $("rolls");
+        SCENTS.forEach((sc, i) => {
+          const k = skinFor(i, 1), b = document.createElement("button");
+          b.type = "button";
+          b.className = "roll gap-3";
+          b.dataset.i = i;
+          b.style.cssText = `--g:${k.ground};--i:${k.ink};--l:${k.through};--h:${k.heart}`;
+          b.setAttribute("aria-pressed", String(i === cur));
+          b.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${sc.name}</span>`;
+          rolls.append(b);
+        });
+        rolls.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-i]");
+          if (b) choose(Number(b.dataset.i));
+        });
+        const stages = $("stages");
+        stages.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-stage]");
+          if (b) setStage(Number(b.dataset.stage));
+        });
+        function label() {
+          const sc = SCENTS[cur];
+          $("r-name").textContent = sc.name;
+          $("r-line").textContent = sc.line;
+          const n = sc.notes.map(([t], k) => (k === stage ? `<strong class="now">${t}</strong>` : t));
+          $("r-notes").innerHTML = `Opens on ${n[0]}, turns to ${n[1]}, ends on ${n[2]}.`;
+          [...rolls.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === cur)));
+          [...stages.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
+          $("f-scent").value = String(cur);
+        }
+        function update() {
+          label();
+          dressHours();
+          show(get(cur, stage), skinFor(cur, stage));
+        }
+        function choose(i) {
+          if (i === cur) return;
+          cur = i;
+          update();
+          // The new name is written in as its color arrives.
+          if (window.Motion && !reduce)
+            Motion.animate($("r-name"), { clipPath: ["inset(0 100% -20% 0)", "inset(0 0% -20% 0)"] }, { duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] });
+        }
+        function setStage(s) {
+          if (s === stage) return;
+          stage = s;
+          update();
+        }
+        const layout = () =>
+          [hero, ...fields].map((P) => {
+            const S = P === hero ? shown : get(P.i, 1);
+            return { ...P.geo, heart: P.geo.R * S.scale * S.heartR, glyphs: P.glyphs };
+          });
+        window.Mirrell = { layout, choose, setStage, state: () => ({ cur, stage, floods: floods.length, moving: !!morph }), skinFor, contrast };
+
+        // ---------- Hold form ----------
+        const fScent = $("f-scent"), fSize = $("f-size"), fName = $("f-name"), fOut = $("f-out");
+        fScent.innerHTML = SCENTS.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+        const sizeForm = () => {
+          const set = fSize.value === "set";
+          fScent.parentElement.hidden = set;
+          $("f-all").hidden = !set;
+        };
+        fSize.addEventListener("change", sizeForm);
+        fScent.addEventListener("change", () => choose(Number(fScent.value)));
+        document.querySelectorAll("[data-hold]").forEach((a) =>
+          a.addEventListener("click", () => {
+            fSize.value = a.dataset.hold;
+            sizeForm();
+          })
+        );
+        $("hold").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = fName.value.trim();
+          if (!name) {
+            fOut.classList.remove("said");
+            fOut.textContent = "Add a name so we know whose it is.";
+            fName.focus();
+            return;
+          }
+          const what = fSize.value === "set" ? "one discovery set, $38" : `one bottle of ${SCENTS[Number(fScent.value)].name}, $148`;
+          fOut.textContent = `“Please hold ${what}, for ${name}.”`;
+          fOut.classList.add("said");
+        });
+
+        // ---------- Start: a bud in the first-spray tone, then the hour floods in ----------
+        hero.measure();
+        label();
+        sizeForm();
+        dressHours();
+        base = skinFor(0, 0);
+        if (reduce) show(get(0, 1), skinFor(0, 1));
+        else {
+          setRoot(base);
+          setPage(base);
+          shown = stateFor(0, 1, true);
+          hero.paint(shown);
+          setTimeout(() => {
+            if (!morph) show(get(cur, stage), skinFor(cur, stage), 1900);
+          }, 350);
+        }
+        function relayout() {
+          hero.measure();
+          if (floods.length) sizeFlood();
+          if (!raf) hero.paint(shown);
+          fields.forEach((P) => P.near && paintField(P));
+          paintHours();
+        }
+        let lastW = 0, lastH = 0;
+        new ResizeObserver(() => {
+          const w = hero.host.clientWidth, h = hero.host.clientHeight;
+          if (w === lastW && h === lastH) return;
+          lastW = w;
+          lastH = h;
+          relayout();
+        }).observe(hero.host);
+        document.fonts?.ready.then(relayout);
+        document.fonts?.addEventListener?.("loadingdone", relayout);
+        mq.addEventListener("change", (e) => {
+          reduce = e.matches;
+          if (reduce) show(get(cur, stage), skinFor(cur, stage));
+        });
+
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+      })();
+    </script>
+  </body>
+</html>
