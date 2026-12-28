@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400..700&display=swap"
     />
 
     <script>
@@ -59,62 +59,48 @@
 
         --breakpoint-sm: 40rem;
         --breakpoint-lg: 64rem;
+        --breakpoint-xl: 90rem;
 
         --spacing: 4px;
 
         /* HUMANLUP: studio frame only (overlay). */
         --color-accent: #2b44c7;
+
+        /* BRAND: Pewter Street. A silver ground, a violet-black ink, and one pair of colors per taste. */
+        --color-pewter: #c6cdd8;
+        --color-silver: #e4e8ee;
+        --color-night: #160a2e;
         --color-white: #ffffff;
+        --color-sour: #fff157; /* poured with lemon #ffe300, lime only in its shadows */
+        --color-lemon: #ffe300;
+        --color-sweet: #ff66a6; /* poured with cherry */
+        --color-cherry: #e2002e;
+        --color-bitter: #5b2bd6; /* poured with ink */
+        --color-inkwell: #1c0a44;
+        --color-blueberry: #2438c9; /* Harbor Blend */
+        --color-currant: #cf0a34; /* Kibira */
 
-        /* BRAND: Pewter Street. Crema paper, dark roast ink, a copper for focus. The shot itself is live. */
-        --color-bg: #efe5d6;
-        --color-raised: #faf5ec;
-        --color-fg: #21150e;
-        --color-soft: #5e4a3c;
-        --color-line: #d9c9b3;
-        --color-tint: #e6d8c4;
-        --color-brand: #21150e;
-        --color-on-brand: #f7efe3;
-        --color-copper: #9c4a1c;
-        --font-display: "Young Serif", Georgia, serif;
-        --font-body: "Figtree", system-ui, sans-serif;
-        --font-sans: "Figtree", system-ui, sans-serif;
+        --font-display: "Dela Gothic One", "Arial Black", sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
 
-        --text-caption: 12px;
-        --text-caption--line-height: 1.5;
         --text-small: 14px;
         --text-small--line-height: 1.5;
         --text-body: 16px;
         --text-body--line-height: 1.55;
         --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
         --text-lead--line-height: 1.45;
-        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
-        --text-title--line-height: 1.25;
-        --text-title--letter-spacing: -0.01em;
-        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
-        --text-heading--line-height: 1.1;
+        --text-title: clamp(20px, 18px + 0.5vw, 25px);
+        --text-title--line-height: 1.15;
+        --text-title--letter-spacing: -0.015em;
+        --text-heading: clamp(28px, 24px + 1vw, 38px);
+        --text-heading--line-height: 1.06;
         --text-heading--letter-spacing: -0.02em;
-        --text-headline: clamp(36px, 6vw, 52px);
+        --text-headline: clamp(38px, 26px + 3.1vw, 72px);
         --text-headline--line-height: 1;
         --text-headline--letter-spacing: -0.03em;
-        --text-display: clamp(44px, 8vw, 76px);
-        --text-display--line-height: 0.98;
-        --text-display--letter-spacing: -0.03em;
-        --text-poster: clamp(64px, 14vw, 184px);
-        --text-poster--line-height: 0.86;
-        --text-poster--letter-spacing: -0.045em;
-
-        --radius-xs: 2px;
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-
-        --shadow-control: 0 0 0 1px #21150e1f, 0 2px 3px 0 #21150e12, inset 0 2px 0 0 #ffffff99;
-        --shadow-card: 0 0 0 1px #21150e14, 0 0 20px 0 #21150e08, 0 36px 28px 0 #21150e06, 0 4px 5px 0 #21150e10;
 
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       @layer base {
@@ -123,6 +109,29 @@
           --gutter: 16px;
           --margin: 20px;
           --maxw: 1280px;
+          --ink: var(--color-night);
+          --paper: var(--color-white);
+          /* The last shot. The script swaps these when a verdict lands. */
+          --taste: var(--color-sour);
+          --taste-ink: var(--color-night);
+          --taste-paper: var(--color-white);
+          --deep: var(--color-lemon);
+          --deep-ink: var(--color-night);
+          --deep-paper: var(--color-white);
+        }
+        :root[data-taste="right"] {
+          --taste: var(--color-sweet);
+          --deep: var(--color-cherry);
+          --deep-ink: var(--color-white);
+          --deep-paper: var(--color-night);
+        }
+        :root[data-taste="bitter"] {
+          --taste: var(--color-bitter);
+          --taste-ink: var(--color-white);
+          --taste-paper: var(--color-night);
+          --deep: var(--color-inkwell);
+          --deep-ink: var(--color-white);
+          --deep-paper: var(--color-night);
         }
         @media (min-width: 640px) {
           :root {
@@ -142,6 +151,7 @@
           -webkit-text-size-adjust: 100%;
           text-rendering: optimizeLegibility;
           -webkit-font-smoothing: antialiased;
+          scroll-behavior: smooth;
         }
         html,
         body {
@@ -149,8 +159,8 @@
         }
         body {
           margin: 0;
-          background: var(--color-bg);
-          color: var(--color-fg);
+          background: var(--color-pewter);
+          color: var(--color-night);
           font-family: var(--font-body);
           font-size: var(--text-body);
           line-height: var(--text-body--line-height);
@@ -166,19 +176,16 @@
           text-wrap: pretty;
         }
         :focus-visible {
-          outline: 2px solid var(--color-copper);
+          outline: 3px solid var(--ink);
           outline-offset: 3px;
         }
         ::selection {
-          background: var(--color-fg);
-          color: var(--color-on-brand);
+          background: var(--color-night);
+          color: var(--color-white);
         }
         .hl-grid > * {
           grid-column: 1 / -1;
           min-width: 0;
-        }
-        .hl-motion [data-reveal] {
-          opacity: 0;
         }
         @media (prefers-reduced-motion: reduce) {
           *,
@@ -202,16 +209,6 @@
           margin-inline: auto;
           padding-inline: var(--margin);
           box-sizing: border-box;
-        }
-        .hl-sub {
-          display: grid;
-          grid-template-columns: subgrid;
-          column-gap: var(--gutter);
-        }
-        .hl-bleed {
-          grid-column: 1 / -1;
-          width: 100vw;
-          margin-inline: calc(50% - 50vw);
         }
         .hl-hit {
           min-height: 44px;
@@ -254,258 +251,465 @@
           }
         }
 
-        /* Pewter Street */
+        /* Anything the flood can reach reads its color from --ink, and goes light when the violet covers it. */
+        .wet {
+          color: var(--ink);
+        }
+        .wet.lit {
+          --ink: var(--color-white);
+          --paper: var(--color-night);
+        }
+        .on-deep {
+          --ink: var(--deep-ink);
+          --paper: var(--deep-paper);
+          background: var(--deep);
+          color: var(--ink);
+          transition:
+            background-color 700ms var(--ease-out),
+            color 200ms linear;
+        }
+        .on-taste {
+          --ink: var(--taste-ink);
+          --paper: var(--taste-paper);
+          background: var(--taste);
+          color: var(--ink);
+          transition:
+            background-color 700ms var(--ease-out),
+            color 200ms linear;
+        }
+        .on-dark {
+          --ink: var(--color-white);
+          --paper: var(--color-night);
+          color: var(--ink);
+        }
+
         .btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 8px;
-          min-height: 44px;
-          padding-inline: 20px;
-          border-radius: var(--radius-md);
-          font-size: var(--text-small);
+          gap: 10px;
+          min-height: 52px;
+          padding-inline: 24px;
+          border-radius: 999px;
+          font-size: var(--text-body);
+          line-height: 1.2;
           font-weight: 600;
           white-space: nowrap;
-          transition:
-            transform 140ms var(--ease-out),
-            background-color 140ms var(--ease-out),
-            opacity 200ms var(--ease-out);
-        }
-        .btn:hover {
-          transform: translateY(-1px);
+          background: var(--ink);
+          color: var(--paper);
+          cursor: pointer;
+          transition: transform 160ms var(--ease-out);
         }
         .btn:active {
-          transform: translateY(1px);
+          transform: scale(0.97);
         }
-        .btn-dark {
-          background: var(--color-brand);
-          color: var(--color-on-brand);
-          box-shadow: 0 2px 3px #21150e24;
+        .btn-line {
+          background: transparent;
+          color: var(--ink);
+          box-shadow: inset 0 0 0 2px var(--ink);
         }
-        .btn-quiet {
-          background: var(--color-raised);
-          color: var(--color-fg);
-          box-shadow: var(--shadow-control);
+        .btn-line:hover {
+          background: var(--ink);
+          color: var(--paper);
         }
-        .btn[disabled] {
-          opacity: 0.5;
+        .btn[aria-disabled="true"] {
           cursor: default;
-          transform: none;
+        }
+        .btn-line[aria-disabled="true"] {
+          opacity: 0.45;
+          background: transparent;
+          color: var(--ink);
         }
         .tab {
           font-variant-numeric: tabular-nums;
+        }
+
+        /* Hero */
+        .hero-h {
+          font-size: min(11.7vw, 80px);
+          line-height: 1.02;
+          letter-spacing: -0.03em;
+          text-wrap: initial;
+        }
+        .hero-h span {
+          display: block;
+          white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+          .hero-h {
+            font-size: min(11vw, 88px);
+          }
+        }
+        @media (min-width: 1024px) {
+          .hero-h {
+            font-size: min(7.1vw, 104px);
+          }
+        }
+
+        /* The key: three tastes on one clock. Zones are not to scale; the middle one is the one you want. */
+        .key {
+          display: grid;
+          grid-template-columns: 35fr 30fr 35fr;
+          row-gap: 10px;
+          font-size: 14px;
+          line-height: 1.3;
+        }
+        .key-bar {
+          position: relative;
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: subgrid;
+          height: 28px;
+          border-radius: 999px;
+          box-shadow: 0 0 0 2px var(--ink);
+        }
+        .key-bar b {
+          background: var(--color-sweet);
+        }
+        .key-bar b:first-child {
+          border-radius: 999px 0 0 999px;
+          background: var(--color-sour);
+        }
+        .key-bar b:nth-child(3) {
+          border-radius: 0 999px 999px 0;
+          background: var(--color-bitter);
+        }
+        .key strong {
+          display: block;
+          font-size: 16px;
+          font-weight: 700;
+        }
+        .hand {
+          position: absolute;
+          top: -8px;
+          bottom: -8px;
+          left: 0;
+          width: 8px;
+          margin-left: -4px;
+          border-radius: 4px;
+          background: var(--ink);
+          box-shadow: 0 0 0 3px var(--paper);
+        }
+
+        /* Coffees */
+        .recipe {
+          font-family: var(--font-display);
+          letter-spacing: -0.035em;
+          line-height: 0.98;
+        }
+        .recipe span {
+          display: block;
+          white-space: nowrap;
+        }
+
+        /* The rolled lip on top of every pool of color. */
+        .pool {
+          position: relative;
+        }
+        .lip {
+          position: absolute;
+          left: 0;
+          bottom: calc(100% - 26px);
+          width: 100%;
+          height: 76px;
+          pointer-events: none;
+        }
+
+        /* Letters */
+        .say {
+          border-radius: 32px 32px 32px 6px;
+          padding: 24px;
+        }
+        .answer {
+          border-radius: 32px 32px 6px 32px;
+          padding: 20px 24px;
+          background: var(--color-night);
+          color: var(--color-white);
+        }
+        @media (min-width: 1024px) {
+          .say {
+            border-radius: 56px 56px 56px 8px;
+            padding: 40px 48px 72px;
+          }
+          .answer {
+            border-radius: 40px 40px 8px 40px;
+            padding: 28px 36px;
+          }
+        }
+
+        /* Week */
+        .week {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .week li {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+          min-height: 56px;
+          padding: 10px var(--margin);
+        }
+        .week li span:first-child {
+          font-family: var(--font-display);
+          font-size: 20px;
+          line-height: 1.15;
+          letter-spacing: -0.015em;
+        }
+        @media (max-width: 1023.9px) {
+          .week li:last-child {
+            padding-bottom: 60px;
+          }
+        }
+        .week li[data-open] {
+          background: var(--color-silver);
+          color: var(--color-night);
+        }
+        .week li.today {
+          background: var(--taste);
+          color: var(--taste-ink);
+        }
+        @media (min-width: 1024px) {
+          .week {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+          }
+          .week li {
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 232px;
+            padding: 20px clamp(12px, 1.4vw, 20px) 76px;
+          }
+          .week li span:first-child {
+            font-size: clamp(17px, 1.6vw, 24px);
+          }
         }
       }
     </style>
   </head>
   <body>
     <main id="top">
-      <!-- Hero: the canvas covers it; the shot pours down the gap between the words and the counter. -->
-      <section class="hl-grid" aria-label="Pewter Street">
-        <div id="hero" class="hl-bleed relative isolate">
-          <canvas id="pour" class="pointer-events-none absolute inset-0 -z-10 block size-full" aria-hidden="true"></canvas>
+      <!-- Hero. The canvas covers it: the pour stands between the words and the counter, and the verdict floods the room. -->
+      <section id="hero" class="relative isolate" aria-label="Pewter Street">
+        <canvas id="pour" class="pointer-events-none absolute inset-0 -z-10 block size-full" aria-hidden="true"></canvas>
 
-          <nav class="hl-grid items-center pt-4 lg:pt-6" aria-label="Main">
-            <a href="#top" class="hl-hit col-span-2 inline-flex items-center self-center font-display text-title sm:col-span-3"
-              >Pewter Street</a
-            >
-            <div class="col-span-2 flex items-center justify-end gap-2 sm:col-span-5 lg:col-span-9 lg:gap-6">
-              <a href="#coffees" class="hl-hit hidden items-center text-small font-medium sm:inline-flex">Coffees</a>
-              <a href="#replies" class="hl-hit hidden items-center text-small font-medium sm:inline-flex">How it works</a>
-              <a href="#subscribe" class="hl-hit hidden items-center text-small font-medium lg:inline-flex">Subscribe</a>
-              <a href="#bag" id="bagLink" class="hl-hit inline-flex items-center gap-2 text-small font-medium">
-                <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
-                Bag
-                <span id="bagCount" class="tab inline-grid min-w-6 place-items-center rounded-full bg-fg px-2 text-caption font-semibold text-on-brand">0</span>
-              </a>
-            </div>
-          </nav>
+        <nav class="hl-grid items-center pt-4 lg:pt-6" aria-label="Main">
+          <a href="#top" class="wet hl-hit col-span-2 inline-flex items-center self-center whitespace-nowrap font-display text-title sm:col-span-3"
+            >Pewter Street</a
+          >
+          <div class="col-span-2 flex items-center justify-end gap-6 sm:col-span-5 lg:col-span-4 lg:col-start-9 lg:gap-4 xl:col-span-5 xl:col-start-8 xl:gap-8">
+            <a href="#coffees" class="wet hl-hit hidden items-center text-body font-medium sm:inline-flex lg:text-small xl:text-body">Coffees</a>
+            <a href="#replies" class="wet hl-hit hidden items-center text-body font-medium sm:inline-flex lg:text-small xl:text-body">How it works</a>
+            <a href="#subscribe" class="wet hl-hit hidden items-center text-body font-medium xl:inline-flex">Subscribe</a>
+            <a href="#bag" id="bagLink" class="wet btn min-h-11 px-4">
+              <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
+              Bag <span id="bagCount" class="tab">0</span>
+            </a>
+          </div>
+        </nav>
 
-          <div id="stage" class="hl-grid">
-            <div
-              class="col-span-3 row-start-1 flex flex-col justify-center pt-12 pb-12 sm:col-span-5 lg:col-span-6 lg:min-h-[calc(100svh-180px)] lg:py-16"
-            >
-              <h1 class="text-display" data-reveal="0">Your third shot is the good one.</h1>
-              <p class="mt-6 max-w-[34ch] text-lead text-soft" data-reveal="1">
-                Espresso roasted on Pewter Street in Worcester. Every bag ships with its recipe and a grind to start
-                from. Tell us how a shot tasted and we'll tell you the one thing to change.
-              </p>
-            </div>
+        <div id="stage" class="hl-grid">
+          <div class="col-span-4 col-start-1 row-start-1 flex flex-col justify-center pt-8 pb-10 sm:col-span-6 sm:col-start-1 sm:pt-12 lg:col-span-6 lg:col-start-1 lg:min-h-[calc(100svh-68px)] lg:pt-4 lg:pb-40">
+            <h1 class="hero-h"><span class="wet">Your third</span> <span class="wet">shot is the</span> <span class="wet">good one.</span></h1>
+            <p class="wet mt-6 max-w-[30ch] pr-[74px] text-lead font-medium sm:max-w-[38ch] sm:pr-0 lg:mt-8">
+              Espresso roasted on Pewter Street in Worcester. Every bag ships with its recipe and a grind to start
+              from. Tell us how a shot tasted and we'll tell you the one thing to change.
+            </p>
+          </div>
 
-            <div
-              id="spout"
-              aria-hidden="true"
-              class="col-span-1 col-start-4 row-start-1 sm:col-span-3 sm:col-start-6 lg:col-span-2 lg:col-start-7"
-            ></div>
+          <div
+            id="spout"
+            aria-hidden="true"
+            class="col-span-1 col-start-4 row-start-1 sm:col-span-1 sm:col-start-8 lg:col-span-2 lg:col-start-7"
+          ></div>
 
-            <aside
-              id="counter"
-              class="row-start-3 mt-8 mb-16 rounded-lg bg-raised p-6 shadow-card sm:col-span-6 sm:col-start-3 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:my-0 lg:self-center"
-              aria-labelledby="pull-h"
-              data-reveal="2"
-            >
-              <h2 id="pull-h" class="text-title">Harbor Blend</h2>
-              <p class="mt-1 text-small text-soft">
+          <!-- Where the pour lands. -->
+          <div id="floor" class="col-span-full row-start-2 h-24 sm:h-32 lg:row-start-1 lg:h-36 lg:self-end" aria-hidden="true"></div>
+
+          <div
+            id="counter"
+            class="row-start-3 grid gap-x-5 pt-8 pb-10 sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:block lg:self-center lg:pt-2 lg:pb-40"
+            role="group"
+            aria-labelledby="pull-h"
+          >
+            <div>
+              <h2 id="pull-h" class="wet text-title">Harbor Blend</h2>
+              <p class="wet mt-1 text-small">
                 Roasted <span id="roasted">Tuesday</span>. Pull it from day 5 to day 30.
               </p>
-              <p class="mt-4 text-body">18 g in, 36 g out, 26 to 30 seconds.</p>
+              <p class="wet mt-1 text-small">18 g in, 36 g out, 26 to 30 seconds.</p>
 
-              <div class="mt-6 flex items-center justify-between gap-3" role="group" aria-label="Grind setting">
-                <button type="button" id="finer" class="btn btn-quiet px-4">
-                  <i data-lucide="minus" class="size-4" aria-hidden="true"></i>
-                  Finer
-                </button>
-                <p class="text-center leading-none">
-                  <span class="block text-caption text-soft">Grind</span>
-                  <output id="grind" class="tab block font-sans text-heading font-semibold" aria-live="polite">11</output>
+              <div class="mt-4 flex items-center justify-between gap-2" role="group" aria-label="Grind setting">
+                <button type="button" id="finer" class="wet btn btn-line min-h-11 px-4">Finer</button>
+                <p class="wet relative text-center">
+                  <span class="sr-only">Grind</span>
+                  <output id="grind" class="block font-display text-[64px] leading-[1.05] tracking-[-0.04em]" aria-live="polite">11</output>
                 </p>
-                <button type="button" id="coarser" class="btn btn-quiet px-4">
-                  Coarser
-                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
-                </button>
+                <button type="button" id="coarser" class="wet btn btn-line min-h-11 px-4">Coarser</button>
               </div>
+              <button type="button" id="pull" class="wet btn mt-3 w-full">Pull a shot</button>
+            </div>
 
-              <button type="button" id="pull" class="btn btn-dark mt-4 w-full">
-                <i data-lucide="coffee" class="size-5" aria-hidden="true"></i>
-                Pull a shot
-              </button>
-
-              <div class="mt-6 border-t border-line pt-4">
-                <p class="tab flex justify-between text-small text-soft" aria-hidden="true">
-                  <span><span id="clock">0.0</span> seconds</span>
-                  <span><span id="grams">0.0</span> g out</span>
-                </p>
-                <div aria-live="polite" class="min-h-28">
-                  <p id="verdict" class="mt-3 font-display text-title">A fresh bag.</p>
-                  <p id="advice" class="mt-1 text-small text-soft">Start at grind 11 and stop the shot at 36 g.</p>
-                </div>
-                <button type="button" id="apply" class="btn btn-quiet mt-4" hidden>Set grind to 10</button>
-                <ol id="log" class="mt-4 flex flex-col gap-1 text-caption text-soft" aria-label="Shots from this bag"></ol>
+            <div class="mt-8 sm:mt-0 lg:mt-8">
+              <div class="wet key" role="img" aria-label="Under 26 seconds is sour, 26 to 30 is sweet, over 30 is bitter.">
+                <div class="key-bar"><b></b><b></b><b></b><i class="hand" id="hand"></i></div>
+                <span><strong>Sour</strong>under 26 s</span>
+                <span class="text-center"><strong>Sweet</strong>26 to 30 s</span>
+                <span class="text-right"><strong>Bitter</strong>over 30 s</span>
               </div>
-            </aside>
-
-            <!-- The cup level: the one place the page runs edge to edge. -->
-            <div id="floor" class="hl-bleed row-start-2 h-16 lg:h-24" aria-hidden="true"></div>
+              <p class="wet tab mt-4 text-small font-medium" aria-hidden="true">
+                <span id="clock">0.0</span> seconds, <span id="grams">0.0</span> g out
+              </p>
+              <div aria-live="polite" class="min-h-32">
+                <p id="verdict" class="wet mt-1 font-display text-heading lg:text-[clamp(28px,2.42vw,35px)]">A fresh bag.</p>
+                <p id="advice" class="wet mt-2 text-body">Start at grind 11 and stop the shot at 36 g.</p>
+              </div>
+              <button type="button" id="apply" class="wet btn btn-line invisible mt-3 min-h-11">Set grind to 10</button>
+              <ol id="log" class="sr-only" aria-label="Shots from this bag"></ol>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="coffees" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="coffees-h">
-        <div class="col-span-4 sm:col-span-6 lg:col-span-4" data-reveal="0">
-          <h2 id="coffees-h" class="text-headline">Two coffees, each with its recipe.</h2>
-          <p class="mt-4 text-body text-soft">
-            Printed on the bag, under the roast date. It's where we landed on the same grinders most of you have.
+      <section id="coffees" aria-labelledby="coffees-h">
+        <div class="on-taste">
+        <div class="hl-grid py-16 text-center lg:py-28">
+          <h2 id="coffees-h" class="mx-auto max-w-[16ch] text-headline">Two coffees, each with its recipe.</h2>
+          <p class="mx-auto mt-6 max-w-[46ch] text-lead">
+            The recipe is printed on the bag, under the roast date. It's where we landed on the same grinders most of
+            you have. The color is what you'll taste.
           </p>
         </div>
-        <ul class="hl-sub col-span-4 gap-y-12 sm:col-span-8 lg:col-span-7 lg:col-start-6">
-          <li class="hl-sub col-span-4 gap-y-4 border-t border-fg pt-6 sm:col-span-8 lg:col-span-7" data-reveal="1">
-            <div class="col-span-4 sm:col-span-3 lg:col-span-3">
-              <h3 class="text-heading">Harbor Blend</h3>
-              <p class="mt-2 text-small text-soft">Brazil and Colombia. Cocoa, orange peel, brown sugar.</p>
+        </div>
+
+        <!-- Harbor Blend: blueberry, recipe across the full width. -->
+        <article class="pool on-dark bg-blueberry" aria-labelledby="harbor-h">
+          <canvas class="lip" data-lip="blueberry" aria-hidden="true"></canvas>
+          <div class="hl-grid gap-y-10 pt-16 pb-20 lg:gap-y-16 lg:pt-28 lg:pb-32">
+            <p class="recipe text-[13.1vw] lg:text-[min(12.8vw,184px)]">
+              <span>18 in, 36 out,</span> <span>27 seconds</span> <span>at 93°C.</span>
+            </p>
+            <div class="sm:col-span-4 lg:col-span-4">
+              <h3 id="harbor-h" class="text-heading">Harbor Blend</h3>
+              <p class="mt-3 text-lead">Blueberry, plum, vanilla. Brazil and Colombia, dried in the cherry.</p>
             </div>
-            <div class="col-span-4 sm:col-span-5 lg:col-span-4">
-              <p class="text-title font-display">18 in, 36 out, 27 seconds at 93°C.</p>
-              <p class="mt-2 text-small text-soft">Start at grind 11 on most home burr grinders. Good with milk.</p>
-              <div class="mt-4 flex flex-wrap items-center gap-4">
-                <button type="button" class="btn btn-dark" data-add="Harbor Blend">
-                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
-                  Add 12 oz, $21
-                </button>
-              </div>
+            <div class="sm:col-span-4 lg:col-span-4 lg:col-start-7">
+              <p class="text-lead">Start at grind 11 on most home burr grinders. Good with milk.</p>
+              <button type="button" class="btn mt-6" data-add="Harbor Blend" data-price="21">Add 12 oz, $21</button>
             </div>
-          </li>
-          <li class="hl-sub col-span-4 gap-y-4 border-t border-fg pt-6 sm:col-span-8 lg:col-span-7" data-reveal="2">
-            <div class="col-span-4 sm:col-span-3 lg:col-span-3">
-              <h3 class="text-heading">Kibira</h3>
-              <p class="mt-2 text-small text-soft">Washed, from the Kibira hills in Burundi. Red currant, honey, black tea.</p>
-            </div>
-            <div class="col-span-4 sm:col-span-5 lg:col-span-4">
-              <p class="text-title font-display">18 in, 40 out, 29 seconds at 94°C.</p>
-              <p class="mt-2 text-small text-soft">
-                Start at grind 9. It runs a little longer than the blend, so give it the extra 4 g.
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-4">
-                <button type="button" class="btn btn-dark" data-add="Kibira">
-                  <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
-                  Add 12 oz, $24
-                </button>
-              </div>
-            </div>
-          </li>
-        </ul>
+          </div>
+        </article>
+
+        <!-- Kibira: red currant, everything on the center line. -->
+        <article class="pool on-dark bg-currant text-center" aria-labelledby="kibira-h">
+          <canvas class="lip" data-lip="currant" aria-hidden="true"></canvas>
+          <div class="hl-grid justify-items-center pt-16 pb-16 lg:pt-28 lg:pb-28">
+            <h3 id="kibira-h" class="text-headline">Kibira</h3>
+            <p class="mt-3 max-w-[40ch] text-lead">
+              Red currant, honey, black tea. Washed, from the Kibira hills in Burundi.
+            </p>
+            <p class="recipe my-10 text-[min(12.4vw,140px)] lg:my-14">
+              <span>18 in,</span> <span>40 out,</span> <span>29 seconds</span> <span>at 94°C.</span>
+            </p>
+            <p class="max-w-[40ch] text-lead">
+              Start at grind 9. It runs a little longer than the blend, so give it the extra 4&nbsp;g.
+            </p>
+            <button type="button" class="btn mt-6" data-add="Kibira" data-price="24">Add 12 oz, $24</button>
+          </div>
+        </article>
       </section>
 
-      <section id="replies" class="hl-grid gap-y-8 border-t border-line py-16 lg:py-24" aria-labelledby="replies-h">
-        <div class="col-span-4 sm:col-span-5 lg:col-span-5" data-reveal="0">
+      <section id="replies" class="hl-grid gap-y-12 py-16 lg:py-28" aria-labelledby="replies-h">
+        <div class="sm:col-span-8 lg:sticky lg:top-12 lg:col-span-4 lg:self-start">
           <h2 id="replies-h" class="text-headline">Tell us how it tasted.</h2>
-          <p class="mt-4 text-body text-soft">
-            Reply to the email your bag ships with, or text 508-555-0144. Someone on the roasting floor writes back,
-            most days within the hour. One change at a time, never three.
+          <p class="mt-6 max-w-[44ch] text-body">
+            Reply to the email your bag ships with, or text us. Someone on the roasting floor writes back, most days
+            within the hour. One change at a time, never three.
           </p>
+          <a href="sms:+15085550144" class="btn mt-6">Text 508-555-0144</a>
         </div>
-        <ol class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-6 lg:col-start-7">
-          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="1">
-            <p class="text-small text-soft">Dana, Somerville</p>
-            <p class="mt-1 text-lead">"Sour, and it ran out in 21 seconds."</p>
-            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">One step finer. Change nothing else.</p>
+        <ol class="grid gap-y-12 lg:col-span-8 lg:col-start-5 lg:gap-y-16 lg:pl-6">
+          <li>
+            <div class="say mr-8 bg-sour lg:mr-32">
+              <p class="text-body font-semibold">Dana, Somerville</p>
+              <p class="mt-2 font-display text-heading lg:text-[44px]">Sour, and it ran out in 21 seconds.</p>
+            </div>
+            <p class="answer relative -mt-3 ml-auto w-fit max-w-[88%] text-lead font-medium lg:-mt-10">One step finer. Change nothing else.</p>
           </li>
-          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="2">
-            <p class="text-small text-soft">Marcus, Providence</p>
-            <p class="mt-1 text-lead">"Bitter, 33 seconds, the crema went dark and spotty."</p>
-            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">One step coarser, same dose.</p>
+          <li>
+            <div class="say on-dark mr-8 bg-bitter lg:mr-20 lg:ml-12">
+              <p class="text-body font-semibold">Marcus, Providence</p>
+              <p class="mt-2 font-display text-heading lg:text-[44px]">Bitter, 33 seconds, the crema went dark and spotty.</p>
+            </div>
+            <p class="answer relative -mt-3 ml-auto w-fit max-w-[88%] text-lead font-medium lg:-mt-10">One step coarser, same dose.</p>
           </li>
-          <li class="col-span-4 sm:col-span-8 lg:col-span-6" data-reveal="3">
-            <p class="text-small text-soft">Priya, Worcester</p>
-            <p class="mt-1 text-lead">"28 seconds and it tastes like orange peel."</p>
-            <p class="mt-3 border-l-2 border-copper pl-4 font-display text-title">
-              That's the one. Write grind 9 on the bag.
-            </p>
+          <li>
+            <div class="say mr-8 bg-sweet lg:mr-32">
+              <p class="text-body font-semibold">Priya, Worcester</p>
+              <p class="mt-2 font-display text-heading lg:text-[44px]">28 seconds and it tastes like blueberries.</p>
+            </div>
+            <p class="answer relative -mt-3 ml-auto w-fit max-w-[88%] text-lead font-medium lg:-mt-10">That's the one. Write grind 9 on the bag.</p>
           </li>
         </ol>
       </section>
 
-      <div class="bg-fg text-on-brand">
-      <section id="subscribe" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="subscribe-h">
-        <h2 id="subscribe-h" class="col-span-4 text-display sm:col-span-7 lg:col-span-7" data-reveal="0">
-          A fresh bag every two weeks.
-        </h2>
-        <div class="col-span-4 sm:col-span-6 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal="1">
-          <p class="text-lead">
-            $18 a bag instead of $21, shipped the day after we roast. Your recipe comes with every one, adjusted if
-            you've told us your grinder.
-          </p>
-          <p class="mt-4 text-small opacity-80">Skip a delivery or stop from any email.</p>
-          <button
-            type="button"
-            id="sub"
-            class="btn mt-6 bg-on-brand text-fg"
-            data-add="Harbor Blend, every two weeks"
-          >
-            <i data-lucide="repeat" class="size-4" aria-hidden="true"></i>
-            Start a subscription
-          </button>
+      <!-- Subscription: the price is the picture, on the color of the last shot. -->
+      <section id="subscribe" class="pool on-taste" aria-labelledby="subscribe-h">
+        <canvas class="lip" data-lip="taste" aria-hidden="true"></canvas>
+        <div class="hl-grid items-center gap-y-6 pt-16 pb-14 lg:pt-28 lg:pb-32">
+          <p class="recipe mb-[0.07em] text-[38vw] leading-[0.95]! lg:mb-0 sm:text-[34vw] sm:col-span-8 lg:col-span-7 lg:text-[min(21.5vw,318px)]" aria-hidden="true">$18</p>
+          <div class="sm:col-span-6 lg:col-span-5 lg:col-start-8">
+            <h2 id="subscribe-h" class="text-headline">A fresh bag every two weeks.</h2>
+            <p class="mt-6 text-lead">
+              $18 a bag instead of $21, shipped the day after we roast. Your recipe comes with every one, adjusted if
+              you've told us your grinder.
+            </p>
+            <button type="button" id="sub" class="btn mt-6" data-add="Harbor Blend every two weeks" data-price="18">
+              Start a subscription
+            </button>
+            <p class="mt-4 text-body">Skip a delivery or stop from any email.</p>
+          </div>
         </div>
       </section>
-      </div>
 
-      <section id="visit" class="hl-grid gap-y-6 py-16 lg:py-24" aria-labelledby="visit-h">
-        <h2 id="visit-h" class="col-span-4 text-headline sm:col-span-5 lg:col-span-5" data-reveal="0">
-          Or bring your basket to the counter.
-        </h2>
-        <div class="col-span-4 sm:col-span-6 lg:col-span-5 lg:col-start-7" data-reveal="1">
-          <p class="text-lead">44 Pewter Street, Worcester, Massachusetts. Wednesday to Sunday, 7 to 2.</p>
-          <p class="mt-4 text-body text-soft">
+      <section id="visit" class="pool on-deep" aria-labelledby="visit-h">
+        <canvas class="lip" data-lip="deep" aria-hidden="true"></canvas>
+        <div class="hl-grid gap-y-8 pt-16 pb-12 lg:pt-28 lg:pb-16">
+          <h2 id="visit-h" class="text-center text-[min(8.2vw,106px)] leading-[1] tracking-[-0.035em] lg:text-[min(7.3vw,106px)]">
+            Or bring your basket to 44&nbsp;Pewter&nbsp;Street.
+          </h2>
+          <p class="text-lead font-medium sm:col-span-3 lg:col-span-4 lg:col-start-2">
+            Worcester, Massachusetts. Wednesday to Sunday, 7&nbsp;to&nbsp;2.
+          </p>
+          <p class="text-body sm:col-span-5 lg:col-span-6 lg:col-start-6">
             Bring your portafilter basket and a half bag. We'll pull on our grinder and yours side by side and write
             your number down before you leave. We roast Monday and Thursday mornings, so the room smells like it.
           </p>
-          <p id="bag" class="mt-6 text-small text-soft" aria-live="polite">Your bag is empty.</p>
         </div>
+        <ul class="week" id="week" aria-label="This week at the counter">
+          <li><span>Monday</span><span>Roasting, closed</span></li>
+          <li><span>Tuesday</span><span>Closed</span></li>
+          <li data-open><span>Wednesday</span><span>7 to 2</span></li>
+          <li data-open><span>Thursday</span><span>7 to 2, roasting</span></li>
+          <li data-open><span>Friday</span><span>7 to 2</span></li>
+          <li data-open><span>Saturday</span><span>7 to 2</span></li>
+          <li data-open><span>Sunday</span><span>7 to 2</span></li>
+        </ul>
       </section>
     </main>
 
-    <footer class="hl-grid border-t border-line py-8">
-      <a href="https://humanlup.com" class="hl-hit inline-flex items-center text-caption text-soft hover:text-fg">Built by Lupo</a>
-    </footer>
+    <div class="pool on-taste">
+      <canvas class="lip" data-lip="taste" aria-hidden="true"></canvas>
+      <section id="bag" class="hl-grid gap-y-6 pt-16 pb-10 lg:pt-24" aria-label="Your bag">
+        <p id="bagLine" class="font-display text-heading sm:col-span-8 lg:col-span-8" aria-live="polite">Your bag is empty.</p>
+        <div class="sm:col-span-8 lg:col-span-4 lg:justify-self-end">
+          <a href="#coffees" id="bagGo" class="btn">Pick a coffee</a>
+          <button type="button" id="bagClear" class="btn btn-line" hidden>Empty the bag</button>
+        </div>
+      </section>
+      <footer class="hl-grid pb-6">
+        <a href="https://humanlup.com" class="hl-hit inline-flex items-center justify-self-start text-small font-medium underline-offset-4 hover:underline">Built by Lupo</a>
+      </footer>
+    </div>
 
     <div class="hl-overlay" aria-hidden="true" hidden>
       <div class="hl-grid">
@@ -516,6 +720,231 @@
 
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+
+    <!-- The liquid. One height field: a tapering stream, the folds it lays down, and the pool. Lit as gloss. -->
+    <script type="x-shader/x-fragment" id="liquid">
+      precision highp float;
+      uniform vec2 uRes;      // canvas size in CSS px
+      uniform float uDpr;
+      uniform float uX;       // stream center
+      uniform float uHalf;    // stream half-width at the spout
+      uniform float uSurf;    // pool surface
+      uniform float uBot;     // pool bottom
+      uniform float uT;       // flow clock, seconds
+      uniform float uBorn;    // flow clock when this shot left the spout
+      uniform float uD;       // how long this shot pours
+      uniform float uFront;   // y of the falling head, or 1e5 once the stream stands
+      uniform float uEnd;     // where this shot ends: 0 sour, 1 sweet, 2 bitter
+      uniform float uOld;     // taste already standing in the stream
+      uniform float uPool;    // taste in the pool
+      uniform float uPoolOld;
+      uniform float uSpread;  // how far the new taste has crossed the pool
+      uniform float uFold;    // fold clock
+      uniform float uLaid;    // 0 before anything lands, 1 once it has
+      uniform float uRip;     // ripple
+      uniform vec2 uFlood;    // flood top and bottom
+      uniform float uFloodTaste;
+      uniform float uWave;
+      uniform float uSwell;   // how far the resting surface rolls
+      uniform vec3 uTint[3];  // light, deep and edge color for the still pools further down
+      uniform float uStill;   // 1 when drawing one of those
+
+      const float V0 = 420.0, G = 900.0;
+
+      vec3 tri(vec3 a, vec3 b, vec3 c, float v) {
+        v = clamp(v, 0.0, 2.0); return v < 1.0 ? mix(a, b, v) : mix(b, c, v - 1.0);
+      }
+      // One pair of colors per taste, plus the shade the pair falls to at its edges.
+      vec3 lightTone(float v) { if (uStill > .5) return uTint[0]; return tri(vec3(1.0, .945, .341), vec3(1.0, .40, .651), vec3(.357, .169, .839), v); }
+      vec3 deepTone(float v)  { if (uStill > .5) return uTint[1]; return tri(vec3(1.0, .890, .0), vec3(.886, .0, .18), vec3(.11, .039, .267), v); }
+      vec3 darkTone(float v)  { if (uStill > .5) return uTint[2]; return tri(vec3(.56, .70, .0), vec3(.42, .0, .17), vec3(.03, .0, .09), v); }
+
+      float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+      }
+      float tau(float y) { return (sqrt(V0 * V0 + 2.0 * G * max(y, 0.0)) - V0) / G; }
+
+      float tasteAt(float e) {
+        float u = clamp(e / uD, 0.0, 1.0);
+        float n = uEnd < .5 ? 0.0 : uEnd < 1.5 ? smoothstep(.28, .62, u) : smoothstep(.12, .34, u) + smoothstep(.44, .72, u);
+        return mix(uOld, n, smoothstep(-.015, .03, e));
+      }
+      float flowAt(float e) {
+        float u = clamp(e / uD, 0.0, 1.0);
+        float w = mix(.45, 1.0, smoothstep(.0, .17, u)) * (1.0 - .12 * smoothstep(.6, .95, u));
+        return mix(.88, w, smoothstep(-.09, .05, e));
+      }
+
+      // A rounded bar: height over the page, and signed distance to its edge.
+      vec2 dome(float sd, float r, float ht) {
+        float m = 1.0 + sd / r;
+        float z = m < 1.0 ? ht * sqrt(max(0.0, 1.0 - m * m * mix(m, 1.0, .75))) : -(m - 1.0) * r * 30.0;
+        return vec2(z, sd);
+      }
+      vec2 join(vec2 a, vec2 b, float kz, float ks) {
+        float h = clamp(.5 + .5 * (b.x - a.x) / kz, 0.0, 1.0);
+        float g = clamp(.5 + .5 * (a.y - b.y) / ks, 0.0, 1.0);
+        return vec2(mix(a.x, b.x, h) + kz * h * (1.0 - h), mix(a.y, b.y, g) - ks * g * (1.0 - g));
+      }
+
+      float surfAt(float x) {
+        float d = abs(x - uX);
+        float w = sin(d * .034 - uT * 7.0) * exp(-d / 260.0) * 7.0 * uRip;
+        w += uSwell * (sin(x * .0085 + uT * .9) * 2.6 + sin(x * .021 - uT * 1.3) * 1.2);
+        return uSurf + w - 16.0 * uLaid * exp(-d * d / (uHalf * uHalf * 14.0));
+      }
+
+      float foot(float s) { return cos(3.14159 * s); }
+
+      vec2 field(vec2 p) {
+        vec2 o = vec2(-1e4, 1e4);
+        float su = surfAt(p.x);
+        float R = uHalf;
+
+        // The pool: a thick slab with a rolled lip.
+        float lip = 30.0;
+        float d = su - p.y;
+        if (uLaid > 0.0 || uSurf < uBot - 1.0) {
+          float m = clamp(1.0 + d / lip, 0.0, 1.0);
+          float z = (d > 0.0 ? -d * 30.0 : lip * sqrt(1.0 - m * m)) + R * 2.4;
+          z += 2.2 * noise(vec2(p.x * .007, (p.y - su) * .045 + uT * .12)) ;
+          o = vec2(z, d);
+        }
+
+        // The stream.
+        if (p.y < uSurf + 6.0) {
+          float y = p.y;
+          float v = sqrt(V0 * V0 + 2.0 * G * max(y, 0.0));
+          float e = uT - uBorn - tau(y);
+          float k = clamp(y / uSurf, 0.0, 1.0);
+          float near = smoothstep(uSurf - R * 2.6, uSurf - R * .5, y) * uLaid;
+          float cx = uX + sin(y * .0055 - uT * 1.1) * R * .09 * k + foot(uFold) * R * .42 * near;
+          float w = R * pow(V0 / v, .38) * flowAt(e);
+          w *= 1.0 + .07 * sin(y * .013 - uT * 4.2) * k + .05 * (noise(vec2(3.0, y * .012 - uT * 5.0)) - .5);
+          w *= 1.0 + .34 * near;
+          float sd = abs(p.x - cx) - w;
+          float zz = w;
+          vec2 s = dome(sd, w, zz);
+          // Long slow swells so the highlight wanders.
+          s.x += w * .12 * (noise(vec2((p.x - cx) / w * 1.1 + 4.0, y * .006 - uT * 2.6)) - .5);
+          if (uFront < 1e4) {
+            float br = w * 1.22;
+            vec2 b = dome(length((p - vec2(cx, uFront - br)) * vec2(1.0, .82)) - br, br, br * .95);
+            if (y > uFront - br) s = vec2(-1e4, 1e4);
+            s = join(s, b, 10.0, 26.0);
+          }
+          o = join(o, s, 10.0, 16.0);
+        }
+
+        // The folds: each swing of the stream lays one soft bar on the last, and the pile sinks.
+        if (uLaid > 0.0 && p.y > uSurf - R * 2.6) {
+          float k0 = floor(uFold), f = fract(uFold);
+          for (int i = 3; i >= 0; i--) {
+            float age = f + float(i);
+            float side = mod(k0 - float(i), 2.0) < .5 ? 1.0 : -1.0;
+            float grow = smoothstep(0.0, .85, age);
+            float hl = R * (.42 + .34 * age) * mix(.35, 1.0, grow) * uLaid;
+            float r = R * (.27 + .025 * age);
+            vec2 c = vec2(uX + side * R * mix(.34, .10, grow), uSurf + R * .10 - (2.95 - age) * R * .42);
+            vec2 q = p - c;
+            float a = side * -.13 * mix(1.0, .55, age / 3.0);
+            q = vec2(q.x * cos(a) - q.y * sin(a), q.x * sin(a) + q.y * cos(a));
+            q.y -= q.x * q.x / (R * 9.0) * -1.0;
+            q.x -= clamp(q.x, -hl, hl);
+            vec2 b = dome(length(q) - r, r, r * 1.15);
+            // Lower loops reach further toward you; the stream drops in behind the top one.
+            b.x += R * (.95 + .22 * age);
+            o = join(o, b, 6.0, 10.0);
+          }
+        }
+        return o;
+      }
+
+      vec3 gloss(vec3 n, float v, float streak, float shade) {
+        vec3 A = lightTone(v), B = deepTone(v), K = darkTone(v);
+        vec3 c = mix(B, A, streak);
+        float f = 1.0 - n.z;
+        // Volume first: lit from the upper left, deep where it turns away.
+        float lit = dot(n, normalize(vec3(-.55, -.45, .75)));
+        c = mix(c, K, smoothstep(.62, -.15, lit) * .62);
+        c = mix(c, A, smoothstep(.80, 1.0, lit) * .22);
+        c = mix(c, K, smoothstep(.55, .97, f) * .75);
+        // Light carried through the liquid to the far side.
+        float far = dot(n.xy, normalize(vec2(.92, .38)));
+        c = mix(c, A, smoothstep(.52, .80, far) * smoothstep(.985, .86, far) * .75);
+        c = mix(c, K, shade * .7);
+        vec3 r = vec3(2.0 * n.z * n.xy, 2.0 * n.z * n.z - 1.0);
+        // A tall window at the left with one crossbar, and a strip light overhead.
+        float win = smoothstep(-.985, -.90, r.x) * smoothstep(-.60, -.72, r.x) * smoothstep(-.80, -.60, r.y) * smoothstep(.55, .30, r.y);
+        float over = smoothstep(-.985, -.90, r.y) * smoothstep(-.55, -.72, r.y) * smoothstep(.75, .45, abs(r.x));
+        // Seen again at the very edge, both are half as bright.
+        float once = mix(.38, 1.0, smoothstep(.62, .76, n.z));
+        c = mix(c, vec3(1.0), once * max(win, over) * .93 * (1.0 - smoothstep(.0, .85, shade) * .95));
+        c = mix(c, mix(A, vec3(1.0), .35), smoothstep(-.60, .0, r.x) * smoothstep(.0, -.60, r.x) * .3);
+        return c;
+      }
+
+      void main() {
+        vec2 p = vec2(gl_FragCoord.x / uDpr, uRes.y - gl_FragCoord.y / uDpr);
+        vec4 col = vec4(0.0);
+
+        // The flood is flat color. Only its moving edge carries light.
+        float amp = uWave * 16.0;
+        float ft = uFlood.x + amp * (sin(p.x * .006 + uT * 2.0 + uFlood.x * .01) + .5 * sin(p.x * .017 - uFlood.x * .02));
+        float fb = uFlood.y - amp * sin(p.x * .008 + uFlood.y * .01);
+        float inF = clamp((p.y - ft) * uDpr + .5, 0.0, 1.0) * clamp((fb - p.y) * uDpr + .5, 0.0, 1.0);
+        if (uFlood.y > uFlood.x && inF > 0.0) {
+          vec3 fc = lightTone(uFloodTaste);
+          float edge = min(p.y - ft, fb - p.y);
+          fc = mix(fc, deepTone(uFloodTaste), smoothstep(12.0, 0.0, edge) * step(.01, uWave) * .8);
+          col = vec4(fc, 1.0) * inF;
+        }
+
+        float reach = uHalf * (p.y < uSurf - uHalf * 2.6 ? 1.7 : 2.6);
+        bool close = abs(p.x - uX) < reach && p.y < uBot;
+        bool pool = p.y > uSurf - 46.0 && p.y < uBot + 1.0;
+        if (close || pool) {
+          vec2 o = field(p);
+          float a = clamp(.5 - o.y * uDpr, 0.0, 1.0) * clamp((uBot - p.y) * uDpr + .5, 0.0, 1.0);
+          if (a > 0.0) {
+            float h = .9;
+            // Slope from the calmer side, so a loop in front of another keeps a clean edge.
+            float xa = o.x - field(p - vec2(h, 0)).x, xb = field(p + vec2(h, 0)).x - o.x;
+            float ya = o.x - field(p - vec2(0, h)).x, yb = field(p + vec2(0, h)).x - o.x;
+            vec3 n = normalize(vec3(-(abs(xa) < abs(xb) ? xa : xb), -(abs(ya) < abs(yb) ? ya : yb), h));
+            // A loop throws a little shade on whatever sits behind it.
+            float shade = 0.0;
+            if (close && p.y > uSurf - uHalf * 2.3 && p.y < surfAt(p.x)) {
+              for (int i = 1; i <= 8; i++) shade += .125 * smoothstep(12.0, 34.0, field(p + vec2(.8, uHalf * .03) * float(i)).x - o.x);
+              shade = max(shade, .9 * smoothstep(uSurf - uHalf * 2.3, uSurf - uHalf * 1.5, p.y) * smoothstep(.25, 1.2, abs(xa - xb) + abs(ya - yb)));
+            }
+            // Which moment of the shot is this drop from?
+            float inPool = smoothstep(-6.0, 26.0, p.y - surfAt(p.x)) ;
+            float e = uT - uBorn - tau(min(p.y, uSurf));
+            float vs = tasteAt(e);
+            float edge = uSpread - abs(p.x - uX) + 46.0 * (noise(vec2(p.x * .012, p.y * .05)) - .5);
+            float vp = mix(uPoolOld, uPool, smoothstep(-30.0, 50.0, edge));
+            // Streaks of the lighter color pulled long by the fall.
+            float sx = (p.x - uX) / uHalf;
+            float st = noise(vec2(sx * 2.6 + 8.0, (e) * 1.15)) * .62 + noise(vec2(sx * 6.0, (e) * 2.1 + 5.0)) * .38;
+            float sp = noise(vec2(p.x * .0042 + 2.0, (p.y - uSurf) * .045 + sin(p.x * .006) * 1.4)) * .7 + noise(vec2(p.x * .012, (p.y - uSurf) * .10)) * .3;
+            float streak = mix(smoothstep(.46, .78, st) * .62, smoothstep(.5, .82, sp) * .5, inPool);
+            // Tastes marble, they never blend: a drop is one or the other.
+            float mst = noise(vec2(sx * 2.1 + 1.0, e * 1.9)) * .6 + noise(vec2(sx * 5.0 + 3.0, e * 3.6)) * .4;
+            float msp = noise(vec2(p.x * .006 + 7.0, (p.y - uSurf) * .05 + sin(p.x * .007) * 1.6));
+            vs = floor(vs) + smoothstep(-.05, .05, fract(vs) - mix(.04, .96, smoothstep(.2, .8, mst)));
+            vp = floor(vp) + smoothstep(-.05, .05, fract(vp) - mix(.04, .96, smoothstep(.12, .88, msp)));
+            float v = mix(vs, vp, step(.5, inPool));
+            streak *= 1.0 - uStill;
+            vec3 c = gloss(n, v, streak, shade);
+            col = mix(col, vec4(c, 1.0), a);
+          }
+        }
+        gl_FragColor = col;
+      }
+    </script>
     <script>
       (() => {
         const root = document.documentElement;
@@ -535,38 +964,48 @@
           HL.toggleGrid();
         });
         if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
-        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
-        if (window.Motion && !reduce) {
-          root.classList.add("hl-motion");
-          Motion.inView(
-            "[data-reveal]",
-            (el) => {
-              Motion.animate(
-                el,
-                { opacity: [0, 1], y: [16, 0] },
-                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
-              );
-            },
-            { amount: 0.15 }
-          );
-        }
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 2 } });
+        const $ = (id) => document.getElementById(id);
 
         /* ---------- Bag ---------- */
-        const bag = [];
-        const bagCount = document.getElementById("bagCount");
-        const bagLine = document.getElementById("bag");
+        let bag = [];
+        function showBag() {
+          $("bagCount").textContent = bag.length;
+          const total = bag.reduce((s, b) => s + b.price, 0);
+          const names = [...new Set(bag.map((b) => b.name))].map((n) => {
+            const c = bag.filter((b) => b.name === n).length;
+            return `${c} ${n}`;
+          });
+          $("bagLine").textContent = bag.length ? `In your bag: ${names.join(", ")}. $${total}.` : "Your bag is empty.";
+          $("bagGo").hidden = bag.length > 0;
+          $("bagClear").hidden = bag.length === 0;
+        }
         document.querySelectorAll("[data-add]").forEach((b) => {
           b.addEventListener("click", () => {
-            bag.push(b.dataset.add);
-            bagCount.textContent = bag.length;
-            bagLine.textContent = `In your bag: ${bag.join(", ")}.`;
-            if (window.Motion && !reduce) Motion.animate(bagCount, { scale: [1, 1.25, 1] }, { duration: 0.32 });
+            bag.push({ name: b.dataset.add, price: Number(b.dataset.price) });
+            showBag();
+            const was = (b.dataset.label ??= b.textContent.trim());
+            b.textContent = "In your bag";
+            clearTimeout(b._t);
+            b._t = setTimeout(() => (b.textContent = was), 1400);
+            if (window.Motion && !reduce) Motion.animate(b, { scale: [1, 1.05, 1] }, { duration: 0.32 });
           });
         });
+        $("bagClear").onclick = () => {
+          bag = [];
+          showBag();
+          $("bagGo").focus();
+        };
 
-        /* ---------- Roast date: five days ago ---------- */
+        /* ---------- Dates ---------- */
+        // Both read the roastery's clock, not the visitor's.
+        const SHOP = "America/New_York";
         const r = new Date(Date.now() - 5 * 864e5);
-        document.getElementById("roasted").textContent = r.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        $("roasted").textContent = r.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: SHOP });
+        const day = new Date().toLocaleDateString("en-US", { weekday: "long", timeZone: SHOP });
+        const today = [...$("week").children].find((li) => li.firstElementChild.textContent === day);
+        today.classList.add("today");
+        today.lastElementChild.textContent = `Today: ${today.lastElementChild.textContent.toLowerCase()}`;
 
         /* ---------- The shot ---------- */
         // Grind 9 lands in 28 s. Each step finer adds 3.5 s; each step coarser takes it away.
@@ -575,34 +1014,31 @@
           GMAX = 14;
         const TARGET = { dose: 18, out: 36, lo: 26, hi: 30 };
         const shotTime = (g) => 28 + (9 - g) * 3.5;
+        const TASTE = { sour: 0, right: 1, bitter: 2 };
         const shots = [];
         let grind = 11;
-
-        const $ = (id) => document.getElementById(id);
-        const els = {
-          grind: $("grind"),
-          finer: $("finer"),
-          coarser: $("coarser"),
-          pull: $("pull"),
-          clock: $("clock"),
-          grams: $("grams"),
-          verdict: $("verdict"),
-          advice: $("advice"),
-          apply: $("apply"),
-          log: $("log"),
-        };
+        const els = Object.fromEntries(
+          ["grind", "finer", "coarser", "pull", "clock", "grams", "verdict", "advice", "apply", "log", "hand"].map((k) => [k, $(k)])
+        );
+        const off = (b, v) => b.setAttribute("aria-disabled", v ? "true" : "false");
 
         function setGrind(g) {
           grind = Math.max(GMIN, Math.min(GMAX, g));
           els.grind.textContent = grind;
-          els.finer.disabled = grind <= GMIN;
-          els.coarser.disabled = grind >= GMAX;
+          off(els.finer, pouring || grind <= GMIN);
+          off(els.coarser, pouring || grind >= GMAX);
         }
-        els.finer.onclick = () => setGrind(grind - 1);
-        els.coarser.onclick = () => setGrind(grind + 1);
+        els.finer.onclick = () => pouring || turn(grind - 1);
+        els.coarser.onclick = () => pouring || turn(grind + 1);
+        const offer = (v) => els.apply.classList.toggle("invisible", !v);
+        function turn(g) {
+          setGrind(g);
+          if (Number(els.apply.dataset.g) === grind) offer(false);
+        }
 
+        const secs = (T) => T.toFixed(1).replace(/\.0$/, "");
         function read(T) {
-          const s = T.toFixed(1).replace(/\.0$/, "");
+          const s = secs(T);
           if (T < TARGET.lo)
             return {
               verdict: `Sour, ${s} seconds.`,
@@ -630,369 +1066,402 @@
           els.log.innerHTML = "";
           shots.slice(-3).forEach((s, i, arr) => {
             const li = document.createElement("li");
-            const n = shots.length - arr.length + i + 1;
-            li.textContent = `Shot ${n}, grind ${s.g}: ${s.taste}, ${s.T.toFixed(1).replace(/\.0$/, "")} s`;
+            li.textContent = `Shot ${shots.length - arr.length + i + 1}, grind ${s.g}: ${s.taste}, ${secs(s.T)} seconds`;
             els.log.append(li);
           });
         }
 
-        els.apply.onclick = () => {
-          setGrind(Number(els.apply.dataset.g));
-          els.apply.hidden = true;
-          els.pull.focus();
-        };
-
-        /* ---------- Canvas ---------- */
-        const hero = $("hero");
-        const cv = $("pour");
-        const ctx = cv.getContext("2d");
-        const spoutEl = $("spout");
-        const floorEl = $("floor");
-        let W = 0,
-          H = 0,
-          dpr = 1,
-          sx = 0,
-          floorTop = 0,
-          floorH = 0,
-          fadeTop = 0;
-
-        function measure() {
-          const hr = hero.getBoundingClientRect();
-          dpr = Math.min(2, devicePixelRatio || 1);
-          W = hr.width;
-          H = hr.height;
-          cv.width = Math.round(W * dpr);
-          cv.height = Math.round(H * dpr);
-          const sr = spoutEl.getBoundingClientRect();
-          sx = sr.left - hr.left + sr.width / 2;
-          const fr = floorEl.getBoundingClientRect();
-          floorTop = fr.top - hr.top;
-          floorH = fr.height;
-          // If the stream would cross a nav link (phones, tablets), start it under the nav.
-          fadeTop = 0;
-          document.querySelectorAll('nav[aria-label="Main"] a').forEach((a) => {
-            const br = a.getBoundingClientRect();
-            if (br.width && sx > br.left - 16 && sx < br.right + 16) fadeTop = Math.max(fadeTop, br.bottom - hr.top + 12);
-          });
-          if (!running) draw(performance.now());
+        // The key: 0 to 26 s is the first 35 percent, 26 to 30 the middle, 30 to 49 the rest.
+        function hand(T) {
+          const x = T < 26 ? (T / 26) * 35 : T <= 30 ? 35 + ((T - 26) / 4) * 30 : 65 + (Math.min(T - 30, 19) / 19) * 34;
+          els.hand.style.left = `${Math.max(1, x)}%`;
         }
 
-        // Smooth 1D value noise for the striping.
-        const NOISE = Array.from({ length: 256 }, (_, i) => {
-          const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
-          return x - Math.floor(x);
-        });
-        const noise = (x) => {
-          const i = Math.floor(x),
-            f = x - i,
-            u = f * f * (3 - 2 * f);
-          return NOISE[i & 255] * (1 - u) + NOISE[(i + 1) & 255] * u;
+        els.apply.onclick = () => {
+          setGrind(Number(els.apply.dataset.g));
+          els.pull.focus();
+          offer(false);
         };
+
         const lerp = (a, b, t) => a + (b - a) * t;
         const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
         const smooth = (a, b, x) => {
           const t = clamp((x - a) / (b - a), 0, 1);
           return t * t * (3 - 2 * t);
         };
+        // Flow over the shot: a thread during pre-infusion, a full stream, then it thins. Grams follow its integral.
+        const flow = (u) => 0.02 + smooth(0.02, 0.24, u) * (1 - 0.3 * smooth(0.55, 1, u));
+        const CUM = [0];
+        for (let i = 0; i < 400; i++) CUM.push(CUM[i] + flow((i + 0.5) / 400));
+        const poured = (u) => {
+          const i = clamp(u, 0, 1) * 400;
+          const a = Math.floor(i);
+          return lerp(CUM[a], CUM[Math.min(400, a + 1)], i - a) / CUM[400];
+        };
 
-        // Color over the shot: ristretto dark, then hazel, then the stripes, then blonde.
-        const STOPS = [
-          [0, [30, 14, 7]],
-          [0.28, [66, 30, 12]],
-          [0.52, [112, 56, 22]],
-          [0.78, [160, 98, 48]],
-          [1, [204, 158, 98]],
-        ];
-        function shotColor(u, k) {
-          // k > 0: a fast, sour shot (pale early). k < 0: slow and bitter (stays dark).
-          let v = k > 0 ? clamp(u + 0.28 * k, 0, 1) : clamp(u * (1 + 0.45 * k), 0, 1);
-          let i = 0;
-          while (i < STOPS.length - 2 && v > STOPS[i + 1][0]) i++;
-          const [a, ca] = STOPS[i],
-            [b, cb] = STOPS[i + 1];
-          const t = (v - a) / (b - a);
-          const c = ca.map((x, j) => lerp(x, cb[j], t));
-          const dim = k < 0 ? 1 + 0.18 * k : 1 + 0.06 * k;
-          return c.map((x) => x * dim);
+        /* ---------- Canvas ---------- */
+        const hero = $("hero"),
+          cv = $("pour");
+        const V0 = 420,
+          G = 900;
+        const tau = (y) => (Math.sqrt(V0 * V0 + 2 * G * Math.max(0, y)) - V0) / G;
+        // One program, two canvases: the hero's, and a spare that prints the still pools below it.
+        function liquid(canvas, opts) {
+          const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, ...opts });
+          if (!gl) return null;
+          const U = {};
+          const mk = (type, src) => {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(s));
+            return s;
+          };
+          const setup = () => {
+            const pr = gl.createProgram();
+            gl.attachShader(pr, mk(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+            gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, $("liquid").textContent));
+            gl.bindAttribLocation(pr, 0, "a");
+            gl.linkProgram(pr);
+            gl.useProgram(pr);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(0);
+            gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+            const n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS) || 0;
+            for (let i = 0; i < n; i++) {
+              const { name } = gl.getActiveUniform(pr, i);
+              U[name.replace("[0]", "")] = gl.getUniformLocation(pr, name);
+            }
+          };
+          setup();
+          return {
+            gl,
+            setup,
+            draw(vals) {
+              gl.viewport(0, 0, canvas.width, canvas.height);
+              for (const [k, v] of Object.entries(vals)) {
+                if (!U[k]) continue;
+                if (Array.isArray(v)) gl.uniform2f(U[k], ...v);
+                else if (v.length) gl.uniform3fv(U[k], v);
+                else gl.uniform1f(U[k], v);
+              }
+              gl.clearColor(0, 0, 0, 0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+              gl.drawArrays(gl.TRIANGLES, 0, 3);
+            },
+          };
         }
-        // Flow over the shot: drips during pre-infusion, a steady rope, then it thins.
-        const flow = (u) => smooth(0.1, 0.28, u) * (1 - 0.38 * smooth(0.55, 1, u)) + (u < 0.28 ? 0.02 : 0);
-        const FLOW_INT = (() => {
-          let s = 0;
-          for (let i = 0; i < 1000; i++) s += flow((i + 0.5) / 1000) / 1000;
-          return s;
-        })();
+        const pourGL = liquid(cv);
+        const c2 = pourGL ? null : cv.getContext("2d");
+        if (pourGL) {
+          cv.addEventListener("webglcontextlost", (e) => e.preventDefault());
+          cv.addEventListener("webglcontextrestored", () => {
+            pourGL.setup();
+            draw();
+          });
+        }
 
-        const G = 2200,
-          V0 = 90;
-        let parts = []; // {y, v, c, w, on, m, seed}
-        let shot = null; // {T, D, t0, k, grams, emitted, done, res}
-        let pool = { g: 0, c: [80, 40, 16], cm: 0, show: 0, crema: [200, 150, 90] };
-        let running = false;
-        let last = 0;
-        let ripple = 0;
+        // Every field of color below is a pool of its own: this prints the rolled lip along its top edge.
+        const spare = document.createElement("canvas");
+        const stillGL = pourGL && liquid(spare, { preserveDrawingBuffer: true });
+        const TINTS = {
+          blueberry: ["#6f86ff", "#2438c9", "#0c1259"],
+          currant: ["#ff5c86", "#cf0a34", "#5c0020"],
+          sour: ["#ffffff", "#fff157", "#a9bd00"],
+          right: ["#ffd0e4", "#ff66a6", "#b8003f"],
+          bitter: ["#a58bff", "#5b2bd6", "#1c0a44"],
+          "deep-sour": ["#fffbd0", "#ffe300", "#8fb300"],
+          "deep-right": ["#ff66a6", "#e2002e", "#6b002b"],
+          "deep-bitter": ["#7c4df0", "#1c0a44", "#080017"],
+        };
+        const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+        function lips() {
+          if (!stillGL) return;
+          document.querySelectorAll("canvas[data-lip]").forEach((c, i) => {
+            const w = c.clientWidth,
+              h = c.clientHeight,
+              d = Math.min(2, devicePixelRatio || 1);
+            if (!w) return;
+            spare.width = c.width = Math.round(w * d);
+            spare.height = c.height = Math.round(h * d);
+            const k = c.dataset.lip,
+              last = root.dataset.taste || "sour";
+            const tint = TINTS[k === "taste" ? last : k === "deep" ? `deep-${last}` : k];
+            stillGL.draw({
+              uRes: [w, h],
+              uDpr: d,
+              uX: -9000,
+              uHalf: 60,
+              uSurf: h * 0.42,
+              uBot: h + 4,
+              uT: 1.3 + i * 2.1,
+              uD: 1,
+              uFront: 1e5,
+              uSpread: 1e5,
+              uSwell: w < 640 ? 2.4 : 3.6,
+              uFlood: [1, 0],
+              uStill: 1,
+              uTint: new Float32Array(tint.flatMap(rgb)),
+            });
+            c.getContext("2d").drawImage(spare, 0, 0);
+          });
+        }
 
-        function rgb(c, a = 1) {
-          return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+        let W = 0,
+          H = 0,
+          dpr = 1;
+        const L = { x: 0, half: 60, top: 0, bot: 0, full: 0 }; // stream and pool, from the grid
+        const S = {
+          t: 0, // flow clock
+          rate: 0, // how fast it runs: 1 while pouring, easing to 0 at rest
+          born: 0,
+          D: 5,
+          end: 0,
+          old: 0,
+          standing: false, // the stream reaches the pool
+          level: 0, // 0 to 1, pool height
+          from: 0, // pool level when this shot started
+          pool: 0,
+          poolOld: 0,
+          spread: 1e5,
+          fold: 0,
+          laid: 0,
+          rip: 0,
+          flood: 0,
+          floodTo: 0,
+          floodTaste: 0,
+        };
+        let pouring = false,
+          shot = null,
+          running = false,
+          last = 0,
+          wets = [];
+
+        function measure() {
+          const hr = hero.getBoundingClientRect();
+          W = hr.width;
+          H = hr.height;
+          dpr = Math.min(2, devicePixelRatio || 1);
+          // Big screens: hold the pixel count so the pour keeps its frame rate.
+          dpr = Math.min(dpr, Math.sqrt(6e6 / (W * H)));
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+          const sr = $("spout").getBoundingClientRect(),
+            fr = $("floor").getBoundingClientRect();
+          L.x = sr.left - hr.left + sr.width / 2;
+          L.half = W >= 1024 ? clamp(W * 0.052, 54, 78) : W >= 640 ? 46 : 34;
+          L.bot = fr.bottom - hr.top;
+          L.full = fr.height * 0.74;
+          wets = [...document.querySelectorAll(".wet")].map((el) => {
+            const b = el.getBoundingClientRect();
+            return { el, y: b.top - hr.top + b.height / 2 };
+          });
+          wash();
+          if (!running) draw();
+        }
+
+        const surf = () => L.bot - Math.max(0, L.full * S.level);
+        const floodSpan = () => {
+          const p = S.flood;
+          if (p <= 0) return [1, 0];
+          return [lerp(L.bot - L.full * 0.6, -40, p), lerp(L.bot, H + 40, p)];
+        };
+        // Text turns light the moment the violet reaches it, and back when it drains.
+        function wash() {
+          const [a, b] = floodSpan();
+          const dark = S.floodTaste === 2;
+          for (const w of wets) w.el.classList.toggle("lit", dark && w.y > a && w.y < b);
         }
 
         function startShot() {
-          if (shot && !shot.done) return;
+          if (pouring) return;
           const T = shotTime(grind);
-          const k = clamp((28 - T) / 7, -1, 1);
-          shot = {
-            T,
-            k,
-            D: reduce ? 0 : 1.1 + T * 0.2,
-            t: 0,
-            done: false,
-            drain: pool.g > 0 && !reduce ? 0.4 : 0,
-            grams: 0,
-            idx: 0,
-            res: read(T),
-          };
-          els.pull.disabled = true;
-          els.finer.disabled = els.coarser.disabled = true;
-          els.apply.hidden = true;
-          els.verdict.textContent = "Pulling.";
-          els.advice.textContent = `Grind ${grind}. Stopping at 36 g.`;
-          if (reduce) {
-            pool = { g: TARGET.out, c: shotColor(0.62, k), cm: TARGET.out, show: 1, crema: cremaFor(k) };
-            parts = [];
-            finish();
-            draw(performance.now());
-            return;
-          }
-          if (!running) {
-            running = true;
-            last = performance.now();
-            requestAnimationFrame(tick);
-          }
-        }
-
-        function cremaFor(k) {
-          // Sour: thin and pale. Right: thick hazel with stripes. Bitter: dark rim.
-          if (k > 0.3) return [214, 184, 140];
-          if (k < -0.3) return [122, 72, 36];
-          return [190, 128, 66];
-        }
-
-        function finish() {
-          const s = shot;
-          s.done = true;
-          els.clock.textContent = s.T.toFixed(1);
-          els.grams.textContent = TARGET.out.toFixed(1);
-          els.verdict.textContent = s.res.verdict;
-          els.advice.textContent = s.res.advice;
-          logShot(s.T, s.res);
+          const res = read(T);
+          pouring = true;
           setGrind(grind);
-          els.pull.disabled = false;
-          if (s.res.next != null) {
-            els.apply.hidden = false;
-            els.apply.dataset.g = s.res.next;
-            els.apply.textContent = `Set grind to ${s.res.next}`;
-          }
+          off(els.pull, true);
+          els.pull.textContent = "Pouring";
+          offer(false);
+          els.verdict.textContent = "Pouring.";
+          els.advice.textContent = `Grind ${grind}. Stopping at 36 g.`;
+          shot = { T, res, u: 0, wait: 0 };
+          S.old = shots.length ? S.end : 0;
+          S.poolOld = S.pool;
+          S.end = TASTE[res.taste];
+          S.born = S.t;
+          S.D = 1.1 + T * 0.2;
+          S.from = S.level;
+          S.floodTo = 0;
+          if (reduce) return settle();
+          run();
         }
 
+        function verdict() {
+          const { T, res } = shot;
+          pouring = false;
+          els.clock.textContent = T.toFixed(1);
+          els.grams.textContent = TARGET.out.toFixed(1);
+          hand(T);
+          els.verdict.textContent = res.verdict;
+          els.advice.textContent = res.advice;
+          logShot(T, res);
+          off(els.pull, false);
+          els.pull.textContent = "Pull a shot";
+          offer(res.next != null);
+          if (res.next != null) {
+            els.apply.dataset.g = res.next;
+            els.apply.textContent = `Set grind to ${res.next}`;
+          }
+          setGrind(grind);
+          S.floodTaste = S.end;
+          S.floodTo = 1;
+          root.dataset.taste = res.taste;
+          lips();
+        }
+
+        // Everything at rest in the shot's color: reduced motion, and the end of every pour.
+        function settle() {
+          Object.assign(S, { standing: true, level: 1, laid: 1, rip: 0, pool: S.end, spread: 1e5, rate: 0, flood: 1 });
+          S.t = S.born + S.D + 2.2;
+          S.fold = 4.82;
+          verdict();
+          wash();
+          draw();
+        }
+
+        function run() {
+          if (running) return;
+          running = true;
+          last = performance.now();
+          requestAnimationFrame(tick);
+        }
         function tick(now) {
-          const dt = Math.min(0.033, (now - last) / 1000);
+          const dt = Math.min(0.04, (now - last) / 1000);
           last = now;
           step(dt);
-          draw(now);
-          const busy = (shot && !shot.done) || parts.length || ripple > 0.01;
-          if (busy) requestAnimationFrame(tick);
+          draw();
+          if (pouring || S.rate > 0.004 || S.flood !== S.floodTo) requestAnimationFrame(tick);
           else running = false;
         }
 
         function step(dt) {
-          const s = shot;
-          if (s && !s.done) {
-            if (s.drain > 0) {
-              // A clean cup: the old shot drains away first.
-              s.drain -= dt;
-              pool.g = Math.max(0, pool.g - (TARGET.out / 0.4) * dt);
-              if (s.drain <= 0) {
-                pool = { g: 0, c: [60, 28, 12], cm: 0, show: 1, crema: cremaFor(s.k) };
-              }
-            } else if (s.t < s.D) {
-              s.t += dt;
-              const u = clamp(s.t / s.D, 0, 1);
-              const f = flow(u);
-              // Grams follow the integral of the flow so the shot stops at 36 g.
-              s.grams = Math.min(TARGET.out, s.grams + (TARGET.out * f * dt) / (FLOW_INT * s.D));
-              els.clock.textContent = (u * s.T).toFixed(1);
-              els.grams.textContent = s.grams.toFixed(1);
-              // Emit: a rope when it flows, drops while it only beads.
-              s.idx++;
-              const dripping = f < 0.12;
-              const emit = !dripping || s.idx % 9 === 0;
-              if (emit) {
-                const base = shotColor(u, s.k);
-                const stripe = 1 + 0.42 * (noise(s.idx * 0.19) - 0.5) + 0.16 * (noise(s.idx * 1.3) - 0.5);
-                const c = base.map((x) => clamp(x * stripe, 0, 255));
-                const sc = clamp(W / 1440, 0.6, 1);
-                const w = (dripping ? 6 : 4 + 15 * f * (s.k > 0 ? 1.2 : s.k < 0 ? 0.7 : 1)) * sc;
-                const m = ((TARGET.out * f * dt) / (FLOW_INT * s.D)) * (dripping ? 9 : 1);
-                parts.push({ y: -8, v: V0, c, w, on: !dripping, m, seed: s.idx * 0.37 });
-              } else if (parts.length) {
-                parts[parts.length - 1].on = false;
-              }
-            } else {
-              if (parts.length) parts[parts.length - 1].on = false;
-              if (!parts.length) finish();
+          S.rate = pouring ? Math.min(1, S.rate + dt * 5) : S.rate * Math.pow(0.12, dt);
+          if (!pouring && S.rate < 0.006) S.rate = 0;
+          S.t += dt * S.rate;
+          const e = S.t - S.born;
+          const lag = tau(surf());
+          if (!S.standing && e > lag) S.standing = true;
+          const landed = clamp((e - lag) / S.D, 0, 1);
+          if (pouring) {
+            shot.u = clamp(e / S.D, 0, 1);
+            const now = shot.u * shot.T;
+            els.clock.textContent = now.toFixed(1);
+            els.grams.textContent = (poured(shot.u) * TARGET.out).toFixed(1);
+            hand(now);
+            // The old shot drains to a skin, then this one fills the pool to the grams that have landed.
+            const drain = S.from * Math.max(0.16, 1 - e / 0.7);
+            S.level = Math.max(drain, poured(landed));
+            if (landed > 0) {
+              S.laid = Math.min(1, S.laid + dt * 2.2);
+              S.pool = S.end < 0.5 ? 0 : S.end < 1.5 ? smooth(0.26, 0.66, landed) : smooth(0.1, 0.36, landed) + smooth(0.42, 0.76, landed);
+              S.spread = (e - lag) * W * 0.9;
+              S.rip = Math.min(1, S.rip + dt * 3);
+            }
+            if (landed >= 1 || (shot.u >= 1 && (shot.wait += dt) > 0.75)) {
+              S.level = 1;
+              S.pool = S.end;
+              S.spread = 1e5;
+              verdict();
+            }
+          } else S.rip *= Math.pow(0.05, dt);
+          // The folds stop with the last one laid flat, so a finished pour always rests the same way.
+          if (S.laid > 0) {
+            if (pouring) S.fold += dt * 1.9 * S.rate;
+            else {
+              const goal = Math.floor(S.fold - 0.4) + 1.82;
+              S.fold = lerp(S.fold, goal, 1 - Math.pow(0.05, dt));
             }
           }
-          // Fall.
-          const surf = floorTop + floorH - poolHeight();
-          for (const p of parts) {
-            p.v += G * dt;
-            p.y += p.v * dt;
+          if (S.flood !== S.floodTo) {
+            const d = dt / (S.floodTo ? 1.15 : 0.5);
+            S.flood = S.floodTo ? Math.min(1, S.flood + d) : Math.max(0, S.flood - d);
+            wash();
           }
-          // Land: anything below the surface joins the cup.
-          while (parts.length && parts[0].y >= surf) {
-            const p = parts.shift();
-            const tot = pool.cm + p.m;
-            pool.c = pool.c.map((x, j) => (tot > 0 ? (x * pool.cm + p.c[j] * p.m) / tot : p.c[j]));
-            pool.cm = tot;
-            pool.g = Math.min(TARGET.out, pool.g + p.m);
-            ripple = Math.min(1, ripple + 0.08);
-          }
-          ripple *= Math.pow(0.12, dt);
         }
 
-        const poolHeight = () => (floorH * 0.9 * pool.g) / TARGET.out;
-
-        function draw(now) {
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, W, H);
+        function draw() {
           if (!W) return;
-          const t = now / 1000;
-          const ph = poolHeight();
-          const surf = floorTop + floorH - ph;
+          const s = surf(),
+            e = S.t - S.born;
+          const p = S.flood;
+          const eased = S.floodTo ? p * p * (3 - 2 * p) : p;
+          const keep = S.flood;
+          S.flood = eased;
+          const fl = floodSpan();
+          S.flood = keep;
+          const front = S.standing ? 1e5 : V0 * e + (G * e * e) / 2;
+          if (c2) return flat(s, front, fl);
+          pourGL.draw({
+            uRes: [W, H],
+            uDpr: dpr,
+            uX: L.x,
+            uHalf: L.half,
+            uSurf: s,
+            uBot: L.bot,
+            uT: S.t,
+            uBorn: S.born,
+            uD: S.D,
+            uFront: front,
+            uEnd: S.end,
+            uOld: S.old,
+            uPool: S.pool,
+            uPoolOld: S.poolOld,
+            uSpread: S.spread,
+            uFold: S.fold,
+            uLaid: S.laid,
+            uRip: S.rip,
+            uSwell: 1,
+            uFlood: fl,
+            uFloodTaste: S.floodTaste,
+            uWave: p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0,
+          });
+        }
 
-          // The cup: edge to edge, filled to the grams that have landed.
-          if (ph > 0.5) {
-            const top = surf;
-            const bottom = floorTop + floorH;
-            ctx.beginPath();
-            ctx.moveTo(0, bottom);
-            for (let x = 0; x <= W; x += 8) {
-              const d = Math.abs(x - sx);
-              const wave = Math.sin(x * 0.045 - t * 5) * 1.1 * Math.exp(-d / 260) * (0.4 + ripple * 3);
-              ctx.lineTo(x, top + wave);
-            }
-            ctx.lineTo(W, bottom);
-            ctx.closePath();
-            const g = ctx.createLinearGradient(0, top, 0, bottom);
-            const cr = pool.crema;
-            g.addColorStop(0, rgb(cr));
-            g.addColorStop(Math.min(0.5, 10 / Math.max(10, ph)), rgb(cr.map((x, j) => lerp(x, pool.c[j], 0.45))));
-            g.addColorStop(Math.min(0.9, 22 / Math.max(22, ph)), rgb(pool.c));
-            g.addColorStop(1, rgb(pool.c.map((x) => x * 0.7)));
-            ctx.fillStyle = g;
-            ctx.fill();
-            // Crema mottle, fixed so it does not crawl.
-            ctx.save();
-            ctx.clip();
-            for (let i = 0; i < W / 5; i++) {
-              const x = (noise(i * 3.1) * W * 1.3 + i * 5) % W;
-              const y = top + 2 + noise(i * 7.7) * Math.min(16, ph * 0.55);
-              const r = 1 + noise(i * 1.3) * 4;
-              ctx.fillStyle = noise(i * 5.3) > 0.5 ? "rgba(255,236,200,0.09)" : "rgba(60,25,8,0.08)";
-              ctx.beginPath();
-              ctx.ellipse(x, y, r * 2.4, r * 0.6, 0, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.restore();
+        // No WebGL: the same colors, flat.
+        function flat(s, front, fl) {
+          const light = ["#fff157", "#ff66a6", "#5b2bd6"],
+            deep = ["#ffe300", "#e2002e", "#1c0a44"];
+          c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c2.clearRect(0, 0, W, H);
+          if (fl[1] > fl[0]) {
+            c2.fillStyle = light[S.floodTaste];
+            c2.fillRect(0, fl[0], W, fl[1] - fl[0]);
           }
-
-          // The stream. Each slice keeps the color it left the spout with, so the stripes travel down.
-          if (parts.length) {
-            ctx.save();
-            if (fadeTop > 0) {
-              // On phones and tablets the stream would run under a nav link: start it below the nav.
-              ctx.beginPath();
-              ctx.rect(0, fadeTop, W, H);
-              ctx.clip();
-            }
-            const wob = (y, seed) => Math.sin(seed + y * 0.012 + t * 3) * 0.7;
-            const half = (p) => Math.max(0.8, p.w * Math.pow(V0 / p.v, 0.25) * 0.62);
-            // Runs of joined slices become one smooth rope; loose slices are beads.
-            let i = 0;
-            while (i < parts.length) {
-              const p = parts[i];
-              if (!p.on) {
-                const r = Math.max(1.6, p.w * 0.5);
-                ctx.beginPath();
-                ctx.ellipse(sx + wob(p.y, p.seed), p.y, r, r * 1.35, 0, 0, Math.PI * 2);
-                ctx.fillStyle = rgb(p.c);
-                ctx.fill();
-                i++;
-                continue;
-              }
-              let j = i;
-              while (j + 1 < parts.length && parts[j].on && parts[j + 1].y < parts[j].y) j++;
-              if (j === i) {
-                i++;
-                continue;
-              }
-              const run = parts.slice(i, j + 1); // bottom first
-              const pts = run.map((q) => ({ y: q.y, x: sx + wob(q.y, q.seed), a: half(q), c: q.c }));
-              // The oldest slice reaches down to the surface so the rope meets the cup.
-              if (i === 0 && pts[0].y < surf) pts.unshift({ ...pts[0], y: surf + 2 });
-              const yTop = pts[pts.length - 1].y,
-                yBot = pts[0].y;
-              ctx.beginPath();
-              pts.forEach((q, k) => (k ? ctx.lineTo(q.x - q.a, q.y) : ctx.moveTo(q.x - q.a, q.y)));
-              for (let k = pts.length - 1; k >= 0; k--) ctx.lineTo(pts[k].x + pts[k].a, pts[k].y);
-              ctx.closePath();
-              // Color down the rope from each slice's own color.
-              const g = ctx.createLinearGradient(0, yTop, 0, yBot);
-              const every = Math.max(1, Math.ceil(pts.length / 160));
-              for (let k = pts.length - 1; k >= 0; k -= every) {
-                const q = pts[k];
-                g.addColorStop(clamp((q.y - yTop) / Math.max(1, yBot - yTop), 0, 1), rgb(q.c));
-              }
-              ctx.fillStyle = g;
-              ctx.fill();
-              // Round: light down the left edge, shadow down the right.
-              const wMax = Math.max(...pts.map((q) => q.a)) + 1;
-              const sh = ctx.createLinearGradient(sx - wMax, 0, sx + wMax, 0);
-              sh.addColorStop(0, "rgba(255,226,180,0.05)");
-              sh.addColorStop(0.22, "rgba(255,226,180,0.34)");
-              sh.addColorStop(0.5, "rgba(255,226,180,0)");
-              sh.addColorStop(0.72, "rgba(20,8,2,0.12)");
-              sh.addColorStop(1, "rgba(20,8,2,0.42)");
-              ctx.fillStyle = sh;
-              ctx.fill();
-              i = j + 1;
-            }
-            ctx.restore();
-            if (fadeTop > 0) {
-              // Feather the clipped top so the stream reads as coming from above.
-              ctx.save();
-              ctx.globalCompositeOperation = "destination-out";
-              const fg = ctx.createLinearGradient(0, fadeTop, 0, fadeTop + 56);
-              fg.addColorStop(0, "rgba(0,0,0,1)");
-              fg.addColorStop(1, "rgba(0,0,0,0)");
-              ctx.fillStyle = fg;
-              ctx.fillRect(sx - 24, fadeTop, 48, 56);
-              ctx.restore();
-            }
-          }
+          c2.fillStyle = deep[Math.round(S.pool)];
+          c2.fillRect(0, s, W, L.bot - s);
+          c2.beginPath();
+          c2.roundRect(L.x - L.half * 0.75, -99, L.half * 1.5, Math.min(front, s + 10) + 99, L.half * 0.7);
+          c2.fill();
         }
 
         new ResizeObserver(measure).observe(hero);
-        addEventListener("resize", measure);
+        addEventListener("resize", () => {
+          measure();
+          lips();
+        });
         els.pull.onclick = startShot;
         mq.addEventListener("change", (e) => (reduce = e.matches));
+        hand(0);
+        setGrind(11);
 
         document.fonts.ready.then(() => {
           measure();
+          lips();
           // The first shot of a fresh bag, a beat after load.
-          setTimeout(startShot, reduce ? 0 : 900);
+          setTimeout(startShot, reduce ? 0 : 500);
         });
-        window.PS = { startShot, setGrind, get shot() { return shot; } };
+        window.PS = { startShot, setGrind, S, L, get pouring() { return pouring; } };
       })();
     </script>
   </body>
