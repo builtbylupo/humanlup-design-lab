@@ -160,7 +160,7 @@
           text-wrap: pretty;
         }
         :focus-visible {
-          outline: 3px solid currentColor;
+          outline: 3px solid var(--ring, var(--ink));
           outline-offset: 3px;
         }
         ::selection {
@@ -307,6 +307,7 @@
             color 260ms var(--ease-out);
         }
         .roll:focus-visible {
+          --ring: currentColor;
           outline-offset: -7px;
         }
         .roll .dot {
@@ -391,6 +392,11 @@
         .stage-btn:focus-visible {
           position: relative;
           z-index: 1;
+          /* A gap in the ground color, then a ring in ink: it shows beside the filled button too. */
+          box-shadow:
+            inset 0 0 0 1.5px var(--ink),
+            0 0 0 4px var(--ground);
+          outline-offset: 4px;
         }
         @media (hover: hover) {
           .stage-btn:not([aria-pressed="true"]):hover {
@@ -427,7 +433,7 @@
           }
         }
         .btn:focus-visible {
-          outline-color: var(--b, var(--ink));
+          --ring: var(--b, var(--ink));
         }
         .link {
           text-decoration: underline;
@@ -521,35 +527,44 @@
           }
         }
 
-        /* The three hours, side by side. */
-        .hours {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          position: relative;
-          height: 230px;
-        }
-        .hours > div,
-        .hour-copy > li {
+        /* The three hours. Each band is the color the heart turns, and the note gets quieter as it dries. */
+        .hour {
           background: var(--tone);
           color: var(--tone-ink);
+          padding-block: 44px 36px;
           transition: background-color 700ms var(--ease-out);
         }
-        .hours > canvas {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
+        .hour-note {
+          font-family: var(--font-display);
+          font-size: 16.4vw;
+          line-height: 0.9;
+          letter-spacing: -0.025em;
+          white-space: nowrap;
+        }
+        .hour-1 .hour-note {
+          font-size: 12vw;
+        }
+        .hour-2 .hour-note {
+          font-size: 8.4vw;
         }
         @media (min-width: 1024px) {
-          .hours {
-            height: min(44vw, 620px);
+          .hour {
+            padding-block: 128px 72px;
           }
-        }
-
-        /* Full-bleed sheets whose first column still lines up with the grid. */
-        @media (min-width: 1024px) {
-          .edge {
-            padding-left: max(48px, calc((100vw - 1280px) / 2));
+          .hour-1 {
+            padding-block: 84px 60px;
+          }
+          .hour-2 {
+            padding-block: 52px 48px;
+          }
+          .hour-note {
+            font-size: min(11.2vw, 161px);
+          }
+          .hour-1 .hour-note {
+            font-size: min(8vw, 115px);
+          }
+          .hour-2 .hour-note {
+            font-size: min(5vw, 72px);
           }
         }
 
@@ -647,13 +662,13 @@
               <a href="#five" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">The five</a>
               <a href="#skin" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">On skin</a>
               <a href="#visit" class="nav-extra hl-hit hidden items-center text-small font-medium underline-offset-4 hover:underline lg:inline-flex">Visit</a>
-              <a href="#order" class="hl-hit link inline-flex items-center whitespace-nowrap text-small font-semibold">Order a set</a>
+              <a href="#order" class="hl-hit link inline-flex items-center whitespace-nowrap text-small font-semibold">Hold a set</a>
             </nav>
           </header>
           <div class="hl-grid pt-4 lg:pt-8 xl:pt-9">
             <h1 id="hero-h" class="hero-h" data-poster-text>
-              <span class="block whitespace-nowrap"><span data-ink>One</span> <span data-ink>scent,</span></span>
-              <span class="block whitespace-nowrap"><span data-ink>for</span> <span data-ink>years.</span></span>
+              <span class="block whitespace-nowrap" data-line><span data-ink>One</span> <span data-ink>scent,</span></span>
+              <span class="block whitespace-nowrap" data-line><span data-ink>for</span> <span data-ink>years.</span></span>
             </h1>
           </div>
         </div>
@@ -697,36 +712,45 @@
         <div class="hl-grid pb-14 pt-20 lg:pb-20 lg:pt-32" data-ink>
           <h2 id="skin-h" class="text-headline lg:max-w-[11.5em]">It changes as it dries. That's the part you keep.</h2>
         </div>
-        <div class="hours" id="hours" aria-hidden="true">
-          <div></div>
-          <div></div>
-          <div></div>
-          <canvas id="hours-c"></canvas>
-        </div>
-        <ol class="hour-copy grid lg:grid-cols-3" id="hour-copy">
-          <li class="edge px-5 pb-8 pt-7 sm:px-8 lg:pb-16">
-            <h3 class="text-heading">First spray</h3>
-            <p class="mt-3 max-w-[24rem]">The top. Bright, loud and gone in fifteen minutes. Don't judge a scent here.</p>
+        <ol id="hours">
+          <li class="hour hour-0">
+            <div class="hl-grid items-end gap-y-6">
+              <p class="hour-note lg:col-span-8" data-note="0">Bergamot</p>
+              <div class="sm:col-span-6 lg:col-span-4 lg:col-start-9">
+                <h3 class="text-title">First spray</h3>
+                <p class="mt-2">The top. Bright, loud and gone in fifteen minutes. Don't judge a scent here.</p>
+              </div>
+            </div>
           </li>
-          <li class="px-5 pb-8 pt-7 sm:px-8 lg:pb-16 lg:pl-12">
-            <h3 class="text-heading">An hour in</h3>
-            <p class="mt-3 max-w-[24rem]">The heart. This is what people notice when you lean in, from lunch until about five.</p>
+          <li class="hour hour-1">
+            <div class="hl-grid items-end gap-y-6">
+              <p class="hour-note lg:col-span-8" data-note="1">Red poppy</p>
+              <div class="sm:col-span-6 lg:col-span-4 lg:col-start-9">
+                <h3 class="text-title">An hour in</h3>
+                <p class="mt-2">The heart. This is what people notice when you lean in, from lunch until about five.</p>
+              </div>
+            </div>
           </li>
-          <li class="px-5 pb-10 pt-7 sm:px-8 lg:pb-16 lg:pl-12">
-            <h3 class="text-heading">By evening</h3>
-            <p class="mt-3 max-w-[24rem]">The base. Close to the skin, and still on your scarf the next morning.</p>
+          <li class="hour hour-2">
+            <div class="hl-grid items-end gap-y-6">
+              <p class="hour-note lg:col-span-8" data-note="2">Birch tar</p>
+              <div class="sm:col-span-6 lg:col-span-4 lg:col-start-9">
+                <h3 class="text-title">By evening</h3>
+                <p class="mt-2">The base. Close to the skin, and still on your scarf the next morning.</p>
+              </div>
+            </div>
           </li>
         </ol>
       </section>
 
       <section id="order" class="grid lg:grid-cols-2" aria-labelledby="order-h">
         <h2 id="order-h" class="sr-only">Two ways in</h2>
-        <article class="edge flex flex-col px-5 pb-14 pt-16 sm:px-8 lg:pr-12 lg:pb-20 lg:pt-24" data-ink>
+        <article class="flex flex-col px-5 pb-14 pt-16 sm:px-8 lg:pl-[max(48px,calc((100vw-1280px)/2))] lg:pr-12 lg:pb-20 lg:pt-24" data-ink>
           <h3 class="text-headline">The set</h3>
           <p class="mt-10 font-display text-price lg:mt-16">$38</p>
           <p class="mt-10 max-w-[30rem] lg:mt-16">
-            All five, 2 ml each. About ten wears of every one. The $38 comes off your first bottle within 60 days. Fits
-            a letterbox. Ships free in the US.
+            All five, 2 ml each. About ten wears of every one. The $38 comes off your first bottle
+            within 60 days. It fits in a coat pocket. Pick it up on Tannery Lane.
           </p>
           <div class="mt-8"><a class="btn" href="#hold" data-hold="set">Hold a set</a></div>
         </article>
@@ -773,9 +797,10 @@
           <div class="mt-10 flex flex-col items-center gap-5 lg:mt-12">
             <button type="submit" class="btn min-h-14 px-8 text-body">Write my note</button>
             <p class="max-w-[46rem]" id="f-out" role="status"></p>
-            <p class="max-w-[34rem] text-balance">
-              Nothing is sent or saved from this page. Read us the note by phone and we hold yours for a week. You pay
-              at the counter.
+            <p class="max-w-[36rem] text-balance">
+              We don't have your note until you call. Read it to us on
+              <a class="link whitespace-nowrap py-3 font-semibold" href="tel:+19125550187">(912) 555-0187</a> and we hold
+              yours for a week. You pay when you pick it up.
             </p>
           </div>
         </form>
@@ -1099,11 +1124,47 @@
           return cache.get(k);
         };
 
+        // Petal edges are ruffled everywhere except where they cut through type. There the edge is evened out and
+        // the rim tucked in, so each letter is split once, cleanly.
+        const wrap = (k) => (k + STEPS) % STEPS;
+        function even(r, w = 13) {
+          let a = r;
+          for (let pass = 0; pass < 2; pass++) {
+            const o = new Float32Array(STEPS);
+            let sum = 0;
+            for (let k = -w; k <= w; k++) sum += a[wrap(k)];
+            for (let k = 0; k < STEPS; k++) {
+              o[k] = sum / (2 * w + 1);
+              sum += a[wrap(k + w + 1)] - a[wrap(k - w)];
+            }
+            a = o;
+          }
+          return a;
+        }
+        function calm(S, geo, lines) {
+          if (!lines.length) return S;
+          const low = even(S.body), RR = geo.R * S.scale, near = new Float32Array(STEPS);
+          const fade = Math.max(24, geo.R * 0.16);
+          for (let k = 0; k < STEPS; k++) {
+            const th = (k / STEPS) * Math.PI * 2, x = geo.cx + low[k] * RR * Math.cos(th), y = geo.cy + low[k] * RR * Math.sin(th);
+            let d = 1e9;
+            for (const b of lines) d = Math.min(d, Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b)));
+            near[k] = Math.max(0, Math.min(1, 1.25 - d / fade));
+          }
+          const w = even(near, 4), body = new Float32Array(STEPS), under = new Float32Array(STEPS);
+          for (let k = 0; k < STEPS; k++) {
+            const t = Math.min(1, w[k] * 1.1);
+            body[k] = lerp(S.body[k], low[k], t);
+            under[k] = lerp(S.under[k], body[k] / 1.036, t);
+          }
+          return { ...S, body, under };
+        }
+
         // ---------- A poster: a canvas over some big type ----------
         const range = document.createRange();
         function makePoster(host, canvas, geometry) {
           const ctx = canvas.getContext("2d");
-          const P = { host, canvas, ctx, W: 0, H: 0, dpr: 1, glyphs: [], geo: null };
+          const P = { host, canvas, ctx, W: 0, H: 0, dpr: 1, glyphs: [], lines: [], geo: null };
           P.measure = () => {
             const box = host.getBoundingClientRect();
             P.W = Math.round(box.width);
@@ -1113,11 +1174,18 @@
             canvas.height = Math.round(P.H * P.dpr);
             P.geo = geometry(P.W, P.H);
             P.glyphs = [];
+            P.lines = [];
             host.querySelectorAll("[data-poster-text]").forEach((el) => {
               const cs = getComputedStyle(el);
               const font = `${cs.fontSize} ${cs.fontFamily}`;
               ctx.font = font;
               const up = ctx.measureText("x").fontBoundingBoxAscent;
+              const size = parseFloat(cs.fontSize);
+              el.querySelectorAll("[data-line], li").forEach((line) => {
+                range.selectNodeContents(line);
+                const r = range.getBoundingClientRect(), mid = r.top + r.height / 2 - box.top;
+                P.lines.push({ l: r.left - box.left, r: r.right - box.left, t: mid - size * 0.42, b: mid + size * 0.42 });
+              });
               const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
               for (let n; (n = walk.nextNode()); )
                 for (let k = 0; k < n.data.length; k++) {
@@ -1132,7 +1200,7 @@
           P.paint = (S, rings) => {
             ctx.setTransform(P.dpr, 0, 0, P.dpr, 0, 0);
             ctx.clearRect(0, 0, P.W, P.H);
-            draw(ctx, S, P.geo.cx, P.geo.cy, P.geo.R, { glyphs: P.glyphs, rings });
+            draw(ctx, calm(S, P.geo, P.lines), P.geo.cx, P.geo.cy, P.geo.R, { glyphs: P.glyphs, rings });
           };
           return P;
         }
@@ -1140,7 +1208,7 @@
         // ---------- The five, one sheet of color each ----------
         const cap = (s) => s[0].toUpperCase() + s.slice(1);
         // Where each bloom sits on a wide sheet: center x, center y, radius, as shares of width, height, width.
-        const WIDE = [[0.11, 0.8, 0.41], [0.5, 0, 0.37], [0.96, 0.5, 0.42], [0.67, 0.1, 0.41], [0.24, 0.84, 0.36]];
+        const WIDE = [[0.11, 0.8, 0.41], [0.5, 0, 0.405], [0.96, 0.5, 0.42], [0.67, 0.1, 0.41], [0.24, 0.84, 0.36]];
         // On a narrow sheet it hangs between the notes and the small print: center x, radius, as shares of width.
         const TALL = [[0.74, 0.53], [0.5, 0.5], [0.24, 0.48], [0.56, 0.52], [0.7, 0.5]];
         const fieldsEl = $("fields");
@@ -1164,8 +1232,17 @@
             if (W >= 1024) return { cx: W * WIDE[i][0], cy: H * WIDE[i][1], R: Math.min(W, 1520) * WIDE[i][2] };
             const top = el.getBoundingClientRect().top, notes = el.querySelector(".notes").getBoundingClientRect().bottom - top;
             const floor = info.getBoundingClientRect().top - top - 20;
-            let low = 0;
-            get(i, 1).under.forEach((v, k) => (low = Math.max(low, v * Math.sin((k / STEPS) * Math.PI * 2))));
+            let low = 0, high = 0;
+            get(i, 1).under.forEach((v, k) => {
+              const y = v * Math.sin((k / STEPS) * Math.PI * 2);
+              low = Math.max(low, y);
+              high = Math.max(high, -y);
+            });
+            // On a phone the bloom sits wholly between the type and the small print.
+            if (W < 640) {
+              const R = Math.min(W * TALL[i][1], (floor - notes - 2) / (low + high));
+              return { cx: W * TALL[i][0], cy: floor - low * R, R };
+            }
             // Small enough that the heart, a quarter of the radius, stays clear of the last line of type.
             const R = Math.min(W * TALL[i][1], (floor - notes - 8) / (low + 0.27));
             return { cx: W * TALL[i][0], cy: floor - low * R * 1.005, R };
@@ -1195,34 +1272,14 @@
           rolls.children[cur].focus({ preventScroll: true });
         });
 
-        // ---------- The three hours, side by side ----------
-        const hoursEl = $("hours"), hoursC = $("hours-c"), hctx = hoursC.getContext("2d");
-        function paintHours() {
-          const box = hoursEl.getBoundingClientRect(), W = Math.round(box.width), H = Math.round(box.height);
-          const dpr = Math.min(2, devicePixelRatio || 1);
-          hoursC.width = W * dpr;
-          hoursC.height = H * dpr;
-          for (let s = 0; s < 3; s++) {
-            hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            hctx.save();
-            hctx.beginPath();
-            hctx.rect((W / 3) * s, 0, W / 3, H);
-            hctx.clip();
-            draw(hctx, get(cur, s), (W / 3) * (s + 0.5), H * 0.51, Math.min(W * 0.172, H * 0.52));
-            hctx.restore();
-          }
-        }
-        let hoursT = 0;
+        // ---------- The three hours: the heart's color and the note, for the picked scent ----------
         function dressHours() {
-          for (let s = 0; s < 3; s++) {
-            const g = SCENTS[cur].ground[s];
-            for (const el of [hoursEl.children[s], $("hour-copy").children[s]]) {
-              el.style.setProperty("--tone", g);
-              el.style.setProperty("--tone-ink", inkOn(g));
-            }
-          }
-          clearTimeout(hoursT);
-          hoursT = setTimeout(paintHours, reduce ? 0 : 160);
+          SCENTS[cur].notes.forEach(([note, color], s) => {
+            const li = $("hours").children[s];
+            li.style.setProperty("--tone", color);
+            li.style.setProperty("--tone-ink", inkOn(color));
+            li.querySelector(".hour-note").textContent = cap(note);
+          });
         }
 
         // ---------- Hero: the bloom and the flood ----------
@@ -1230,10 +1287,10 @@
         const hero = makePoster($("stage"), $("bloom"), (W, H) => {
           if (W >= 1200) {
             const R = Math.min(H * 0.6, W * 0.322);
-            return { cx: W * 0.755, cy: H * 0.55, R };
+            return { cx: W * 0.765, cy: H * 0.44, R };
           }
-          if (W >= 640) return { cx: W * (W >= 1024 ? 0.7 : 0.64), cy: H * 0.64, R: Math.min(W * 0.42, H * 0.52) };
-          return { cx: W * 0.58, cy: H * 0.655, R: W * 0.56 };
+          if (W >= 640) return { cx: W * (W >= 1024 ? 0.74 : 0.7), cy: H * (W >= 1024 ? 0.57 : 0.64), R: Math.min(W * 0.42, H * (W >= 1024 ? 0.46 : 0.49)) };
+          return { cx: W * 0.585, cy: H * 0.672, R: W * 0.62 };
         });
         const flood = $("flood"), fctx = flood.getContext("2d");
         const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -1396,6 +1453,7 @@
           [...rolls.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === cur)));
           [...stages.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
           $("f-scent").value = String(cur);
+          rewrite();
         }
         function update() {
           label();
@@ -1425,13 +1483,25 @@
         // ---------- Hold form ----------
         const fScent = $("f-scent"), fSize = $("f-size"), fName = $("f-name"), fOut = $("f-out");
         fScent.innerHTML = SCENTS.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+        // The note on the page always says what the sentence above it says.
+        let written = false;
+        function rewrite() {
+          const name = $("f-name").value.trim();
+          if (!written) return;
+          written = !!name;
+          const what = $("f-size").value === "set" ? "one discovery set, $38" : `one bottle of ${SCENTS[cur].name}, $148`;
+          $("f-out").textContent = name ? `“Please hold ${what}, for ${name}.”` : "";
+          $("f-out").classList.toggle("said", written);
+        }
         const sizeForm = () => {
           const set = fSize.value === "set";
           fScent.parentElement.hidden = set;
           $("f-all").hidden = !set;
+          rewrite();
         };
         fSize.addEventListener("change", sizeForm);
         fScent.addEventListener("change", () => choose(Number(fScent.value)));
+        fName.addEventListener("input", rewrite);
         document.querySelectorAll("[data-hold]").forEach((a) =>
           a.addEventListener("click", () => {
             fSize.value = a.dataset.hold;
@@ -1440,16 +1510,15 @@
         );
         $("hold").addEventListener("submit", (e) => {
           e.preventDefault();
-          const name = fName.value.trim();
-          if (!name) {
+          if (!fName.value.trim()) {
+            written = false;
             fOut.classList.remove("said");
             fOut.textContent = "Add a name so we know whose it is.";
             fName.focus();
             return;
           }
-          const what = fSize.value === "set" ? "one discovery set, $38" : `one bottle of ${SCENTS[Number(fScent.value)].name}, $148`;
-          fOut.textContent = `“Please hold ${what}, for ${name}.”`;
-          fOut.classList.add("said");
+          written = true;
+          rewrite();
         });
 
         // ---------- Start: a bud in the first-spray tone, then the hour floods in ----------
@@ -1473,7 +1542,6 @@
           if (floods.length) sizeFlood();
           if (!raf) hero.paint(shown);
           fields.forEach((P) => P.near && paintField(P));
-          paintHours();
         }
         let lastW = 0, lastH = 0;
         new ResizeObserver(() => {
