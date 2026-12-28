@@ -20,12 +20,12 @@ Cream paper with a rust accent is the most common "an AI made this" look of 2026
 
 | Lab | Ground it opens on | Where the color comes from |
 |---|---|---|
-| 48 Halden | HALDENROW | Verner Panton's one-color textile rooms, 1968 and 1970 |
-| 49 Transom | TRANSOMROW | Luis Barragan's Casa Gilardi, 1976 |
-| 50 Pewter Street | PEWTERROW | Research on color and taste by Charles Spence and others |
-| 51 Pomelo Row | POMELOROW | California citrus crate labels |
-| 52 Poorwill | Midnight blue | Station departure boards |
-| 53 Mirrell | MIRRELLROW | Fashion campaigns shot on one-color paper backdrops |
+| 48 Halden | Cobalt felt | Verner Panton's one-color textile rooms, 1968 and 1970 |
+| 49 Transom | Hot pink wall | Luis Barragán's Casa Gilardi, 1976 |
+| 50 Pewter Street | Pewter silver, then the taste of the shot: lemon, cherry pink or violet | Research on color and taste by Charles Spence and others |
+| 51 Pomelo Row | Pale yellow-green rind | California citrus crate labels |
+| 52 Poorwill | Teal night into a yellow sunrise | James Turrell's Skyspaces and Solari departure boards |
+| 53 Mirrell | Lilac, one backdrop per scent | Fashion campaigns shot on one-color paper backdrops |
 
 ## Where the tokens live
 

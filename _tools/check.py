@@ -8,7 +8,7 @@ and looks for things that break quietly:
   - every #link on a page points at an id on that page
   - every piece folder has its preview, card and caption, and a row in the README table
   - every lab has its files, a row in the README table and a row in the showcase
-  - no lab uses cream, tan, brown or rust for a ground, a card or its brand color
+  - no lab uses cream, tan, brown, rust or orange as a color token (text tokens aside)
   - every showcase row has its screenshot
   - the JSON files parse
 
@@ -143,7 +143,8 @@ for lab in labs:
             (fails if need == "index.html" else notes).append(f"labs/{lab}/: no {need}")
 
 # Lab color. Cream paper with a rust accent is the look every AI page falls into, so labs may not use it.
-SURFACE = r"--color-(bg|ground|wall|raised|card|surface|tint|deep|brand|accent-brand)\s*:\s*#([0-9a-fA-F]{6})\b"
+SURFACE = r"--color-([a-z][a-z-]*)\s*:\s*(?:var\([^,)]*,\s*)?#([0-9a-fA-F]{6})\b"
+TEXT_ONLY = ("fg", "ink", "soft", "quiet", "on-")  # text tokens may be warm, surfaces may not
 
 
 def warm_neutral(hexcode):
@@ -157,7 +158,7 @@ for lab in labs:
     if f"labs/{lab}/index.html" in FILESET:
         text = open(os.path.join(ROOT, "labs", lab, "index.html"), encoding="utf-8").read()
         for name, value in re.findall(SURFACE, text):
-            if warm_neutral(value):
+            if warm_neutral(value) and not name.startswith(TEXT_ONLY):
                 fails.append(f"labs/{lab}: --color-{name} #{value} is cream, tan, brown or orange. Pick another color, see DESIGN.md")
 
 # Showcase rows and their screenshots.
