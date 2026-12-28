@@ -32,11 +32,12 @@
       name="description"
       content="Halden makes one-inch wool felt panels for small rooms that echo. Six felts, one panel, one room set. Felted and cut in Tacoma, Washington."
     />
+    <meta name="theme-color" content="#0046cf" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Inter:wght@400..700&display=swap"
     />
 
     <script>
@@ -50,7 +51,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
     <style type="text/tailwindcss">
-      @theme {
+      @theme static {
         --color-*: initial;
         --text-*: initial;
         --font-*: initial;
@@ -59,62 +60,40 @@
 
         --breakpoint-sm: 40rem;
         --breakpoint-lg: 64rem;
+        --breakpoint-xl: 80rem;
 
         --spacing: 4px;
 
         /* HUMANLUP: studio frame only (overlay). */
         --color-accent: #2b44c7;
-        --color-white: #ffffff;
 
-        /* BRAND: Halden. Plaster wall, undyed wool, dark ink, madder for small marks. */
-        --color-bg: #f5f3ee;
-        --color-wall: #ebe7df;
-        --color-fg: #1f1e1c;
-        --color-soft: #4f4b45;
-        --color-line: #d9d4ca;
-        --color-tint: #e6e1d7;
-        --color-brand: #7a3420;
-        --color-on-brand: #f5f3ee;
-        --color-felt: #a7b297;
+        /* BRAND: Halden. One felt colors the whole room. These five are the cobalt values;
+           the script recomputes all of them from one hex when another felt goes up. */
+        --color-room: #0046cf;
+        --color-panel: #0036a9;
+        --color-deep: #002884;
+        --color-edge: #001c63;
+        --color-ink: #ebf4ff;
+
         --font-display: "Anybody", system-ui, sans-serif;
-        --font-body: "Anybody", system-ui, sans-serif;
-        --font-sans: "Anybody", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
 
-        --text-caption: 12px;
-        --text-caption--line-height: 1.5;
         --text-small: 14px;
-        --text-small--line-height: 1.5;
+        --text-small--line-height: 1.45;
         --text-body: 16px;
         --text-body--line-height: 1.55;
-        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
-        --text-lead--line-height: 1.45;
-        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
-        --text-title--line-height: 1.25;
-        --text-title--letter-spacing: -0.01em;
-        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
-        --text-heading--line-height: 1.1;
-        --text-heading--letter-spacing: -0.02em;
-        --text-headline: clamp(36px, 6vw, 52px);
-        --text-headline--line-height: 1;
-        --text-headline--letter-spacing: -0.03em;
-        --text-display: clamp(44px, 8vw, 76px);
-        --text-display--line-height: 0.94;
-        --text-display--letter-spacing: -0.035em;
-        --text-poster: clamp(64px, 14vw, 184px);
-        --text-poster--line-height: 0.86;
-        --text-poster--letter-spacing: -0.045em;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 22px);
+        --text-lead--line-height: 1.42;
+        --text-title: clamp(24px, 21px + 0.8vw, 32px);
+        --text-title--line-height: 1.1;
+        --text-headline: clamp(40px, 27px + 3.4vw, 76px);
+        --text-headline--line-height: 0.95;
+        --text-headline--letter-spacing: -0.025em;
 
-        --radius-xs: 2px;
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-
-        --shadow-control: 0 0 0 1px #1f1e1c1a, 0 2px 3px 0 #0000000f, inset 0 2px 0 0 #ffffff22;
-        --shadow-card: 0 0 0 1px #00000014, 0 0 20px 0 #00000008, 0 36px 28px 0 #00000005, 0 4px 5px 0 #0000000f;
+        --radius-cut: 3px;
 
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       @layer base {
@@ -122,20 +101,23 @@
           --cols: 4;
           --gutter: 16px;
           --margin: 20px;
-          --maxw: 1280px;
+          --seam: 8px; /* gap between hung panels */
         }
         @media (min-width: 640px) {
           :root {
             --cols: 8;
-            --gutter: 20px;
-            --margin: 32px;
+            --gutter: 12px;
+            --margin: 28px;
+            --seam: 12px;
           }
         }
         @media (min-width: 1024px) {
           :root {
+            /* Edge to edge: with margin, gutter and seam equal, a hung panel is exactly two columns. */
             --cols: 12;
-            --gutter: 24px;
-            --margin: 48px;
+            --gutter: 20px;
+            --margin: 20px;
+            --seam: 20px;
           }
         }
 
@@ -143,6 +125,7 @@
           -webkit-text-size-adjust: 100%;
           text-rendering: optimizeLegibility;
           -webkit-font-smoothing: antialiased;
+          background: var(--color-room);
         }
         html,
         body {
@@ -150,21 +133,18 @@
         }
         body {
           margin: 0;
-          background: var(--color-bg);
-          color: var(--color-fg);
+          background-color: var(--color-room);
+          color: var(--color-ink);
           font-family: var(--font-body);
           font-size: var(--text-body);
           line-height: var(--text-body--line-height);
-          font-variation-settings: "wdth" 96;
         }
         h1,
         h2,
-        h3,
-        h4 {
+        h3 {
           font-family: var(--font-display);
-          font-weight: 700;
-          font-variation-settings: "wdth" 112;
-          text-wrap: balance;
+          font-weight: 720;
+          font-variation-settings: "wdth" 100;
           margin: 0;
         }
         p {
@@ -172,23 +152,16 @@
           margin: 0;
         }
         :focus-visible {
-          outline: 2px solid var(--color-brand);
+          outline: 3px solid var(--color-ink);
           outline-offset: 3px;
         }
-        /* Madder on ink is under 2:1, so on the dark card the ring goes light. */
-        .bg-fg :focus-visible {
-          outline-color: var(--color-bg);
-        }
         ::selection {
-          background: var(--color-fg);
-          color: var(--color-bg);
+          background: var(--color-ink);
+          color: var(--color-room);
         }
         .hl-grid > * {
           grid-column: 1 / -1;
           min-width: 0;
-        }
-        .hl-motion [data-reveal] {
-          opacity: 0;
         }
         @media (prefers-reduced-motion: reduce) {
           *,
@@ -197,6 +170,7 @@
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
+            transition-delay: 0ms !important;
             scroll-behavior: auto !important;
           }
         }
@@ -208,20 +182,9 @@
           grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
           column-gap: var(--gutter);
           width: 100%;
-          max-width: calc(var(--maxw) + 2 * var(--margin));
           margin-inline: auto;
           padding-inline: var(--margin);
           box-sizing: border-box;
-        }
-        .hl-sub {
-          display: grid;
-          grid-template-columns: subgrid;
-          column-gap: var(--gutter);
-        }
-        .hl-bleed {
-          grid-column: 1 / -1;
-          width: 100vw;
-          margin-inline: calc(50% - 50vw);
         }
         .hl-hit {
           min-height: 44px;
@@ -242,10 +205,10 @@
         .hl-overlay .hl-grid > span {
           grid-column: auto;
           height: 100%;
-          background: color-mix(in oklch, var(--color-accent) 9%, transparent);
+          background: color-mix(in oklch, var(--color-ink) 14%, transparent);
           box-shadow:
-            inset 1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent),
-            inset -1px 0 0 color-mix(in oklch, var(--color-accent) 35%, transparent);
+            inset 1px 0 0 color-mix(in oklch, var(--color-ink) 45%, transparent),
+            inset -1px 0 0 color-mix(in oklch, var(--color-ink) 45%, transparent);
         }
         .hl-overlay .hl-grid > span:nth-child(n + 5) {
           display: none;
@@ -266,71 +229,90 @@
 
         /* ---- Halden ---- */
 
-        /* Panels: one per two columns, lowered from the top when the room set goes up. */
+        /* The nap. One tile of drawn fibers, light and dark, laid over any flat color. */
+        .nap {
+          background-image: var(--nap, none);
+          background-size: 420px 420px;
+        }
+
+        /* A panel is 24 by 48, always. Its lower face shows the inch: 1/24 of the width. */
         .panel {
-          grid-column: span 2;
-          background: var(--color-felt);
-          clip-path: inset(0 0 100% 0);
-          transition:
-            clip-path 900ms var(--ease-emph),
-            background-color 480ms var(--ease-out);
-          transition-delay: calc(var(--i) * 70ms), 0ms;
-          /* Felt has a nap: a faint vertical grain, no texture image. */
-          background-image: repeating-linear-gradient(
-            90deg,
-            #ffffff0d 0 1px,
-            transparent 1px 3px,
-            #0000000a 3px 4px,
-            transparent 4px 7px
-          );
-          border-radius: 2px;
+          aspect-ratio: 1 / 2;
+          container-type: inline-size;
+          position: relative;
+          background-color: var(--color-panel);
         }
-        #panels {
-          grid-template-rows: 100%;
+        .panel::after {
+          content: "";
+          position: absolute;
+          inset: 100% 0 auto;
+          height: 4.17cqw;
+          background: var(--color-edge);
         }
-        .panel:nth-child(n + 3) {
-          display: none;
+
+        /* Wall: six across on a desk, three by two on a phone. */
+        #wall {
+          position: absolute;
+          inset: 0 0 auto;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: calc(var(--seam) * 1.75) var(--seam);
+          padding-inline: var(--seam);
+          pointer-events: none;
         }
-        @media (min-width: 640px) {
-          .panel:nth-child(n + 3) {
-            display: block;
-          }
-          .panel:nth-child(n + 5) {
-            display: none;
-          }
+        #wall .panel {
+          transform: translateY(calc(-100% * var(--up, 2) - 140px));
+          transition: transform 560ms cubic-bezier(0.5, 0, 0.75, 0.4);
+          transition-delay: calc((5 - var(--i)) * 45ms);
+        }
+        #wall .panel:nth-child(n + 4) {
+          --up: 3;
+        }
+        [data-room="hung"] #wall .panel {
+          transform: none;
+          transition: transform 620ms cubic-bezier(0.2, 1.22, 0.36, 1);
+          transition-delay: calc(var(--i) * 110ms);
         }
         @media (min-width: 1024px) {
-          .panel:nth-child(n + 5) {
-            display: block;
+          #wall {
+            grid-template-columns: repeat(6, 1fr);
           }
-        }
-        [data-room="hung"] .panel {
-          clip-path: inset(0 0 0 0);
         }
 
         /* The headline: real text for readers, letters drawn for the eye. */
         .hx {
-          font-family: var(--font-display);
-          font-size: var(--text-poster);
-          line-height: 0.92;
+          font-size: clamp(60px, 20vw, 216px);
+          line-height: 0.86;
           letter-spacing: -0.02em;
-          font-weight: 560;
-          font-variation-settings: "wdth" 100;
-        }
-        .hx .line {
-          display: block;
+          font-weight: 620;
           white-space: nowrap;
+          /* As tall as the first row of three panels, so the text below starts on the second row. */
+          min-height: calc((100vw - 4 * var(--seam)) * 2 / 3 + 1.75 * var(--seam));
         }
+        .hx .line,
         .hx .w {
-          display: inline;
-        }
-        .hx.stack .w {
           display: block;
+        }
+        .hx .line:last-child {
+          padding-left: 14%;
+        }
+        @media (min-width: 1024px) {
+          .hx {
+            font-size: 13vw;
+            line-height: 0.96;
+            min-height: 0;
+          }
+          .hx .w {
+            display: inline;
+          }
+          .hx .line:last-child {
+            padding-left: 50%;
+          }
         }
         .hx .ch {
           position: relative;
           display: inline-block;
-          font-variation-settings: "wdth" var(--wd, 100), "wght" var(--wg, 560);
+          font-variation-settings: "wdth" var(--wd, 100), "wght" var(--wg, 620);
           transform: translateY(var(--dy, 0em));
           will-change: transform;
         }
@@ -340,266 +322,567 @@
           top: 0;
           pointer-events: none;
           opacity: var(--o, 0);
-          font-variation-settings: "wdth" var(--wd, 100), "wght" var(--wg, 560);
+          font-variation-settings: "wdth" var(--wd, 100), "wght" var(--wg, 620);
           transform: translate(var(--dx, 0em), var(--dy, 0em));
         }
 
-        .swatch[aria-pressed="true"] {
-          box-shadow:
-            0 0 0 2px var(--color-wall),
-            0 0 0 4px var(--color-fg);
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          min-height: 52px;
+          padding-inline: 24px;
+          white-space: nowrap;
+          border-radius: var(--radius-cut);
+          background: var(--color-ink);
+          color: var(--color-room);
+          font-weight: 600;
+          cursor: pointer;
+          transition: transform 160ms var(--ease-out);
+        }
+        .btn:hover {
+          transform: translateY(-2px);
+        }
+        .btn:active {
+          transform: translateY(2px) scale(0.985);
+        }
+        .clap {
+          min-height: 60px;
+          padding-inline: 32px;
+          font-family: var(--font-display);
+          font-size: 28px;
+          font-weight: 760;
+          letter-spacing: -0.01em;
+          font-variation-settings: "wdth" 118;
+        }
+        .seg {
+          min-height: 48px;
+          padding-inline: 18px;
+          white-space: nowrap;
+          font-weight: 600;
+          font-size: 15px;
+          cursor: pointer;
         }
         .seg[aria-pressed="true"] {
-          background: var(--color-fg);
-          color: var(--color-bg);
+          background: var(--color-ink);
+          color: var(--color-room);
         }
-        .chip[aria-pressed="true"] .chip-mark {
-          box-shadow:
-            0 0 0 2px var(--color-bg),
-            0 0 0 4px var(--color-fg);
+
+        /* Echo bars: length is time. One second is --sec wide. */
+        .echo-track {
+          position: relative;
+          height: 14px;
+          box-shadow: inset 0 0 0 2px var(--color-ink);
+        }
+        .echo-fill {
+          position: absolute;
+          inset: 0 auto 0 0;
+          background: var(--color-ink);
+          transform-origin: left;
+        }
+
+        /* Every felt keeps its own colors wherever it is offered, whatever the room is wearing. */
+        .own {
+          background-color: var(--f);
+          color: var(--fi);
+          cursor: pointer;
+        }
+        .own:focus-visible {
+          outline-color: var(--fi);
+          outline-offset: -8px;
+        }
+
+        /* The rail: six felts, lined up with the six panels above. */
+        .tab {
+          min-height: 64px;
+          font-family: var(--font-display);
+          font-weight: 640;
+          font-size: clamp(13px, 3.5vw, 20px);
+          font-variation-settings: "wdth" 72;
+          transition: font-variation-settings 420ms var(--ease-out);
+        }
+        .tab[aria-pressed="true"] {
+          font-variation-settings: "wdth" 96, "wght" 860;
+          box-shadow: inset 0 5px 0 var(--fi);
+        }
+        @media (min-width: 640px) {
+          .tab {
+            min-height: 76px;
+            font-variation-settings: "wdth" 90;
+          }
+          .tab[aria-pressed="true"] {
+            font-variation-settings: "wdth" 135, "wght" 860;
+          }
+        }
+
+        /* The six fields. The one on the walls takes the most room, and its name spreads out to fill it. */
+        #felt-list {
+          display: flex;
+          flex-direction: column;
+        }
+        .field {
+          flex: 1 1 auto;
+          display: flex;
+        }
+        .field button {
+          width: 100%;
+          height: 128px;
+          padding: 20px var(--margin);
+          text-align: left;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          overflow: hidden;
+          transition: height 520ms var(--ease-out);
+        }
+        .field .nm {
+          font-family: var(--font-display);
+          font-weight: 760;
+          letter-spacing: 0;
+          font-size: 52px;
+          line-height: 0.85;
+          font-variation-settings: "wdth" 66, "wght" 680;
+          transition:
+            font-variation-settings 620ms var(--ease-out),
+            font-size 620ms var(--ease-out);
+        }
+        .field button[aria-pressed="true"] {
+          height: 260px;
+        }
+        .field button[aria-pressed="true"] .nm {
+          font-variation-settings: "wdth" 128, "wght" 760;
+        }
+        @media (min-width: 1024px) {
+          #felt-list {
+            flex-direction: row;
+            height: min(860px, 92vh);
+            min-height: 620px;
+          }
+          .field {
+            flex: 1 1 0;
+            min-width: 0;
+            transition: flex-grow 620ms var(--ease-out);
+          }
+          .field:has([aria-pressed="true"]) {
+            flex-grow: 2.7;
+          }
+          .field button,
+          .field button[aria-pressed="true"] {
+            height: 100%;
+            padding: 28px var(--margin) 32px;
+          }
+          .field .nm {
+            font-size: clamp(38px, 4.3vw, 84px);
+            letter-spacing: 0;
+            font-variation-settings: "wdth" 54, "wght" 660;
+          }
+          .field button[aria-pressed="true"] .nm {
+            font-size: clamp(44px, 5.4vw, 104px);
+            font-variation-settings: "wdth" var(--spread), "wght" 760;
+          }
+          .field .nt {
+            width: calc(12.9vw - 44px);
+          }
+          .field [aria-pressed="true"] .nt {
+            width: 30ch;
+          }
+        }
+
+        /* One and six, at the same scale. */
+        .sale {
+          display: grid;
+          gap: 24px var(--seam);
+          grid-template-columns: repeat(3, 1fr);
+          padding-inline: var(--margin);
+        }
+        .one-panel {
+          grid-column: 1;
+          grid-row: 2;
+        }
+        .one-head {
+          grid-column: 1 / -1;
+        }
+        .one-text {
+          grid-column: 2 / -1;
+          grid-row: 2;
+          padding-left: 12px;
+        }
+        .six-head,
+        .six-text {
+          grid-column: 1 / -1;
+        }
+        .six-head {
+          margin-top: 48px;
+        }
+        .six-panels {
+          grid-column: 1 / -1;
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: calc(var(--seam) * 1.75) var(--seam);
+        }
+        .price {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          font-family: var(--font-display);
+          font-weight: 780;
+          letter-spacing: -0.03em;
+          line-height: 0.8;
+          white-space: nowrap;
+          padding-inline: 6%;
+        }
+        .six-panels .price {
+          padding-inline: 2%;
+          bottom: 51%;
+        }
+        @media (min-width: 640px) {
+          .six-panels {
+            grid-template-columns: repeat(6, 1fr);
+          }
+          .six-panels .price {
+            bottom: 0;
+          }
+          .one-text {
+            padding-left: 32px;
+          }
+        }
+        @media (min-width: 1280px) {
+          .sale {
+            grid-template-columns: repeat(7, 1fr);
+            padding-inline: var(--margin);
+            row-gap: 32px;
+          }
+          .one-head,
+          .one-panel,
+          .one-text {
+            grid-column: 1;
+            padding-left: 0;
+          }
+          .six-head,
+          .six-panels,
+          .six-text {
+            grid-column: 2 / -1;
+            margin-top: 0;
+          }
+          .one-head,
+          .six-head {
+            grid-row: 1;
+            align-self: end;
+          }
+          .one-panel,
+          .six-panels {
+            grid-row: 2;
+          }
+          .one-text,
+          .six-text {
+            grid-row: 3;
+          }
+        }
+
+        /* Three rooms on one ruler. --ft is a foot, --sec is a second of echo. */
+        #plans {
+          --ft: calc((100vw - 2 * var(--margin)) / 30);
+          --sec: calc(var(--ft) * 11);
+          display: grid;
+          gap: 44px;
+        }
+        .plan {
+          position: relative;
+          width: calc(var(--w) * var(--ft));
+          height: calc(var(--h) * var(--ft));
+          background-color: var(--color-panel);
+          box-shadow: inset 0 0 0 2px var(--color-ink);
+          display: grid;
+          place-items: center;
+          flex: none;
+        }
+        .plan b {
+          font-family: var(--font-display);
+          font-weight: 780;
+          letter-spacing: -0.04em;
+          line-height: 0.8;
+          font-size: calc(var(--h) * var(--ft) * 0.62);
+          font-variation-settings: "wdth" 110;
+        }
+        .plan i {
+          position: absolute;
+          background: var(--color-ink);
+        }
+        .room {
+          display: flex;
+          gap: 20px;
+          align-items: flex-end;
+        }
+        .room.wide {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        @media (min-width: 640px) {
+          #plans {
+            --sec: calc(var(--ft) * 7);
+            grid-template-columns: auto auto;
+            justify-content: space-between;
+            grid-template-rows: auto auto auto auto;
+            row-gap: 24px;
+          }
+          .room,
+          .room.wide {
+            display: grid;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
+            align-items: start;
+          }
+          .room .plan {
+            align-self: end;
+          }
+          .room.wide {
+            grid-column: 1 / -1;
+            margin-top: 32px;
+          }
+        }
+        @media (min-width: 1024px) {
+          #plans {
+            --ft: calc((100vw - 2 * var(--margin) - var(--gutter)) / 60);
+            grid-template-columns: auto auto calc(30 * var(--ft));
+            grid-template-rows: auto auto;
+            /* Thirty feet is six columns, so the café starts on column seven, under the paragraph.
+               It is 6 ft deeper than the office and rises beside the heading. */
+            margin-top: calc(72px - 6 * var(--ft));
+          }
+          .room.wide {
+            grid-column: auto;
+            margin-top: 0;
+          }
+        }
+
+        .fit {
+          display: block;
+          white-space: nowrap;
+          line-height: 0.84;
+          letter-spacing: -0.03em;
+          font-weight: 780;
         }
       }
 
-      /* Outside the layers so it beats the text-soft utility. Soft gray reads on the wall but drops
-         under 3:1 on Heather and Lake felt, so the echo line turns to ink when the panels go up. */
-      [data-room="hung"] .on-felt {
-        color: var(--color-fg);
+      /* ---- A new felt goes up ----
+         The page is photographed in the old felt, then the new one unrolls over it from the ceiling.
+         Everything above the roll is already the new room, text and buttons included. */
+      #roll {
+        display: none;
+        position: fixed;
+        inset: 0 0 auto;
+        height: 132px;
+        z-index: 60;
+        pointer-events: none;
+        view-transition-name: roll;
+        background-color: var(--color-room);
+      }
+      /* Light falling on a cylinder, the one place the page shades anything. */
+      #roll::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          color-mix(in oklab, var(--color-edge) 55%, transparent),
+          transparent 24%,
+          #ffffff40 40%,
+          transparent 58%,
+          color-mix(in oklab, var(--color-edge) 80%, transparent) 86%,
+          var(--color-edge)
+        );
+      }
+      .rolling #roll {
+        display: block;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      ::view-transition-new(root) {
+        animation: unroll 1050ms cubic-bezier(0.5, 0.05, 0.4, 1) both;
+      }
+      ::view-transition-group(roll) {
+        animation: roll-down 1050ms cubic-bezier(0.5, 0.05, 0.4, 1) both;
+      }
+      ::view-transition-new(roll) {
+        animation: none;
+      }
+      @keyframes unroll {
+        from {
+          clip-path: inset(0 0 calc(100% + 66px) 0);
+        }
+        to {
+          clip-path: inset(0 0 -66px 0);
+        }
+      }
+      @keyframes roll-down {
+        from {
+          transform: translateY(-132px) scaleY(1);
+        }
+        to {
+          transform: translateY(100vh) scaleY(0.4);
+        }
       }
     </style>
   </head>
-  <body>
+  <body class="nap">
     <main>
-      <!-- Room: the hero. Bare by default, so the headline rings. -->
-      <section id="room" class="relative overflow-hidden bg-wall" data-room="bare" aria-labelledby="room-h">
-        <!-- Panels on the wall, aligned to the column grid. -->
-        <div class="pointer-events-none absolute inset-x-0 top-20 bottom-12 lg:top-24" aria-hidden="true">
-          <div class="hl-grid h-full" id="panels"></div>
-        </div>
-
-        <nav class="hl-grid relative items-center py-4" aria-label="Main">
+      <!-- The room. Bare by default, so the headline rings. -->
+      <section id="room" class="relative flex flex-col overflow-hidden lg:min-h-[min(100svh,72vw)]" data-room="bare" aria-labelledby="room-h">
+        <nav class="relative z-10 flex items-center justify-between px-(--margin) py-3" aria-label="Main">
           <a
             href="#room"
-            class="hl-hit col-span-2 inline-flex items-center justify-self-start text-title font-bold tracking-tight sm:col-span-3"
+            class="hl-hit inline-flex items-center font-display text-title font-bold"
             style="font-variation-settings: 'wdth' 140"
             >Halden</a
           >
-          <div class="col-span-2 flex items-center justify-end gap-1 sm:col-span-5 lg:col-span-9">
-            <a href="#felts" class="hl-hit hidden items-center px-3 text-small sm:inline-flex">Felts</a>
-            <a href="#panels-h" class="hl-hit hidden items-center px-3 text-small sm:inline-flex">Panels</a>
-            <a href="#rooms" class="hl-hit hidden items-center px-3 text-small sm:inline-flex">Rooms</a>
+          <div class="flex items-center gap-1">
+            <a href="#felts" class="hl-hit hidden items-center px-3 font-medium underline-offset-4 hover:underline sm:inline-flex">Felts</a>
+            <a href="#shop" class="hl-hit hidden items-center px-3 font-medium underline-offset-4 hover:underline sm:inline-flex">Panels</a>
+            <a href="#rooms" class="hl-hit hidden items-center px-3 font-medium underline-offset-4 hover:underline sm:inline-flex">Rooms</a>
+            <a href="#visit" class="hl-hit hidden items-center px-3 font-medium underline-offset-4 hover:underline sm:inline-flex">Showroom</a>
             <a
               href="#shop"
-              class="hl-hit inline-flex items-center gap-2 whitespace-nowrap rounded-md px-3 text-small font-medium"
+              class="hl-hit inline-flex items-center gap-2 whitespace-nowrap pl-3 font-medium"
               aria-label="Bag, 0 items"
               id="bag"
             >
               <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
               <span>Bag</span>
-              <span
-                id="bag-n"
-                class="inline-grid min-w-6 place-items-center rounded-sm bg-fg px-1 text-caption font-semibold text-bg"
-                >0</span
-              >
+              <span id="bag-n" class="inline-grid h-6 min-w-6 place-items-center rounded-cut bg-ink px-1.5 text-small font-semibold text-room">0</span>
             </a>
           </div>
         </nav>
 
-        <div class="hl-grid relative pt-16 pb-16 lg:pt-24 lg:pb-24">
-          <!-- The one grid break: the headline runs edge to edge. -->
-          <h1
-            id="room-h"
-            class="hx hl-bleed px-2 sm:px-4"
-            aria-label="Hear yourself think."
-            data-reveal="0"
-          >
+        <div class="relative flex grow flex-col">
+          <div id="wall" aria-hidden="true"></div>
+
+          <h1 id="room-h" class="hx relative px-(--margin) pt-5 lg:pt-[2.9vw]" aria-label="Hear yourself think.">
             <span class="line" aria-hidden="true">Hear yourself</span>
-            <span class="line text-right" aria-hidden="true">think.</span>
+            <span class="line" aria-hidden="true">think.</span>
           </h1>
 
-          <p class="col-span-4 mt-12 text-lead sm:col-span-5 lg:col-span-4 lg:mt-16" data-reveal="1">
-            Wool felt panels for small rooms that ring. Hang six in a hard little office and you stop hearing
-            yourself twice.
-          </p>
-
-          <div
-            class="col-span-4 mt-8 flex flex-col gap-4 sm:col-span-8 lg:col-span-6 lg:col-start-7 lg:mt-16 lg:items-end"
-            data-reveal="2"
-          >
-            <div class="inline-flex self-start rounded-md bg-bg p-1 shadow-control lg:self-end" role="group" aria-label="The room">
-              <button
-                type="button"
-                class="seg hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium transition-colors duration-200"
-                data-set="bare"
-                aria-pressed="true"
-              >
-                Bare walls
-              </button>
-              <button
-                type="button"
-                class="seg hl-hit whitespace-nowrap rounded-sm px-4 text-small font-medium transition-colors duration-200"
-                data-set="hung"
-                aria-pressed="false"
-              >
-                Six panels up
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Felt color" id="hero-swatches"></div>
-            <p class="on-felt text-small text-soft lg:text-right">
-              Echo in a 12 by 14 ft office:
-              <span class="font-semibold text-fg tabular-nums" id="rt">1.1</span> seconds.
+          <div class="hero-foot relative mt-auto grid gap-5 px-(--margin) pt-4 pb-6 lg:grid-cols-12 lg:items-end lg:gap-5 lg:pt-0 lg:pb-5">
+            <p class="max-w-[34ch] text-lead sm:max-w-[44ch] lg:col-span-4 lg:max-w-none lg:pr-6 lg:text-[clamp(18px,1.85vw,32px)] lg:leading-[1.28]">
+              Wool felt panels for small rooms that ring. Hang six in a hard little office and you stop hearing
+              yourself twice.
             </p>
-            <p class="sr-only" aria-live="polite" id="rt-say"></p>
+
+            <div class="flex flex-col gap-3 sm:max-w-md lg:col-span-4 lg:max-w-none">
+              <button type="button" class="btn clap lg:min-h-24 lg:text-[clamp(30px,3.1vw,56px)]" id="clap">Clap once</button>
+              <div class="grid grid-cols-2 rounded-cut bg-room shadow-[inset_0_0_0_2px_var(--color-ink)]" role="group" aria-label="The room">
+                <button type="button" class="seg rounded-cut" data-set="bare" aria-pressed="true">Bare walls</button>
+                <button type="button" class="seg rounded-cut" data-set="hung" aria-pressed="false">Six panels up</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4">
+              <p class="lg:text-[clamp(18px,1.85vw,32px)] lg:leading-[1.28]">
+                Echo in a 12 by 14 ft office:
+                <span class="font-semibold tabular-nums" id="rt">1.1</span> seconds.
+              </p>
+              <div class="echo-track mt-2 lg:mt-4 lg:h-6" aria-hidden="true">
+                <span class="echo-fill w-full" id="rt-bar"></span>
+              </div>
+              <p class="mt-2 text-small" id="no-sound" hidden>
+                This browser will not play the clap. The headline still rings for the right length.
+              </p>
+              <p class="sr-only" aria-live="polite" id="say"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative grid grid-cols-6" role="group" aria-label="Felt on the walls" id="rail"></div>
+      </section>
+
+      <!-- Felts -->
+      <section id="felts" aria-labelledby="felts-h">
+        <div class="px-(--margin) py-20 text-center lg:py-32">
+          <h2 id="felts-h" class="mx-auto max-w-[13ch] text-headline lg:text-[7.6vw]" style="font-variation-settings: 'wdth' 116">
+            Six felts, dyed in the wool.
+          </h2>
+          <p class="mx-auto mt-8 max-w-[58ch] text-lead text-balance">
+            Ninety percent wool, ten percent recycled polyester, pressed one inch thick. The color runs all the way
+            through, so a scuffed corner never shows a white core.
+          </p>
+        </div>
+        <ul id="felt-list"></ul>
+      </section>
+
+      <!-- Panels -->
+      <section id="shop" class="nap bg-deep py-20 lg:py-28" aria-labelledby="shop-h">
+        <h2 id="shop-h" class="sr-only">One panel, or one set for the whole room</h2>
+        <div class="sale">
+          <p class="one-head font-display text-title font-bold xl:text-[34px] xl:leading-none" aria-hidden="true">One panel.</p>
+          <div class="one-panel panel nap">
+            <p class="price"><span data-fit="66">$189</span></p>
+          </div>
+          <div class="one-text flex flex-col items-start gap-3">
+            <h3 class="text-title xl:text-[22px]">The Panel</h3>
+            <p class="sm:max-xl:text-lead">
+              24 by 48 in, one inch thick. Hangs flat on two hidden cleats, screws in the box. Cut a door for an
+              outlet with a bread knife.
+            </p>
+            <button type="button" class="btn add mt-auto min-w-36 sm:mt-3 xl:w-full" data-item="The Panel"><span>Add to bag</span></button>
+          </div>
+
+          <p class="six-head font-display text-title font-bold xl:text-[34px] xl:leading-none" aria-hidden="true">One set for the whole room.</p>
+          <div class="six-panels" id="six-panels">
+            <p class="price"><span data-fit="138">$1,040</span></p>
+          </div>
+          <div class="six-text flex flex-col items-start gap-6 lg:flex-row lg:justify-between lg:gap-16">
+            <div class="flex max-w-[62ch] flex-col gap-3">
+              <h3 class="text-title xl:text-[22px]">The Room Set</h3>
+              <p>
+                Six panels, twelve cleats and a paper hanging template. Covers about a tenth of the walls in a 12 by
+                14 ft room, which is enough. Saves $94 over six singles.
+              </p>
+              <p>Ships in four days from Tacoma. Free returns for thirty days, if it still looks like felt.</p>
+            </div>
+            <button type="button" class="btn add clap min-w-64" data-item="The Room Set"><span>Add to bag</span></button>
           </div>
         </div>
       </section>
 
-      <!-- Felts -->
-      <section id="felts" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="felts-h">
-        <h2 id="felts-h" class="col-span-4 text-headline sm:col-span-6 lg:col-span-5" data-reveal="0">
-          Six felts, dyed in the wool.
-        </h2>
-        <p class="col-span-4 text-body text-soft sm:col-span-6 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal="1">
-          Ninety percent wool, ten percent recycled polyester, pressed one inch thick. The color runs all the way
-          through, so a scuffed corner never shows a white core.
-        </p>
-        <ul class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-12" id="felt-list"></ul>
-      </section>
-
-      <!-- Panels -->
-      <section id="shop" class="border-t border-line bg-bg" aria-labelledby="panels-h">
-        <div class="hl-grid gap-y-8 py-16 lg:py-24">
-          <h2 id="panels-h" class="col-span-4 text-headline sm:col-span-8 lg:col-span-7" data-reveal="0">
-            One panel. One set for the whole room.
-          </h2>
-
-          <article
-            class="hl-sub col-span-4 col-start-1 content-start gap-y-4 rounded-lg bg-white p-6 shadow-card sm:col-span-4 lg:col-span-6 lg:p-8"
-            data-reveal="1"
-          >
-            <h3 class="col-span-4 text-title sm:col-span-4 lg:col-span-6">The Panel</h3>
-            <p
-              class="col-span-4 text-display font-bold sm:col-span-4 lg:col-span-6"
-              style="font-variation-settings: 'wdth' 70"
-            >
-              24 by 48 in
-            </p>
-            <p class="col-span-4 text-body text-soft sm:col-span-4 lg:col-span-4">
-              One inch thick. Hangs flat on two hidden cleats, screws in the box. Cut a door for an outlet with a
-              bread knife.
-            </p>
-            <div class="col-span-4 mt-4 flex items-center justify-between gap-4 sm:col-span-4 lg:col-span-6">
-              <p class="text-title font-semibold tabular-nums">$189</p>
-              <button
-                type="button"
-                class="add hl-hit inline-flex min-w-40 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-fg px-5 text-small font-medium text-bg shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
-                data-item="The Panel"
-              >
-                <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
-                <span>Add to bag</span>
-              </button>
-            </div>
-          </article>
-
-          <article
-            class="hl-sub col-span-4 content-start gap-y-4 rounded-lg bg-fg p-6 text-bg shadow-card sm:col-span-4 lg:col-span-6 lg:p-8"
-            data-reveal="2"
-          >
-            <h3 class="col-span-4 text-title sm:col-span-4 lg:col-span-6">The Room Set</h3>
-            <p
-              class="col-span-4 text-display font-bold sm:col-span-4 lg:col-span-6"
-              style="font-variation-settings: 'wdth' 70"
-            >
-              Six panels
-            </p>
-            <p class="col-span-4 text-body sm:col-span-4 lg:col-span-4" style="color: #d9d4ca">
-              Twelve cleats and a paper hanging template. Covers about a tenth of the walls in a 12 by 14 ft room, which is
-              enough. Saves $94 over six singles.
-            </p>
-            <div class="col-span-4 mt-4 flex items-center justify-between gap-4 sm:col-span-4 lg:col-span-6">
-              <p class="text-title font-semibold tabular-nums">$1,040</p>
-              <button
-                type="button"
-                class="add hl-hit inline-flex min-w-40 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-bg px-5 text-small font-medium text-fg shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
-                data-item="The Room Set"
-              >
-                <i data-lucide="plus" class="size-4" aria-hidden="true"></i>
-                <span>Add to bag</span>
-              </button>
-            </div>
-          </article>
-
-          <p class="col-span-4 text-small text-soft sm:col-span-8 lg:col-span-6">
-            Ships in four days from Tacoma. Free returns for thirty days, if it still looks like felt.
-          </p>
-        </div>
-      </section>
-
       <!-- Rooms -->
-      <section id="rooms" class="border-t border-line" aria-labelledby="rooms-h">
-        <div class="hl-grid gap-y-8 py-16 lg:py-24">
-        <h2 id="rooms-h" class="col-span-4 text-headline sm:col-span-8 lg:col-span-5" data-reveal="0">
-          How many for your room
-        </h2>
-        <p class="col-span-4 text-body text-soft sm:col-span-6 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal="1">
-          Echo is how long a clap hangs in the air. Under half a second, voices sound like they are in the room
-          with you, not down a hall.
-        </p>
-        <ol class="hl-sub col-span-4 sm:col-span-8 lg:col-span-12" data-reveal="2">
-          <li class="hl-sub col-span-4 gap-y-1 border-t border-line py-6 sm:col-span-8 lg:col-span-12">
-            <p class="col-span-4 text-title font-semibold sm:col-span-3 lg:col-span-4">Home office</p>
-            <p class="col-span-2 text-body text-soft sm:col-span-2 lg:col-span-2">12 by 14 ft</p>
-            <p class="col-span-2 text-body sm:col-span-3 lg:col-span-2">6 panels</p>
-            <p class="col-span-4 text-body tabular-nums sm:col-span-8 lg:col-span-4 lg:text-right">
-              Echo 1.1 s, then 0.4 s
-            </p>
-          </li>
-          <li class="hl-sub col-span-4 gap-y-1 border-t border-line py-6 sm:col-span-8 lg:col-span-12">
-            <p class="col-span-4 text-title font-semibold sm:col-span-3 lg:col-span-4">Podcast closet</p>
-            <p class="col-span-2 text-body text-soft sm:col-span-2 lg:col-span-2">6 by 8 ft</p>
-            <p class="col-span-2 text-body sm:col-span-3 lg:col-span-2">4 panels</p>
-            <p class="col-span-4 text-body tabular-nums sm:col-span-8 lg:col-span-4 lg:text-right">
-              Echo 0.7 s, then 0.25 s
-            </p>
-          </li>
-          <li
-            class="hl-sub col-span-4 gap-y-1 border-y border-line py-6 sm:col-span-8 lg:col-span-12"
-          >
-            <p class="col-span-4 text-title font-semibold sm:col-span-3 lg:col-span-4">Twelve-seat café</p>
-            <p class="col-span-2 text-body text-soft sm:col-span-2 lg:col-span-2">18 by 30 ft</p>
-            <p class="col-span-2 text-body sm:col-span-3 lg:col-span-2">20 panels</p>
-            <p class="col-span-4 text-body tabular-nums sm:col-span-8 lg:col-span-4 lg:text-right">
-              Echo 1.8 s, then 0.7 s
-            </p>
-          </li>
-        </ol>
+      <section id="rooms" class="py-20 lg:py-32" aria-labelledby="rooms-h">
+        <div class="hl-grid gap-y-8">
+          <h2 id="rooms-h" class="col-span-4 max-w-[10ch] text-headline sm:col-span-8 lg:col-span-6 lg:text-[7.4vw]" style="font-variation-settings: 'wdth' 78">
+            How many for your room?
+          </h2>
+          <p class="col-span-4 max-w-[56ch] text-lead text-balance sm:col-span-7 lg:col-span-6 lg:col-start-7">
+            Echo is how long a clap hangs in the air. Under half a second, voices sound like they are in the room with
+            you, not down a hall. All three rooms are drawn at one scale, and each heavy mark is a panel.
+          </p>
+          <ol id="plans"></ol>
         </div>
       </section>
 
       <!-- Visit -->
-      <section class="bg-wall" aria-labelledby="visit-h">
-        <div class="hl-grid gap-y-8 py-16 lg:py-24">
-          <h2 id="visit-h" class="col-span-4 text-display sm:col-span-8 lg:col-span-7" data-reveal="0">
-            Felted and cut in Tacoma.
-          </h2>
-          <div class="col-span-4 flex flex-col gap-6 sm:col-span-6 lg:col-span-4 lg:col-start-9" data-reveal="1">
-            <p class="flex gap-3 text-body">
-              <i data-lucide="map-pin" class="mt-1 size-5 shrink-0" aria-hidden="true"></i>
-              <span>Showroom at 2214 Holloway Street. Touch every felt, clap in the test booth.</span>
+      <section id="visit" class="nap bg-panel pt-20 lg:pt-28" aria-labelledby="visit-h">
+        <h2 id="visit-h" class="px-(--margin)" aria-label="Felted and cut in Tacoma.">
+          <span class="block sm:hidden" aria-hidden="true">
+            <span class="fit" data-fit="118">Felted</span>
+            <span class="fit" data-fit="80">and cut</span>
+          </span>
+          <span class="fit max-sm:hidden" data-fit="74" aria-hidden="true">Felted and cut</span>
+          <span class="fit" data-fit="132" aria-hidden="true">in Tacoma.</span>
+        </h2>
+        <div class="grid gap-10 px-(--margin) pt-14 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5 lg:pt-20 lg:pb-24">
+          <p class="text-title font-medium lg:col-span-4" style="line-height: 1.25">
+            Showroom at 2214 Holloway Street. Touch every felt, clap in the test booth.
+          </p>
+          <p class="text-title font-medium lg:col-span-3 lg:col-start-6" style="line-height: 1.25">Thursday to Saturday, 10&nbsp;to&nbsp;5.</p>
+          <div class="flex flex-col items-start gap-5 sm:col-span-2 lg:col-span-4 lg:col-start-9">
+            <p class="text-title font-medium" style="line-height: 1.25">
+              Not sure on color? Six 4 inch squares in an envelope, free, mailed in two days.
             </p>
-            <p class="flex gap-3 text-body">
-              <i data-lucide="clock" class="mt-1 size-5 shrink-0" aria-hidden="true"></i>
-              <span>Thursday to Saturday, 10 to 5.</span>
-            </p>
-            <p class="flex gap-3 text-body text-soft">
-              <i data-lucide="mail" class="mt-1 size-5 shrink-0 text-fg" aria-hidden="true"></i>
-              <span>Not sure on color? Six 4 inch squares in an envelope, free, mailed in two days.</span>
-            </p>
-            <button
-              type="button"
-              class="add hl-hit inline-flex min-w-48 items-center justify-center gap-2 self-start whitespace-nowrap rounded-md bg-fg px-5 text-small font-medium text-bg shadow-control transition-transform duration-150 ease-out hover:-translate-y-px active:translate-y-px"
-              data-item="Swatch envelope"
-            >
-              <i data-lucide="mail" class="size-4" aria-hidden="true"></i>
+            <button type="button" class="btn add" data-item="Swatch envelope">
+              <i data-lucide="mail" class="size-5" aria-hidden="true"></i>
               <span>Send me swatches</span>
             </button>
           </div>
@@ -607,11 +890,13 @@
       </section>
     </main>
 
-    <footer class="hl-grid py-8">
-      <a href="https://humanlup.com" class="hl-hit inline-flex items-center self-start text-caption text-soft hover:text-fg"
+    <footer class="nap bg-panel px-(--margin) pb-6">
+      <a href="https://humanlup.com" class="hl-hit inline-flex items-center text-small font-medium underline-offset-4 hover:underline"
         >Built by Lupo</a
       >
     </footer>
+
+    <div id="roll" class="nap" aria-hidden="true"></div>
 
     <!-- Column overlay (G). -->
     <div class="hl-overlay" aria-hidden="true" hidden>
@@ -626,8 +911,10 @@
     <script>
       (() => {
         const root = document.documentElement;
+        const $ = (id) => document.getElementById(id);
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const overlay = document.querySelector(".hl-overlay");
+        const params = new URLSearchParams(location.search);
 
         const HL = (window.HL = {
           reduce,
@@ -636,88 +923,225 @@
             return !overlay.hidden;
           },
         });
-
         addEventListener("keydown", (e) => {
           if (e.key !== "g" && e.key !== "G") return;
           if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
           if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
           HL.toggleGrid();
         });
-        if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
+        if (params.has("grid")) HL.toggleGrid(true);
 
-        /* ---------- Felts ---------- */
+        /* ---------- Color: one hex in, a whole room out ---------- */
+        const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        const gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+        const rgb = (hex) => [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+        const lum = (hex) => rgb(hex).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const contrast = (a, b) => {
+          const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+          return (x + 0.05) / (y + 0.05);
+        };
+        function toLch(hex) {
+          const [r, g, b] = rgb(hex);
+          const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+          const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+          const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+          const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+          const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+          return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)];
+        }
+        // Back to hex. If the screen cannot show it, give up chroma, never hue or lightness.
+        function toHex(L, C, h) {
+          for (let c = C; ; c -= 0.004) {
+            const A = Math.max(0, c) * Math.cos(h), B = Math.max(0, c) * Math.sin(h);
+            const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+            const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+            const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+            const v = [
+              4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+              -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+              -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+            ];
+            if (c <= 0 || v.every((x) => x > -0.0005 && x < 1.0005))
+              return "#" + v.map((x) => Math.round(255 * gam(Math.min(1, Math.max(0, x)))).toString(16).padStart(2, "0")).join("");
+          }
+        }
+        function roomFrom(hex) {
+          const [L, C, h] = toLch(hex);
+          const pale = toHex(0.965, 0.03, h);
+          // Dark ink on a yellow turns muddy at the same hue, so it leans green there.
+          const dark = toHex(0.24, 0.085, h > 1.5 && h < 2.1 ? 2.5 : h);
+          const ink = contrast(pale, hex) >= contrast(dark, hex) ? pale : dark;
+          // The second and third tones step away from the ink, so hanging panels never costs contrast.
+          // A felt too bright to go lighter steps down instead, and drifts toward green on the way so it
+          // stays a clean yellow and never turns mustard.
+          const bright = L > 0.85;
+          const dir = ink === pale || bright ? -1 : 1;
+          const step = bright ? 0.042 : dir > 0 ? 0.062 : L < 0.45 ? 0.065 : 0.085;
+          const drift = bright ? 0.13 : 0;
+          const panel = toHex(L + dir * step, C, h + drift);
+          const deep = toHex(L + dir * step * 1.85, C, h + drift * 1.8);
+          const edge = toHex(L + dir * step - 0.13, C, h + drift * 1.8);
+          return { room: hex, panel, deep, edge, ink };
+        }
+
         const FELTS = [
-          { id: "oat", name: "Oat", hex: "#d9cdb5", note: "Undyed. The color the sheep came in." },
-          { id: "fog", name: "Fog", hex: "#bcc3c3", note: "A cool gray for north light." },
-          { id: "sage", name: "Sage", hex: "#a7b297", note: "Our best seller, by a lot." },
-          { id: "clay", name: "Clay", hex: "#cb9a7b", note: "Warm, for rooms with wood floors." },
-          { id: "heather", name: "Heather", hex: "#9a9690", note: "Flecked. Hides a fingerprint." },
-          { id: "lake", name: "Lake", hex: "#93a6b5", note: "Calm blue for bedrooms." },
-        ];
-        const room = document.getElementById("room");
-        const panelsEl = document.getElementById("panels");
-        const heroSw = document.getElementById("hero-swatches");
-        const list = document.getElementById("felt-list");
-        let felt = "sage";
+          { id: "cobalt", name: "Cobalt", hex: "#0046cf", note: "Our best seller, by a lot." },
+          { id: "peony", name: "Peony", hex: "#ff4fa0", note: "Loud to look at. Just as quiet." },
+          { id: "clover", name: "Clover", hex: "#00743a", note: "A lawn, standing up." },
+          { id: "lilac", name: "Lilac", hex: "#b79cff", note: "Soft in a room that faces north." },
+          { id: "lemon", name: "Lemon", hex: "#ffe600", note: "For the room with no window." },
+          { id: "oxblood", name: "Oxblood", hex: "#80002c", note: "Dark. Hides a fingerprint.", spread: 112 },
+        ].map((f) => ({ ...f, tones: roomFrom(f.hex) }));
+        HL.felts = FELTS;
+        HL.contrast = contrast;
 
+        /* ---------- The nap: one tile of fibers, drawn once, light and dark on clear ---------- */
+        (() => {
+          const S = 840;
+          const c = document.createElement("canvas");
+          c.width = c.height = S;
+          const x = c.getContext("2d");
+          if (!x) return;
+          let seed = 48;
+          const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+          x.lineCap = "round";
+          for (let i = 0; i < 26000; i++) {
+            const px = r() * S, py = r() * S, a = r() * Math.PI * 2, len = 5 + r() * 20, bend = (r() - 0.5) * 1.3;
+            x.strokeStyle = i % 2 ? `rgba(255,255,255,${0.02 + r() * 0.06})` : `rgba(0,0,0,${0.02 + r() * 0.07})`;
+            x.lineWidth = 0.6 + r() * 0.9;
+            // Draw at the wrapped spots too, so the tile has no seam.
+            for (const ox of [0, px < 50 ? S : px > S - 50 ? -S : null])
+              for (const oy of [0, py < 50 ? S : py > S - 50 ? -S : null]) {
+                if (ox === null || oy === null) continue;
+                const X = px + ox, Y = py + oy;
+                x.beginPath();
+                x.moveTo(X, Y);
+                x.quadraticCurveTo(
+                  X + Math.cos(a) * len * 0.5, Y + Math.sin(a) * len * 0.5,
+                  X + Math.cos(a + bend) * len, Y + Math.sin(a + bend) * len
+                );
+                x.stroke();
+              }
+          }
+          root.style.setProperty("--nap", `url(${c.toDataURL()})`);
+        })();
+
+        /* ---------- Build the wall, the rail and the fields ---------- */
+        const room = $("room");
         for (let i = 0; i < 6; i++) {
           const p = document.createElement("div");
-          p.className = "panel";
+          p.className = "panel nap";
           p.style.setProperty("--i", i);
-          panelsEl.appendChild(p);
+          p.style.backgroundPosition = `${i * -137}px ${i * -211}px`;
+          $("wall").appendChild(p);
+          const q = p.cloneNode();
+          $("six-panels").insertBefore(q, $("six-panels").lastElementChild);
         }
-
         FELTS.forEach((f) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "swatch hl-hit size-11 rounded-full transition-shadow duration-200";
-          b.style.background = f.hex;
-          b.dataset.felt = f.id;
-          b.setAttribute("aria-label", f.name);
-          b.setAttribute("aria-pressed", "false");
-          heroSw.appendChild(b);
-
-          const li = document.createElement("li");
-          li.className = "col-span-2 sm:col-span-4 lg:col-span-2";
-          li.innerHTML = `<button type="button" class="chip group flex w-full flex-col gap-3 text-left" data-felt="${f.id}" aria-pressed="false">
-              <span class="chip-mark block aspect-[3/4] w-full rounded-xs transition-shadow duration-200" style="background:${f.hex}"></span>
-              <span class="text-title font-semibold">${f.name}</span>
-              <span class="text-small text-soft">${f.note}</span>
-            </button>`;
-          list.appendChild(li);
+          const own = `--f:${f.hex};--fi:${f.tones.ink};--spread:${f.spread || 150}`;
+          $("rail").insertAdjacentHTML(
+            "beforeend",
+            `<button type="button" class="tab own nap" style="${own}" data-felt="${f.id}" aria-pressed="false">${f.name}</button>`
+          );
+          $("felt-list").insertAdjacentHTML(
+            "beforeend",
+            `<li class="field"><button type="button" class="own nap" style="${own}" data-felt="${f.id}" aria-pressed="false">
+              <span class="nm">${f.name}</span>
+              <span class="nt font-medium" style="font-size: 17px; line-height: 1.35; text-wrap: balance">${f.note}</span>
+            </button></li>`
+          );
         });
 
-        function setFelt(id) {
-          felt = id;
+        /* ---------- Rooms, drawn from their real sizes ---------- */
+        // marks: panels on the top, right, bottom and left walls.
+        const ROOMS = [
+          { name: "Home office", size: "12 by 14 ft", w: 14, h: 12, n: 6, bare: "1.1", hung: "0.4", marks: [2, 1, 2, 1] },
+          { name: "Podcast closet", size: "6 by 8 ft", w: 8, h: 6, n: 4, bare: "0.7", hung: "0.25", marks: [1, 1, 1, 1] },
+          { name: "Twelve-seat café", size: "18 by 30 ft", w: 30, h: 18, n: 20, bare: "1.8", hung: "0.7", marks: [6, 4, 6, 4] },
+        ];
+        ROOMS.forEach((r) => {
+          let marks = "";
+          r.marks.forEach((n, side) => {
+            const long = side % 2 ? r.h : r.w;
+            for (let i = 0; i < n; i++) {
+              const at = `calc(${((i + 0.5) * long) / n - 1} * var(--ft))`; // a panel is 2 ft wide
+              const run = "calc(2 * var(--ft))";
+              marks += side % 2
+                ? `<i style="top:${at};height:${run};width:7px;${side === 1 ? "right" : "left"}:0"></i>`
+                : `<i style="left:${at};width:${run};height:7px;${side ? "bottom" : "top"}:0"></i>`;
+            }
+          });
+          $("plans").insertAdjacentHTML(
+            "beforeend",
+            `<li class="room${r.w > 20 ? " wide" : ""}">
+              <div class="plan nap" style="--w:${r.w};--h:${r.h}" aria-hidden="true">${marks}<b>${r.n}</b></div>
+              <div>
+                <h3 class="text-title">${r.name}</h3>
+                <p>${r.size}, ${r.n} panels</p>
+                <div class="echo-track mt-3" style="width:calc(${r.bare} * var(--sec))" aria-hidden="true">
+                  <span class="echo-fill" style="width:${(100 * r.hung) / r.bare}%"></span>
+                </div>
+                <p class="mt-2 tabular-nums">Echo ${r.bare} s, then ${r.hung} s</p>
+              </div>
+            </li>`
+          );
+        });
+
+        /* ---------- Choosing a felt drenches the page ---------- */
+        let felt = "";
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        function wear(id) {
           const f = FELTS.find((x) => x.id === id);
-          root.style.setProperty("--color-felt", f.hex);
+          felt = id;
+          for (const k in f.tones) root.style.setProperty(`--color-${k}`, f.tones[k]);
+          themeMeta.content = f.hex;
           document.querySelectorAll("[data-felt]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.felt === id)));
         }
+        let rolls = 0;
+        function setFelt(id) {
+          if (id === felt) return;
+          const name = FELTS.find((x) => x.id === id).name;
+          $("say").textContent = `${name} is on the walls.`;
+          if (reduce || !document.startViewTransition) return wear(id);
+          const mine = ++rolls;
+          const vt = document.startViewTransition(() => {
+            root.classList.add("rolling");
+            wear(id);
+          });
+          vt.ready.catch(() => {});
+          vt.finished.catch(() => {}).then(() => mine === rolls && root.classList.remove("rolling"));
+        }
+        document.querySelectorAll("[data-felt]").forEach((b) => b.addEventListener("click", () => setFelt(b.dataset.felt)));
 
         /* ---------- The room: bare or hung ---------- */
         const RT = { bare: 1.1, hung: 0.4 };
+        // Each panel adds the same amount of absorption, so echo time falls the way it does in a real room.
+        const rtWith = (n) => 1 / (1 / RT.bare + (n / 6) * (1 / RT.hung - 1 / RT.bare));
+        const panels = [...$("wall").children];
+        const up = panels.map(() => false);
         let state = "bare";
-        const rtEl = document.getElementById("rt");
-        const rtSay = document.getElementById("rt-say");
-        let rt = RT.bare; // echo time, seconds, eased toward the target each frame
+        let rt = RT.bare; // echo time in seconds, eased toward the target each frame
+        let timers = [];
+        const count = () => up.filter(Boolean).length;
 
-        function setRoom(next) {
+        function setRoom(next, now) {
           state = next;
           room.dataset.room = next;
           document.querySelectorAll(".seg").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === next)));
-          rtSay.textContent = `Echo ${RT[next]} seconds.`;
-          if (reduce) {
+          $("say").textContent = `Echo ${RT[next]} seconds.`;
+          timers.forEach(clearTimeout);
+          const hung = next === "hung";
+          if (reduce || now) {
+            up.fill(hung);
             rt = RT[next];
+            letters.forEach((l) => (l.damp = hung ? 1 : 0));
             paint(0);
+            return;
           }
+          // A panel counts once it lands. The letters over it go quiet then, not before.
+          timers = panels.map((_, i) => setTimeout(() => (up[i] = hung), hung ? i * 110 + 300 : (5 - i) * 45 + 200));
         }
         document.querySelectorAll(".seg").forEach((b) => b.addEventListener("click", () => setRoom(b.dataset.set)));
-        document.querySelectorAll("[data-felt]").forEach((b) =>
-          b.addEventListener("click", () => {
-            setFelt(b.dataset.felt);
-            if (b.classList.contains("swatch") && state !== "hung") setRoom("hung");
-          })
-        );
 
         /* ---------- The ringing headline ----------
            Each letter gets three ghosts. The letter and its ghosts read one travelling wave at different
@@ -726,10 +1150,8 @@
         const DELAY = 0.09; // seconds between echoes, for the decay
         const LAG = 0.22; // seconds between echoes, for the wave phase (wider so the eye can see it)
         const letters = [];
-        const hx = document.querySelector(".hx");
-        const firstLine = hx.querySelector(".line");
         document.querySelectorAll(".hx .line").forEach((line, li) => {
-          const words = line.textContent.split(" ");
+          const words = line.textContent.trim().split(" ");
           line.textContent = "";
           words.forEach((word, wi) => {
             if (wi) line.appendChild(document.createTextNode(" "));
@@ -737,71 +1159,96 @@
             w.className = "w";
             line.appendChild(w);
             [...word].forEach((c) => {
-            const s = document.createElement("span");
-            s.className = "ch";
-            const g = [];
-            for (let j = 1; j <= GHOSTS; j++) {
-              const gh = document.createElement("span");
-              gh.className = "ghost";
-              gh.textContent = c;
-              s.appendChild(gh);
-              g.push(gh);
-            }
-            s.appendChild(document.createTextNode(c));
-            w.appendChild(s);
-            letters.push({ el: s, ghosts: g, line: li, x: 0 });
+              const s = document.createElement("span");
+              s.className = "ch";
+              const ghosts = [];
+              for (let j = GHOSTS; j >= 1; j--) {
+                const gh = document.createElement("span");
+                gh.className = "ghost";
+                gh.textContent = c;
+                s.appendChild(gh);
+                ghosts.unshift(gh);
+              }
+              s.appendChild(document.createTextNode(c));
+              w.appendChild(s);
+              letters.push({ el: s, ghosts, line: li, x: 0, far: 0, panel: 0, damp: 0 });
             });
           });
         });
 
-        // Two lines when "Hear yourself" fits with room for the swell, else three. Width is measured once, at rest, in em.
-        let emWide = 0;
-        function fit() {
-          const cs = getComputedStyle(hx);
-          const fs = parseFloat(cs.fontSize);
-          if (!emWide) {
-            hx.classList.remove("stack");
-            const chs = firstLine.querySelectorAll(".ch");
-            emWide = (chs[chs.length - 1].getBoundingClientRect().right - chs[0].getBoundingClientRect().left) / fs;
-          }
-          const avail = hx.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-          hx.classList.toggle("stack", emWide * fs * 1.05 > avail);
-        }
-
         function measure() {
-          fit();
-          const w = innerWidth;
+          const wall = $("wall").getBoundingClientRect();
+          const cols = innerWidth >= 1024 ? 6 : 3;
+          const rowH = panels[0].offsetHeight;
+          const btn = $("clap").getBoundingClientRect();
           letters.forEach((l) => {
             const r = l.el.getBoundingClientRect();
-            l.x = (r.left + r.width / 2) / w + l.line * 0.37;
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            l.x = cx / innerWidth + l.line * 0.37;
+            l.far = Math.hypot(cx - btn.left - btn.width / 2, cy - btn.top) / 2600; // seconds for the clap to arrive
+            const col = Math.min(cols - 1, Math.max(0, Math.floor((cx / innerWidth) * cols)));
+            l.panel = cols === 6 ? col : col + (cy - wall.top > rowH ? 3 : 0);
+          });
+        }
+
+        // Type that must fill its box: measured once, sized to fit.
+        function fitAll() {
+          document.querySelectorAll("[data-fit]").forEach((el) => {
+            if (!el.offsetParent) return;
+            el.style.fontVariationSettings = `"wdth" ${el.dataset.fit}`;
+            const box = el.parentElement, cs = getComputedStyle(box);
+            const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            el.style.fontSize = "100px";
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            el.style.fontSize = ((100 * room) / range.getBoundingClientRect().width).toFixed(2) + "px";
           });
         }
 
         const wave = (x, t) =>
           0.68 * Math.sin(2 * Math.PI * (1.15 * x - 0.85 * t)) + 0.32 * Math.sin(2 * Math.PI * (2.6 * x - 1.6 * t + 0.3));
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+        let clapAt = -99; // when the last clap happened, on the loop's own clock
+        let clapRt = RT.bare;
+
+        // Width a word gains on average is taken back from every letter in it, so a swell moves
+        // through the word without pushing the last letter off the screen.
+        const words = [...new Set(letters.map((l) => l.el.parentElement))].map((w) => letters.filter((l) => l.el.parentElement === w));
 
         function paint(t) {
-          // How loud the room still is: 1 when bare, a quiet breath when hung.
-          const loud = Math.min(1, Math.max(0, (rt - 0.25) / (RT.bare - 0.25)));
-          const amp = 0.12 + 0.88 * loud;
+          for (const w of words) {
+            const mean = w.reduce((s, l) => s + wave(l.x, t), 0) / w.length;
+            for (const l of w) l.mean = mean;
+          }
           for (const l of letters) {
+            // A clap reaches this letter a moment after the click, then dies away with the room's echo time.
+            const since = t - clapAt - l.far;
+            const hit = since < 0 || reduce ? 0 : Math.exp((-3 * since) / clapRt);
+            const amp = 0.62 * (1 - 0.86 * l.damp) + 0.75 * hit;
+            const local = RT.bare + (RT.hung - RT.bare) * l.damp;
+            const shake = hit ? hit * Math.sin(since * 46) : 0;
             const v = reduce ? 0 : wave(l.x, t) * amp;
-            l.el.style.setProperty("--wg", (560 + 300 * v).toFixed(1));
-            l.el.style.setProperty("--wd", (100 + 16 * v).toFixed(1));
-            l.el.style.setProperty("--dy", (-0.035 * v).toFixed(4) + "em");
+            l.el.style.setProperty("--wg", clamp(620 + 290 * v + 160 * shake, 100, 900).toFixed(1));
+            l.el.style.setProperty("--wd", clamp(100 + 15 * v - (reduce ? 0 : 24 * l.mean * amp) - 9 * shake, 60, 150).toFixed(1));
+            l.el.style.setProperty("--dy", (-0.035 * v - 0.03 * shake).toFixed(4) + "em");
             for (let j = 0; j < GHOSTS; j++) {
               const k = j + 1;
-              const gain = Math.exp((-6.91 * DELAY * k) / rt);
+              const gain = Math.exp((-6.91 * DELAY * k) / local);
               const gv = reduce ? 0 : wave(l.x, t - LAG * k) * amp;
               const gs = l.ghosts[j].style;
-              gs.setProperty("--o", (0.34 * gain).toFixed(3));
-              gs.setProperty("--wg", (560 + 300 * gv).toFixed(1));
-              gs.setProperty("--wd", (100 + 16 * gv).toFixed(1));
-              gs.setProperty("--dx", (0.045 * k * gain + 0.01 * k).toFixed(4) + "em");
-              gs.setProperty("--dy", (-0.035 * gv + 0.012 * k).toFixed(4) + "em");
+              gs.setProperty("--o", clamp((0.5 - 0.3 * l.damp) * gain + 0.42 * hit * (1 - 0.22 * j), 0, 0.72).toFixed(3));
+              gs.setProperty("--wg", clamp(620 + 290 * gv, 100, 900).toFixed(1));
+              gs.setProperty("--wd", clamp(100 + 15 * gv, 60, 150).toFixed(1));
+              gs.setProperty("--dx", ((0.05 * k + 0.012) * gain + 0.12 * k * hit).toFixed(4) + "em");
+              gs.setProperty("--dy", (-0.035 * gv + 0.012 * k * gain + 0.05 * k * hit).toFixed(4) + "em");
             }
           }
-          rtEl.textContent = rt.toFixed(1);
+          $("rt").textContent = rt.toFixed(1);
+          // The bar is the echo in real time. After a clap it empties in exactly that long.
+          const s = (t - clapAt) / clapRt;
+          const left = !reduce && s >= 0 && s < 1 ? 1 - s : 1;
+          $("rt-bar").style.transform = `scaleX(${((rt / RT.bare) * left).toFixed(4)})`;
         }
 
         let visible = true;
@@ -812,24 +1259,78 @@
           last = now;
           if (visible && !document.hidden) {
             t += dt;
-            rt += (RT[state] - rt) * (1 - Math.exp(-dt / 0.38));
-            if (Math.abs(RT[state] - rt) < 0.004) rt = RT[state];
+            const target = rtWith(count());
+            rt += (target - rt) * (1 - Math.exp(-dt / 0.12));
+            if (Math.abs(target - rt) < 0.004) rt = target;
+            for (const l of letters) l.damp += ((up[l.panel] ? 1 : 0) - l.damp) * (1 - Math.exp(-dt / 0.16));
             paint(t);
           }
           requestAnimationFrame(frame);
         }
-
         new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(room);
-        addEventListener("resize", measure);
 
-        setFelt(felt);
-        setRoom(new URLSearchParams(location.search).get("room") === "hung" ? "hung" : "bare");
-        if (state === "hung") rt = RT.hung;
+        /* ---------- Clap once ----------
+           Hands: three tight slaps of filtered noise. Room: the same noise burst convolved with a
+           made-up impulse response, noise that falls 60 dB in exactly the echo time. */
+        function clapInto(ctx, seconds, when = 0) {
+          const sr = ctx.sampleRate;
+          const dry = ctx.createBuffer(1, Math.ceil(sr * 0.06), sr);
+          const d = dry.getChannelData(0);
+          for (const [at, level] of [[0, 0.55], [0.009, 0.7], [0.019, 1]]) {
+            const from = Math.floor(at * sr);
+            for (let i = from; i < d.length; i++) d[i] += (Math.random() * 2 - 1) * level * Math.exp(-(i - from) / (sr * 0.0045));
+          }
+          const n = Math.ceil(sr * (seconds * 1.25 + 0.05));
+          const ir = ctx.createBuffer(2, n, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const h = ir.getChannelData(ch);
+            for (let i = Math.floor(sr * 0.004); i < n; i++) h[i] = (Math.random() * 2 - 1) * Math.exp((-6.9078 * i) / sr / seconds);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = dry;
+          const body = ctx.createBiquadFilter();
+          body.type = "bandpass";
+          body.frequency.value = 1350;
+          body.Q.value = 0.7;
+          const verb = ctx.createConvolver();
+          // Not normalized: both rooms start equally loud, and the bare one simply lasts longer.
+          verb.normalize = false;
+          verb.buffer = ir;
+          const wet = ctx.createGain();
+          wet.gain.value = 0.085;
+          const direct = ctx.createGain();
+          direct.gain.value = 0.7;
+          src.connect(body);
+          body.connect(direct).connect(ctx.destination);
+          body.connect(verb).connect(wet).connect(ctx.destination);
+          src.start(when);
+          return src;
+        }
+        HL.clapInto = clapInto;
+
+        let ctx = null;
+        async function playClap(seconds) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) throw new Error("no audio");
+          ctx ||= new AC();
+          if (ctx.state !== "running") await ctx.resume();
+          clapInto(ctx, seconds, ctx.currentTime + 0.005);
+        }
+        $("clap").addEventListener("click", () => {
+          const seconds = RT[state];
+          clapAt = t;
+          clapRt = seconds;
+          $("say").textContent = "";
+          requestAnimationFrame(() => ($("say").textContent = `The clap hangs for ${seconds} seconds.`));
+          playClap(seconds).then(
+            () => ($("no-sound").hidden = true),
+            () => ($("no-sound").hidden = false)
+          );
+        });
 
         /* ---------- Bag ---------- */
         let bag = 0;
-        const bagN = document.getElementById("bag-n");
-        const bagA = document.getElementById("bag");
+        const bagN = $("bag-n");
         document.querySelectorAll(".add").forEach((b) => {
           const label = b.querySelector("span");
           const was = label.textContent;
@@ -837,7 +1338,9 @@
           b.addEventListener("click", () => {
             bag += 1;
             bagN.textContent = bag;
-            bagA.setAttribute("aria-label", `Bag, ${bag} item${bag === 1 ? "" : "s"}`);
+            $("bag").setAttribute("aria-label", `Bag, ${bag} item${bag === 1 ? "" : "s"}`);
+            $("say").textContent = `${b.dataset.item} added. Bag, ${bag} item${bag === 1 ? "" : "s"}.`;
+            b.style.minWidth = b.offsetWidth + "px";
             label.textContent = "Added";
             clearTimeout(timer);
             timer = setTimeout(() => (label.textContent = was), 1600);
@@ -845,29 +1348,20 @@
           });
         });
 
-        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 2 } });
 
-        const start = () => {
+        wear(FELTS.some((f) => f.id === params.get("felt")) ? params.get("felt") : "cobalt");
+        addEventListener("resize", () => {
+          fitAll();
           measure();
-          paint(0);
+        });
+        const start = () => {
+          fitAll();
+          measure();
+          setRoom(params.get("room") === "hung" ? "hung" : "bare", true);
           if (!reduce) requestAnimationFrame(frame);
         };
         (document.fonts?.ready || Promise.resolve()).then(start);
-
-        if (window.Motion && !reduce) {
-          root.classList.add("hl-motion");
-          Motion.inView(
-            "[data-reveal]",
-            (el) => {
-              Motion.animate(
-                el,
-                { opacity: [0, 1], y: [16, 0] },
-                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
-              );
-            },
-            { amount: 0.15 }
-          );
-        }
       })();
     </script>
   </body>
