@@ -32,16 +32,16 @@
       name="description"
       content="A weekly box of San Diego County produce, packed Thursday with whatever is at its best that week. Half box $32, full box $54."
     />
-    <meta name="theme-color" content="#f3ecdf" />
+    <meta name="theme-color" content="#06291a" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%23c2585a'/%3E%3Cpath d='M16 5c3-3 7-2 8 0-3 2-6 2-8 0z' fill='%2328563a'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2306291a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ff8fa6' d='M0 0h19v20H0z'/%3E%3Cpath fill='%23ddeb8a' d='M19 0h13v12H19z'/%3E%3Cpath fill='%231fb356' d='M19 12h13v20H19z'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Figtree:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Inter:wght@400..700&display=swap"
     />
 
     <script>
@@ -74,54 +74,29 @@
         --color-white: #ffffff;
         --color-black: #000000;
 
-        /* BRAND: Pomelo Row. Market paper, stall ink, leaf green, pomelo pink. */
-        --color-bg: #f3ecdf;
-        --color-fg: #1f1c17;
-        --color-soft: #5a5145;
-        --color-line: #ddd3c1;
-        --color-tint: #e9e0cf;
-        --color-faint: #cdc2ad;
-        --color-brand: #28563a;
-        --color-on-brand: #f3ecdf;
-        --color-pomelo: #f1b9ab;
+        /* BRAND: Pomelo Row. Rind in the sun, deep leaf, pomelo flesh. The other 34 colors belong to the produce. */
+        --color-rind: #ddeb8a;
+        --color-leaf: #06291a;
+        --color-flesh: #ff8fa6;
+        --color-quiet: #38542f;
         --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-        --font-body: "Figtree", system-ui, sans-serif;
-        --font-sans: "Figtree", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
 
-        --text-caption: 12px;
-        --text-caption--line-height: 1.5;
         --text-small: 14px;
         --text-small--line-height: 1.5;
         --text-body: 16px;
         --text-body--line-height: 1.55;
-        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
+        --text-lead: clamp(16px, 14.6px + 0.4vw, 20px);
         --text-lead--line-height: 1.45;
-        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
-        --text-title--line-height: 1.25;
-        --text-title--letter-spacing: -0.01em;
-        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
-        --text-heading--line-height: 1.1;
-        --text-heading--letter-spacing: -0.02em;
-        --text-headline: clamp(36px, 6vw, 52px);
-        --text-headline--line-height: 1;
-        --text-headline--letter-spacing: -0.03em;
-        --text-display: clamp(44px, 8vw, 76px);
-        --text-display--line-height: 0.94;
-        --text-display--letter-spacing: -0.035em;
-        --text-poster: clamp(64px, 14vw, 184px);
-        --text-poster--line-height: 0.86;
-        --text-poster--letter-spacing: -0.045em;
+        --text-name: clamp(26px, 22px + 1vw, 36px);
+        --text-name--line-height: 1;
+        --text-say: clamp(34px, 24px + 2.4vw, 60px);
+        --text-say--line-height: 0.98;
+        --text-headline: clamp(52px, 30px + 5.6vw, 116px);
+        --text-headline--line-height: 0.86;
 
-        --radius-xs: 2px;
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-
-        --shadow-control: 0 0 0 1px #1f1c171a, 0 2px 3px 0 #0000000f, inset 0 2px 0 0 #ffffff33;
-        --shadow-card: 0 0 0 1px #00000014, 0 0 20px 0 #00000008, 0 36px 28px 0 #00000005, 0 4px 5px 0 #0000000f;
-
-        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-swell: cubic-bezier(0.65, 0, 0.25, 1);
       }
 
       @layer base {
@@ -129,13 +104,15 @@
           --cols: 4;
           --gutter: 16px;
           --margin: 20px;
-          --maxw: 1280px;
+          --maxw: 1344px;
+          --rail: 52px;
         }
         @media (min-width: 640px) {
           :root {
             --cols: 8;
             --gutter: 20px;
             --margin: 32px;
+            --rail: 60px;
           }
         }
         @media (min-width: 1024px) {
@@ -150,6 +127,7 @@
           -webkit-text-size-adjust: 100%;
           text-rendering: optimizeLegibility;
           -webkit-font-smoothing: antialiased;
+          scroll-padding-top: var(--rail);
         }
         html,
         body {
@@ -157,45 +135,40 @@
         }
         body {
           margin: 0;
-          background: var(--color-bg);
-          color: var(--color-fg);
+          background: var(--color-rind);
+          color: var(--color-leaf);
           font-family: var(--font-body);
           font-size: var(--text-body);
           line-height: var(--text-body--line-height);
         }
         h1,
         h2,
-        h3,
-        h4 {
+        h3 {
           font-family: var(--font-display);
-          font-weight: 800;
+          font-weight: 900;
           text-wrap: balance;
         }
         p {
           text-wrap: pretty;
         }
         :focus-visible {
-          outline: 2px solid var(--color-brand);
+          outline: 3px solid var(--color-leaf);
           outline-offset: 3px;
         }
         ::selection {
-          background: var(--color-brand);
-          color: var(--color-on-brand);
+          background: var(--color-leaf);
+          color: var(--color-rind);
         }
         .hl-grid > * {
           grid-column: 1 / -1;
           min-width: 0;
         }
-        .hl-motion [data-reveal] {
-          opacity: 0;
-        }
         @media (prefers-reduced-motion: reduce) {
           *,
           *::before,
           *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
+            animation: none !important;
+            transition: none !important;
             scroll-behavior: auto !important;
           }
         }
@@ -212,21 +185,10 @@
           padding-inline: var(--margin);
           box-sizing: border-box;
         }
-        .hl-sub {
-          display: grid;
-          grid-template-columns: subgrid;
-          column-gap: var(--gutter);
-        }
-        .hl-bleed {
-          grid-column: 1 / -1;
-          width: 100vw;
-          margin-inline: calc(50% - 50vw);
-        }
         .hl-hit {
           min-height: 44px;
           min-width: 44px;
         }
-
         .hl-overlay {
           position: fixed;
           inset: 0;
@@ -264,107 +226,438 @@
           }
         }
 
-        /* THE BOARD: the page's one grid break. Every name carries --r, its ripeness from 0 to 1. */
-        .board-wrap {
-          container-type: inline-size;
-        }
-        /* Size every name so the longest one, at full weight, fits its column: about 5.9 em wide. */
-        .board {
-          --n: 2;
-          --gap: 16px;
-          --pad: 16px;
-          columns: var(--n);
-          column-gap: var(--gap);
-          column-rule: 1px solid var(--color-line);
-          padding-inline: var(--pad);
-          margin: 0;
-          list-style: none;
+        /* Big type set solid, the way a crate label is. */
+        .poster {
           font-family: var(--font-display);
-          font-size: min(var(--text-headline), calc((100cqi - 2 * var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n) / 5.9));
-          line-height: 1.04;
-          letter-spacing: -0.01em;
-        }
-        @media (min-width: 640px) {
-          .board {
-            --n: 3;
-            --gap: 32px;
-            --pad: 32px;
-          }
-        }
-        @media (min-width: 1280px) {
-          .board {
-            --n: 4;
-            --pad: 48px;
-          }
-        }
-        .board li {
-          --r: 0;
-          break-inside: avoid;
-          padding-block: 2px;
-          white-space: nowrap;
-          font-weight: calc(100 + 800 * var(--r));
-          color: color-mix(in oklch, var(--c) calc(var(--r) * 100%), var(--color-faint));
+          font-weight: 900;
+          text-transform: uppercase;
+          letter-spacing: -0.012em;
         }
 
-        /* The month rail. The range spans from the middle of January's cell to the middle of December's. */
+        /* THE RAIL. Two copies of the twelve months: leaf underneath, flesh on top, clipped to the cell --s is on. */
         .rail {
-          --g: 0px;
-          --cell: calc((100% - 11 * var(--g)) / 12);
-          position: relative;
+          --s: 11;
+          position: sticky;
+          top: 0;
+          z-index: 20;
+          height: var(--rail);
+          background: var(--color-leaf);
+          color: var(--color-rind);
         }
-        @media (min-width: 640px) {
-          .rail {
-            --g: var(--gutter);
-          }
+        .rail-row {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          align-items: center;
+          text-align: center;
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(17px, 12.5px + 0.88vw, 28px);
+          line-height: 1;
+          text-transform: uppercase;
+          pointer-events: none;
         }
-        .rail-months {
-          column-gap: var(--g);
+        .rail-now {
+          background: var(--color-flesh);
+          color: var(--color-leaf);
+          font-weight: 900;
+          clip-path: inset(0 calc((11 - var(--s)) / 12 * 100%) 0 calc(var(--s) / 12 * 100%));
         }
-        .rail input[type="range"] {
+        .rail input {
           -webkit-appearance: none;
           appearance: none;
-          display: block;
-          height: 44px;
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           margin: 0;
-          background: linear-gradient(var(--color-fg), var(--color-fg)) center / calc(100% - 44px) 2px no-repeat;
-          cursor: pointer;
+          background: transparent;
+          cursor: ew-resize;
           touch-action: pan-y;
-          width: calc(100% - var(--cell) + 44px);
-          margin-inline-start: calc(var(--cell) / 2 - 22px);
+          outline: none;
         }
-        .rail input[type="range"]::-webkit-slider-thumb {
+        .rail input::-webkit-slider-runnable-track {
+          height: 100%;
+        }
+        .rail input::-webkit-slider-thumb {
           -webkit-appearance: none;
-          width: 44px;
-          height: 44px;
-          border-radius: 9999px;
-          background: var(--color-pomelo);
-          border: 2px solid var(--color-fg);
-          box-shadow: 0 2px 4px #1f1c1726;
+          width: calc(100vw / 12);
+          height: 100%;
+          background: transparent;
         }
-        .rail input[type="range"]::-moz-range-thumb {
-          width: 40px;
-          height: 40px;
-          border-radius: 9999px;
-          background: var(--color-pomelo);
-          border: 2px solid var(--color-fg);
+        .rail input::-moz-range-thumb {
+          width: calc(100vw / 12);
+          height: 100%;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
         }
-        .rail input[type="range"]:focus-visible {
-          outline-offset: 2px;
-        }
-        .rail-months button[aria-pressed="true"] {
-          background: var(--color-fg);
-          color: var(--color-bg);
+        .rail:has(:focus-visible)::after {
+          content: "";
+          position: absolute;
+          inset: 4px auto 4px calc(var(--s) / 12 * 100% + 4px);
+          width: calc(100% / 12 - 8px);
+          outline: 3px solid var(--color-leaf);
+          pointer-events: none;
         }
 
-        /* Box cards line up their rows across a row of cards. */
-        .picks {
-          grid-auto-rows: auto;
+        /* THE QUILT, and the two box stacks. Script writes every edge; CSS only paints. */
+        .quilt {
+          position: relative;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+          overflow: hidden;
+          contain: strict;
         }
-        .pick {
+        .quilt li {
+          position: absolute;
+          left: 0;
+          top: 0;
+          overflow: hidden;
+          contain: strict;
+        }
+        .quilt span {
+          position: absolute;
+          left: 0;
+          top: 0;
+          transform-origin: 0 0;
+          font: 900 100px / 100px var(--font-display);
+          text-transform: uppercase;
+          white-space: pre;
+        }
+        #board {
+          height: clamp(560px, 100svh - 190px, 760px);
+          cursor: ew-resize;
+          touch-action: pan-y;
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        @media (min-width: 640px) {
+          #board {
+            height: clamp(560px, 100svh - 260px, 920px);
+          }
+        }
+        @media (min-width: 1024px) {
+          #board {
+            height: clamp(560px, 100svh - 292px, 920px);
+          }
+        }
+
+        /* THE PICKING NOTES. One is open; the open one takes all the room the others give up. */
+        .notes {
+          --strip: 64px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .note {
+          background: var(--c);
+          color: var(--k);
+        }
+        .note :focus-visible {
+          outline-color: var(--k);
+          outline-offset: -7px;
+        }
+        .note-btn {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          height: var(--strip);
+          padding-inline: var(--margin);
+          font-size: 40px;
+          line-height: 1;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+        .note-btn svg {
+          transition: scale 0.3s var(--ease-swell);
+        }
+        .note.is-open .note-btn svg {
+          scale: 0;
+        }
+        .note-fold {
           display: grid;
-          grid-row: span 5;
+          grid-template-rows: 0fr;
+          visibility: hidden;
+        }
+        .is-live .note-fold {
+          transition:
+            grid-template-rows 0.5s var(--ease-swell),
+            visibility 0.5s;
+        }
+        .note.is-open .note-fold {
+          grid-template-rows: 1fr;
+          visibility: visible;
+        }
+        .note-fold > div {
+          overflow: hidden;
+        }
+        .note-pick {
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: clamp(38px, 24px + 3.6vw, 88px);
+          line-height: 0.94;
+          letter-spacing: -0.01em;
+          text-wrap: balance;
+        }
+        .note-in {
+          padding: 12px var(--margin) 32px;
+        }
+        @media (min-width: 1024px) {
+          .notes {
+            --strip: clamp(60px, 6vw, 104px);
+            display: flex;
+            height: 580px;
+          }
+          .note {
+            position: relative;
+            flex: 0 1 var(--strip);
+            overflow: hidden;
+          }
+          .is-live .note {
+            transition: flex-grow 0.6s var(--ease-swell);
+          }
+          .note.is-open {
+            flex-grow: 1;
+          }
+          .note-btn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: var(--strip);
+            height: 100%;
+            padding: 24px 0;
+            flex-direction: column-reverse;
+            font-size: clamp(48px, 4.6vw, 76px);
+          }
+          .note-btn > span {
+            writing-mode: vertical-rl;
+            rotate: 180deg;
+          }
+          .note-fold {
+            position: absolute;
+            left: var(--strip);
+            top: 0;
+            height: 100%;
+            width: calc(100vw - var(--n) * var(--strip));
+            grid-template-rows: 1fr;
+          }
+          .is-live .note-fold {
+            transition: visibility 0.6s;
+          }
+          .note-in {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            padding: 32px 48px 32px 24px;
+          }
+        }
+      }
+
+      @layer components {
+        /* THE BOXES. The two columns split the window 32 to 54, the same as the prices. */
+        .boxes {
+          display: grid;
+          grid-template-columns: 42fr 58fr;
+        }
+        @media (min-width: 640px) {
+          .boxes {
+            grid-template-columns: 32fr 54fr;
+          }
+        }
+        .box {
+          display: grid;
+          grid-row: span 2;
+          grid-template-columns: minmax(0, 1fr);
           grid-template-rows: subgrid;
-          row-gap: 8px;
+          min-width: 0;
+          background: var(--color-white);
+        }
+        .box + .box {
+          background: #b98aff; /* the sweet pea lilac: flowers never go in the stacks, so it can't touch its twin */
+        }
+        .box-top {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          padding: 24px 16px 20px;
+        }
+        .box-price {
+          font-size: clamp(76px, 15vw, 224px);
+          line-height: 0.78;
+          margin-block: 0.12em 0.14em;
+          letter-spacing: -0.03em;
+        }
+        .box-price span {
+          display: block;
+          margin-top: max(14px, 2.6vw); /* clear of the tail on the dollar sign */
+          font-size: 24px;
+          line-height: 1;
+          letter-spacing: 0;
+        }
+        .box-btn {
+          min-height: 52px;
+          margin-top: auto;
+          padding-inline: 8px;
+          background: var(--color-leaf);
+          color: var(--color-rind);
+          font-size: 14px;
+          font-weight: 600;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+        .box-btn:hover,
+        .box-btn[aria-pressed="true"] {
+          background: var(--color-rind);
+          color: var(--color-leaf);
+          box-shadow: inset 0 0 0 3px var(--color-leaf);
+        }
+        .box-stack {
+          height: 560px;
+        }
+        @media (min-width: 640px) {
+          .box-top {
+            padding: 28px var(--margin) 32px;
+          }
+          .box-price {
+            white-space: nowrap;
+          }
+        }
+        @media (min-width: 1200px) {
+          .box-price span {
+            display: inline;
+            margin-left: 14px;
+            font-size: 32px;
+          }
+        }
+        @media (min-width: 640px) {
+          .box-btn {
+            width: fit-content;
+            padding-inline: 28px;
+            font-size: 16px;
+          }
+          .box-stack {
+            height: 680px;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .box + .box .box-top {
+            display: grid;
+            grid-template: auto 1fr auto / 1fr 1fr;
+            column-gap: 32px;
+          }
+          .box + .box .box-top > p:last-of-type {
+            grid-area: 2 / 2;
+            align-self: end;
+          }
+          .box + .box .box-price {
+            grid-row: 2 / span 2;
+          }
+          .box + .box .box-btn {
+            grid-area: 3 / 2;
+          }
+        }
+
+        /* THE PICKUP. */
+        .shout {
+          background: var(--color-flesh);
+          padding: 48px var(--margin) 40px;
+          overflow: hidden;
+        }
+        .shout span {
+          display: block;
+          width: fit-content;
+          white-space: nowrap;
+          line-height: 0.8;
+          font-size: 22vw;
+        }
+        .shout span + span {
+          margin-top: 0.08em;
+          font-size: 14vw;
+        }
+        .places {
+          display: grid;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .places li {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 28px;
+          padding: 28px var(--margin) 32px;
+          background: var(--c);
+          color: var(--k);
+          font-size: var(--text-lead);
+          line-height: 1.45;
+          font-weight: 500;
+        }
+        .places h3 {
+          font-size: clamp(48px, 28px + 4.6vw, 100px);
+          line-height: 0.92;
+        }
+        .places a {
+          text-decoration-skip-ink: none;
+        }
+        .places p {
+          max-width: 34em;
+        }
+        .places :focus-visible {
+          outline-color: var(--k);
+        }
+        @media (min-width: 640px) {
+          .places {
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+          }
+          .places li {
+            grid-column: span 7;
+            min-height: 340px;
+          }
+          .places li:nth-child(2),
+          .places li:nth-child(3) {
+            grid-column: span 5;
+          }
+        }
+      }
+
+      @layer components {
+        /* THE STAND LIST. The peak panel is the big one; the others stack beside it. */
+        .group {
+          padding: 24px var(--margin) 32px;
+          background: var(--c);
+          color: var(--k);
+        }
+        .group dt {
+          font-weight: 600;
+        }
+        .group dd {
+          margin: 10px 0 0;
+          transform-origin: 0 0;
+          font-size: 40px;
+          line-height: 0.98;
+        }
+        .group dd span {
+          white-space: nowrap;
+        }
+        @media (min-width: 1024px) {
+          .group {
+            grid-column: 9 / -1;
+          }
+          .group-lead {
+            grid-column: 1 / span 8;
+            grid-row: 1 / span max(1, var(--rest));
+            min-height: 580px;
+            padding-block: 32px;
+          }
+          .group:only-child {
+            grid-column: 1 / -1;
+          }
         }
       }
     </style>
@@ -372,196 +665,153 @@
   <body>
     <a
       href="#main"
-      class="hl-hit sr-only z-50 rounded-md bg-fg px-4 py-3 text-small text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      class="hl-hit sr-only z-50 bg-leaf px-4 py-3 text-small text-rind focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >Skip to the stand</a
     >
 
-    <header class="hl-grid items-center py-4">
-      <div class="hl-sub col-span-4 items-center sm:col-span-8 lg:col-span-12">
+    <header class="flex h-14 items-stretch sm:h-16">
+      <a
+        href="#top"
+        class="poster hl-hit flex items-center bg-flesh px-5 text-[26px] leading-none sm:px-8 sm:text-[32px] lg:px-12"
+        aria-label="Pomelo Row, home"
+        >Pomelo Row</a
+      >
+      <nav class="ml-auto flex items-stretch text-small font-semibold" aria-label="Main">
+        <a href="#stand" class="hidden items-center px-5 hover:bg-white sm:flex">This week</a>
+        <a href="#boxes" class="hidden items-center px-5 hover:bg-white sm:flex">Boxes</a>
+        <a href="#pickup" class="hidden items-center px-5 hover:bg-white sm:flex">Pickup</a>
         <a
-          href="#top"
-          class="hl-hit col-span-2 inline-flex items-center gap-2 justify-self-start font-display text-title font-extrabold tracking-tight sm:col-span-3"
-          aria-label="Pomelo Row, home"
+          href="#boxes"
+          class="flex items-center gap-2 whitespace-nowrap bg-leaf px-5 text-rind hover:bg-white hover:text-leaf focus-visible:-outline-offset-6 focus-visible:outline-flesh sm:px-8"
         >
-          <span class="size-4 rounded-full bg-pomelo ring-2 ring-fg" aria-hidden="true"></span>
-          Pomelo Row
+          <i data-lucide="shopping-basket" class="size-5" aria-hidden="true"></i>
+          Start a box
         </a>
-        <nav
-          class="col-span-2 flex items-center justify-end gap-1 sm:col-span-5 lg:col-span-9"
-          aria-label="Main"
-        >
-          <a href="#stand" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint sm:inline-flex"
-            >This week</a
-          >
-          <a href="#boxes" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint sm:inline-flex"
-            >Boxes</a
-          >
-          <a href="#pickup" class="hl-hit hidden items-center rounded-md px-3 text-small font-medium hover:bg-tint lg:inline-flex"
-            >Pickup</a
-          >
-          <a
-            href="#boxes"
-            class="hl-hit ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-brand px-4 text-small font-semibold text-on-brand shadow-control"
-          >
-            Start a box
-            <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
-          </a>
-        </nav>
-      </div>
+      </nav>
     </header>
 
     <main id="main">
-      <section id="top" class="hl-grid gap-y-4 pt-6 pb-8 lg:pt-8" aria-labelledby="hero-h">
+      <section id="top" class="hl-grid items-end gap-y-3 pt-5 pb-5 sm:pt-7 sm:pb-6" aria-labelledby="hero-h">
         <h1
           id="hero-h"
-          class="col-span-4 text-display font-extrabold sm:col-span-6 lg:col-span-6"
-          data-reveal="0"
+          class="poster col-span-4 text-[clamp(60px,18.6vw,104px)] leading-[0.86] sm:col-span-8 sm:text-[clamp(64px,10.6vw,104px)] lg:col-span-8 lg:whitespace-nowrap lg:text-[clamp(70px,6.9vw,108px)]"
         >
           Only what's peaking.
         </h1>
-        <div class="col-span-4 flex flex-col gap-3 sm:col-span-6 lg:col-span-5 lg:col-start-8 lg:self-end" data-reveal="1">
-          <p class="text-lead">
-            A box of San Diego County produce, packed every Thursday with whatever is at its best that week. If it
-            isn't peaking, it waits.
-          </p>
-          <p class="text-small text-soft" aria-hidden="true">
-            <span class="font-semibold text-fg" data-month-name>December</span>.
-            <span data-month-note></span>
-          </p>
-        </div>
-
-        <!-- Month rail: 12 months on the 12 columns at desktop. -->
-        <div class="rail col-span-4 mt-2 sm:col-span-8 lg:col-span-12" data-reveal="2">
-          <label for="month" class="sr-only">Month at the stand</label>
-          <input id="month" type="range" min="0" max="11" step="0.01" value="11" />
-          <div class="rail-months mt-2 hidden grid-cols-12 sm:grid" role="group" aria-label="Jump to a month"></div>
-          <div class="mt-1 grid grid-cols-12 text-center text-caption text-soft sm:hidden" aria-hidden="true" data-ticks></div>
-          <div class="mt-3 flex items-center justify-between gap-2 sm:hidden">
-            <button
-              type="button"
-              class="hl-hit inline-flex items-center justify-center rounded-md border border-fg"
-              data-step="-1"
-              aria-label="Previous month"
-            >
-              <i data-lucide="chevron-left" class="size-5" aria-hidden="true"></i>
-            </button>
-            <p class="font-display text-title font-extrabold" aria-hidden="true" data-month-name>December</p>
-            <button
-              type="button"
-              class="hl-hit inline-flex items-center justify-center rounded-md border border-fg"
-              data-step="1"
-              aria-label="Next month"
-            >
-              <i data-lucide="chevron-right" class="size-5" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- The board. Edge to edge, once. Read the same list below as plain text. -->
-        <div class="board-wrap hl-bleed mt-4 border-y border-fg py-4 lg:py-6" aria-hidden="true">
-          <ul class="board" data-board></ul>
-        </div>
+        <p class="col-span-4 text-[15px] leading-[1.45] font-medium sm:col-span-7 sm:text-lead lg:col-span-4 lg:text-[clamp(16px,1.4vw,20px)]">
+          A box of San Diego County produce, packed every Thursday with whatever is at its best that week. If it isn't
+          peaking, it waits. Slide through the year to see what's next.
+        </p>
       </section>
+
+      <!-- The year. It stays at the top of the window, because every section below answers to it. -->
+      <div class="rail" data-rail>
+        <div class="rail-row" aria-hidden="true" data-row></div>
+        <div class="rail-row rail-now" aria-hidden="true" data-row></div>
+        <label for="month" class="sr-only">Month at the stand</label>
+        <input id="month" type="range" min="0" max="11" step="0.01" value="11" />
+      </div>
+
+      <!-- The quilt. The same list is written out as text in the next section. -->
+      <ul id="board" class="quilt" aria-hidden="true"></ul>
 
       <p class="sr-only" aria-live="polite" data-announce></p>
 
-      <section id="stand" class="hl-grid gap-y-8 pt-12 pb-16" aria-labelledby="stand-h">
-        <div class="col-span-4 sm:col-span-8 lg:col-span-4" data-reveal="0">
-          <h2 id="stand-h" class="text-headline font-extrabold">
+      <section id="stand" aria-labelledby="stand-h">
+        <div class="hl-grid gap-y-5 py-14 text-center lg:py-20">
+          <h2 id="stand-h" class="poster text-headline">
             At the stand in <span data-month-name>December</span>
           </h2>
-          <p class="mt-4 text-body text-soft" data-count-line></p>
-        </div>
-        <dl class="hl-sub col-span-4 gap-y-4 sm:col-span-8 lg:col-span-7 lg:col-start-6" data-groups data-reveal="1"></dl>
-
-        <h3 class="col-span-4 mt-8 text-heading font-extrabold sm:col-span-8 lg:col-span-12">How to pick them</h3>
-        <ul class="picks hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-12" data-picks></ul>
-      </section>
-
-      <div class="bg-tint">
-      <section id="boxes" class="hl-grid gap-y-8 py-16" aria-labelledby="boxes-h">
-        <div class="col-span-4 sm:col-span-8 lg:col-span-4">
-          <h2 id="boxes-h" class="text-headline font-extrabold">Two sizes. Packed Thursday morning.</h2>
-          <p class="mt-4 text-body text-soft">
-            Eleven growers, all in the county. Citrus from Valley Center, berries from the coast, apples from up the
-            hill in Julian. Skip any week by Monday at noon.
+          <p class="text-lead font-medium lg:col-span-8! lg:col-start-3!">
+            <span data-month-note></span> <span data-count-line></span>
           </p>
         </div>
-        <div class="hl-sub col-span-4 gap-y-4 sm:col-span-8 lg:col-span-8 lg:col-start-5">
-          <article class="col-span-4 flex flex-col gap-4 rounded-lg bg-bg p-6 shadow-card sm:col-span-4 lg:col-span-4">
-            <h3 class="text-heading font-extrabold">Half box</h3>
-            <p class="font-display text-headline font-extrabold">$32 <span class="text-title font-medium text-soft">a week</span></p>
-            <p class="text-body text-soft">Six to eight kinds. Enough for two people who cook most nights.</p>
-            <button
-              type="button"
-              class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control"
-              data-box="Half box, $32"
-              aria-pressed="false"
-            >
-              <i data-lucide="shopping-basket" class="size-5" aria-hidden="true"></i>
-              <span>Start a half box</span>
-            </button>
-          </article>
-          <article class="col-span-4 flex flex-col gap-4 rounded-lg bg-bg p-6 shadow-card sm:col-span-4 lg:col-span-4">
-            <h3 class="text-heading font-extrabold">Full box</h3>
-            <p class="font-display text-headline font-extrabold">$54 <span class="text-title font-medium text-soft">a week</span></p>
-            <p class="text-body text-soft">Ten to fourteen kinds. For four, or for one serious cook.</p>
-            <button
-              type="button"
-              class="hl-hit mt-auto inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control"
-              data-box="Full box, $54"
-              aria-pressed="false"
-            >
-              <i data-lucide="shopping-basket" class="size-5" aria-hidden="true"></i>
-              <span>Start a full box</span>
-            </button>
-          </article>
-          <p class="col-span-4 text-small text-soft sm:col-span-8 lg:col-span-8" data-box-line aria-live="polite">
-            Flowers ride along for $12 when they're in.
+        <dl class="m-0 grid lg:grid-cols-12" data-groups></dl>
+      </section>
+
+      <section id="picking" class="bg-white" aria-labelledby="picking-h">
+        <div class="hl-grid pt-12 pb-9 lg:pt-16 lg:pb-12">
+          <h2 id="picking-h" class="poster text-headline">How to pick them</h2>
+        </div>
+        <ul class="notes" data-notes></ul>
+      </section>
+
+      <section id="boxes" aria-labelledby="boxes-h">
+        <div class="hl-grid items-end gap-y-6 py-14 lg:py-20">
+          <h2 id="boxes-h" class="poster col-span-4 text-headline sm:col-span-8 lg:col-span-7">
+            Two sizes. Packed Thursday morning.
+          </h2>
+          <p class="col-span-4 text-lead sm:col-span-6 lg:col-span-4 lg:col-start-9">
+            Eleven growers, all in the county. Citrus from Valley Center, berries from the coast, apples from up the hill
+            in Julian. Skip any week by Monday at noon. Below is what goes in this month. Taller means closer to its peak.
           </p>
         </div>
+        <div class="boxes">
+          <article class="box" aria-labelledby="half-h">
+            <div class="box-top">
+              <h3 id="half-h" class="poster text-name">Half box</h3>
+              <p class="poster box-price">$32<span>a week</span></p>
+              <p class="text-small sm:text-body">Six to eight kinds. Enough for two people who cook most nights.</p>
+              <button type="button" class="box-btn" data-box="Half box, $32" aria-pressed="false">Start a half box</button>
+            </div>
+            <ul class="quilt box-stack" aria-hidden="true" data-stack="half"></ul>
+            <p class="sr-only" data-stack-text="half"></p>
+          </article>
+          <article class="box" aria-labelledby="full-h">
+            <div class="box-top">
+              <h3 id="full-h" class="poster text-name">Full box</h3>
+              <p class="poster box-price">$54<span>a week</span></p>
+              <p class="text-small sm:text-body">
+                Ten to fourteen kinds. For four, or for one serious cook. When fewer are in, you get them all and more of
+                each.
+              </p>
+              <button type="button" class="box-btn" data-box="Full box, $54" aria-pressed="false">Start a full box</button>
+            </div>
+            <ul class="quilt box-stack" aria-hidden="true" data-stack="full"></ul>
+            <p class="sr-only" data-stack-text="full"></p>
+          </article>
+        </div>
+        <p class="bg-leaf px-5 py-5 text-center text-lead font-medium text-rind" data-box-line aria-live="polite">
+          Flowers ride along for $12 when they're in.
+        </p>
       </section>
-      </div>
 
-      <section id="pickup" class="hl-grid gap-y-8 py-16" aria-labelledby="pickup-h">
-        <h2 id="pickup-h" class="col-span-4 text-headline font-extrabold sm:col-span-8 lg:col-span-4">
-          Thursday, three to seven.
+      <section id="pickup" aria-labelledby="pickup-h">
+        <h2 id="pickup-h" class="poster shout" aria-label="Thursday, three to seven.">
+          <span aria-hidden="true" data-shout>Thursday</span><span aria-hidden="true" data-shout>three to seven</span>
         </h2>
-        <ul class="hl-sub col-span-4 gap-y-6 sm:col-span-8 lg:col-span-8 lg:col-start-5">
-          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
-            <i data-lucide="map-pin" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
-            <p class="text-body">
-              <span class="font-semibold">At the stand.</span> 418 Calla Lane, North Park, under the pomelo tree.
-              Bring the bag back and we knock a dollar off.
+        <ul class="places">
+          <li style="--c: #2fc04a; --k: #06291a">
+            <h3 class="poster">418 Calla Lane</h3>
+            <p>
+              At the stand in North Park, under the pomelo tree. Bring the bag back and we knock a dollar off.
             </p>
           </li>
-          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
-            <i data-lucide="truck" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
-            <p class="text-body">
-              <span class="font-semibold">On your porch by six.</span> $6 anywhere south of the 52. We text when the
-              box is down.
-            </p>
+          <li style="--c: #6b3fd4; --k: #ffffff">
+            <h3 class="poster">On your porch by six</h3>
+            <p>$6 anywhere south of the 52. We text when the box is down.</p>
           </li>
-          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
-            <i data-lucide="clock" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
-            <p class="text-body">
-              <span class="font-semibold">Saturdays too.</span> The stand opens 8 to 1 for anyone without a box.
-              Cash or card.
-            </p>
+          <li style="--c: #ffe833; --k: #06291a">
+            <h3 class="poster">Saturdays too</h3>
+            <p>The stand opens 8 to 1 for anyone without a box. Cash or card.</p>
           </li>
-          <li class="col-span-4 flex gap-4 sm:col-span-4 lg:col-span-4">
-            <i data-lucide="phone" class="mt-1 size-6 shrink-0" aria-hidden="true"></i>
-            <p class="text-body">
-              <span class="font-semibold">Questions about a fig?</span> A grower picks up most days.
-              <a href="tel:+16195550188" class="hl-hit -ml-1 flex w-fit items-center px-1 font-semibold underline underline-offset-4">(619) 555-0188</a>
+          <li style="--c: #e3102c; --k: #ffffff">
+            <h3 class="poster">Questions about a fig?</h3>
+            <p>
+              A grower picks up most days.
+              <a href="tel:+16195550188" class="hl-hit poster flex w-fit items-center text-say whitespace-nowrap underline decoration-4 underline-offset-8"
+                >(619) 555-0188</a
+              >
             </p>
           </li>
         </ul>
       </section>
     </main>
 
-    <footer class="hl-grid border-t border-line py-8">
-      <a href="https://humanlup.com" class="hl-hit inline-flex items-center justify-self-start text-caption text-soft hover:text-fg"
+    <footer class="hl-grid bg-leaf py-6 text-rind" style="max-width: none">
+      <a
+        href="https://humanlup.com"
+        class="hl-hit inline-flex items-center justify-self-center text-small font-medium hover:underline focus-visible:outline-flesh"
         >Built by Lupo</a
       >
     </footer>
@@ -598,43 +848,43 @@
         last: "Last call",
       };
       const P = [
-        ["Pomelos", "#c2585a", [12, 1, 2, 3], [1, 2], "Heavy for the size, and sweet when you smell the rind.", "Counter for a week, fridge for a month.", "Peel it whole, free the segments from the pith, chile salt."],
-        ["Navels", "#c9600f", [12, 1, 2, 3, 4], [1, 2, 3], "Firm and heavy with fine skin. Pale is fine; cold nights make the sugar.", "Counter for a week, fridge for three.", "Wedges at halftime."],
-        ["Tangerines", "#c4520e", [12, 1, 2, 3, 4], [1, 2, 3], "Loose, puffy skin is normal. Heavier means juicier.", "A bowl in the fridge, no bag.", "Two in every lunch."],
-        ["Cherimoyas", "#5f7a2a", [11, 12, 1, 2, 3, 4], [1, 2, 3], "Gives like a ripe avocado. Brown skin is fine.", "Counter until soft, then eat it. It won't wait.", "Chill, halve, spoon it out like custard."],
-        ["Kale", "#2d5238", [11, 12, 1, 2, 3, 4], [12, 1, 2], "Bouncy leaves, wet cut ends.", "Fridge in a bag with a paper towel.", "Rub with oil and salt until it goes dark and soft."],
-        ["Brussels", "#4f6f26", [11, 12, 1, 2], [12, 1], "Tight, heavy heads. Skip the big yellow ones.", "Crisper drawer, up to a week.", "Halve, sear cut side down, splash of vinegar."],
-        ["Cilantro", "#2f7438", [10, 11, 12, 1, 2, 3, 4, 5], [12, 1, 2, 3], "Roots on lasts twice as long.", "Stems in water, a bag loosely over the top.", "Chop the stems into the rice. That's the flavor."],
-        ["Strawberries", "#c22432", [1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6], "Red right to the top. Small ones run sweeter.", "Fridge, unwashed. Wash right before eating.", "Eat them in the car."],
-        ["Asparagus", "#53702a", [2, 3, 4, 5], [3, 4], "Tight tips, firm stalks. Thick or thin, fresh is what counts.", "Upright in a glass of water, in the fridge.", "Roast hot for eight minutes with lemon zest."],
-        ["Snap peas", "#3e7a2c", [2, 3, 4, 5], [3, 4], "Glossy pods that snap clean.", "Fridge, and soon. The sugar turns to starch.", "From the bag on the walk home."],
-        ["Sweet peas", "#8a4bab", [2, 3, 4, 5], [3, 4], "A few closed buds at the tip.", "A cool room out of the sun.", "One small jar by the bed."],
-        ["Artichokes", "#55683f", [3, 4, 5], [4], "It should squeak when you squeeze it.", "Fridge in a bag with a few drops of water.", "Steam 35 minutes, melted butter, leaf by leaf."],
-        ["Valencias", "#c45e0c", [4, 5, 6, 7, 8, 9, 10], [6, 7, 8], "Heavy means juicy. A green blush is normal in the heat.", "Counter for a week, fridge after.", "Juice over ice."],
-        ["Peaches", "#cf5a33", [5, 6, 7, 8, 9], [6, 7, 8], "It should smell like a peach at the stem. No green shoulders.", "Counter until it gives, then the fridge.", "Grill cut side down, ricotta, honey."],
-        ["Zucchini", "#3d6a32", [5, 6, 7, 8, 9, 10], [6, 7, 8], "Small and firm beats big and watery.", "Loose in the crisper, a week.", "Shave raw with lemon and parmesan."],
-        ["Cucumbers", "#2c6644", [5, 6, 7, 8, 9], [7, 8], "Firm end to end. No soft middle.", "Fridge in a dry towel, away from tomatoes.", "Smash with garlic, rice vinegar, sesame oil."],
-        ["Green beans", "#47722a", [5, 6, 7, 8, 9], [6, 7, 8], "They snap, they don't bend.", "Fridge in a bag, three or four days.", "Blister in a dry pan, then soy and butter."],
-        ["Basil", "#2b6e37", [5, 6, 7, 8, 9, 10], [7, 8], "Perky leaves, no black spots.", "Stems in a glass on the counter. Never the fridge.", "Tear it over tomatoes."],
-        ["Plums", "#7a2e57", [6, 7, 8, 9], [7, 8], "A little give at the tip and a dusty bloom on the skin.", "Counter, out of the sun.", "Slice into a green salad with goat cheese."],
-        ["Figs", "#6a3558", [6, 7, 8, 9, 10], [8, 9], "Heavy, soft, bent at the neck. A drop of syrup is a good sign.", "One layer in the fridge, two days.", "Tear over yogurt, olive oil, salt."],
-        ["Sweet corn", "#9a7406", [6, 7, 8, 9], [7, 8], "Tight green husks, sticky silk.", "Cook it today. The sugar fades fast.", "Cut it raw off the cob with lime and cotija."],
-        ["Tomatoes", "#c8331d", [6, 7, 8, 9, 10], [7, 8, 9], "Heavy and fragrant at the stem. Cracks on top are fine.", "Counter, stem side down. Never the fridge.", "Thick slices, flaky salt, good oil. Dinner."],
-        ["Blackberries", "#3d2645", [6, 7, 8], [7], "Dull black, not shiny. Shiny means picked early.", "Fridge, unwashed, two days.", "Warm in a pan with sugar, over ice cream."],
-        ["Melons", "#b8641a", [7, 8, 9], [8], "Heavy, sweet at the blossom end, a creamy patch underneath.", "Whole on the counter, cut in the fridge.", "Cold wedges with lime after the beach."],
-        ["Grapes", "#6a3f7c", [7, 8, 9, 10], [8, 9], "Taste one. They won't get sweeter at home.", "Fridge in a paper bag.", "Freeze a bunch."],
-        ["Reed avocados", "#4b6524", [7, 8, 9, 10], [8, 9], "Round as a softball. Ripe when the stem button wiggles.", "Counter to ripen, then a week in the fridge.", "Halve, lime, salt, spoon."],
-        ["Passion fruit", "#7b2d5c", [7, 8, 9, 10], [8, 9], "Wrinkled is ripe.", "Counter to ripen, then the fridge.", "Spoon over vanilla ice cream, seeds and all."],
-        ["Peppers", "#b9301c", [7, 8, 9, 10], [8, 9], "Glossy and heavy. Wrinkles at the stem mean it sat.", "Crisper drawer, ten days.", "Char whole, steam in a bowl, peel."],
-        ["Eggplant", "#4a2b55", [7, 8, 9, 10], [8, 9], "Shiny skin that springs back.", "Cool counter. Cold makes it bitter.", "Slice thick, oil well, grill until it slumps."],
-        ["Dahlias", "#b02d5e", [7, 8, 9, 10], [8, 9], "Buy them tight. Open blooms fade in days.", "Cut stems at an angle, fresh water daily.", "One stem per room beats a dozen in one vase."],
-        ["Guavas", "#c23f62", [8, 9, 10, 11], [9, 10], "You'll smell them first.", "Counter until fragrant, then the fridge.", "Thin slices, lime, chile."],
-        ["Julian apples", "#a83026", [9, 10, 11], [9, 10], "Firm with tight skin. Smaller and sharper than store apples.", "Fridge. They soften fast on the counter.", "The drive up to Julian."],
-        ["Pomegranates", "#961b34", [9, 10, 11, 12], [10, 11], "Heavy, with the sides starting to square off.", "Counter two weeks, fridge two months.", "Break it open in a bowl of water. Seeds sink."],
-        ["Persimmons", "#c4501b", [10, 11, 12], [10, 11], "Flat fuyus crisp. Pointed hachiyas only when jelly soft.", "Counter, then the fridge once ripe.", "Fuyu slices in a kale salad with walnuts."],
+        ["Pomelos", "#FF8FA6", [12, 1, 2, 3], [1, 2], "Heavy for the size, and sweet when you smell the rind.", "Counter for a week, fridge for a month.", "Peel it whole, free the segments from the pith, chile salt."],
+        ["Navels", "#FFE11A", [12, 1, 2, 3, 4], [1, 2, 3], "Firm and heavy with fine skin. Pale is fine; cold nights make the sugar.", "Counter for a week, fridge for three.", "Wedges at halftime."],
+        ["Tangerines", "#FF6250", [12, 1, 2, 3, 4], [1, 2, 3], "Loose, puffy skin is normal. Heavier means juicier.", "A bowl in the fridge, no bag.", "Two in every lunch."],
+        ["Cherimoyas", "#7FE0A8", [11, 12, 1, 2, 3, 4], [1, 2, 3], "Gives like a ripe avocado. Brown skin is fine.", "Counter until soft, then eat it. It won't wait.", "Chill, halve, spoon it out like custard."],
+        ["Kale", "#0E5A3A", [11, 12, 1, 2, 3, 4], [12, 1, 2], "Bouncy leaves, wet cut ends.", "Fridge in a bag with a paper towel.", "Rub with oil and salt until it goes dark and soft."],
+        ["Brussels", "#7CC224", [11, 12, 1, 2], [12, 1], "Tight, heavy heads. Skip the big yellow ones.", "Crisper drawer, up to a week.", "Halve, sear cut side down, splash of vinegar."],
+        ["Cilantro", "#1FB356", [10, 11, 12, 1, 2, 3, 4, 5], [12, 1, 2, 3], "Roots on lasts twice as long.", "Stems in water, a bag loosely over the top.", "Chop the stems into the rice. That's the flavor."],
+        ["Strawberries", "#E3102C", [1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6], "Red right to the top. Small ones run sweeter.", "Fridge, unwashed. Wash right before eating.", "Eat them in the car."],
+        ["Asparagus", "#5FA82B", [2, 3, 4, 5], [3, 4], "Tight tips, firm stalks. Thick or thin, fresh is what counts.", "Upright in a glass of water, in the fridge.", "Roast hot for eight minutes with lemon zest."],
+        ["Snap peas", "#2FC04A", [2, 3, 4, 5], [3, 4], "Glossy pods that snap clean.", "Fridge, and soon. The sugar turns to starch.", "From the bag on the walk home."],
+        ["Sweet peas", "#B98AFF", [2, 3, 4, 5], [3, 4], "A few closed buds at the tip.", "A cool room out of the sun.", "One small jar by the bed."],
+        ["Artichokes", "#4FB8A0", [3, 4, 5], [4], "It should squeak when you squeeze it.", "Fridge in a bag with a few drops of water.", "Steam 35 minutes, melted butter, leaf by leaf."],
+        ["Valencias", "#FF9A0A", [4, 5, 6, 7, 8, 9, 10], [6, 7, 8], "Heavy means juicy. A green blush is normal in the heat.", "Counter for a week, fridge after.", "Juice over ice."],
+        ["Peaches", "#FFA596", [5, 6, 7, 8, 9], [6, 7, 8], "It should smell like a peach at the stem. No green shoulders.", "Counter until it gives, then the fridge.", "Grill cut side down, ricotta, honey."],
+        ["Zucchini", "#1F7A2E", [5, 6, 7, 8, 9, 10], [6, 7, 8], "Small and firm beats big and watery.", "Loose in the crisper, a week.", "Shave raw with lemon and parmesan."],
+        ["Cucumbers", "#007A58", [5, 6, 7, 8, 9], [7, 8], "Firm end to end. No soft middle.", "Fridge in a dry towel, away from tomatoes.", "Smash with garlic, rice vinegar, sesame oil."],
+        ["Green beans", "#62B536", [5, 6, 7, 8, 9], [6, 7, 8], "They snap, they don't bend.", "Fridge in a bag, three or four days.", "Blister in a dry pan, then soy and butter."],
+        ["Basil", "#006B3F", [5, 6, 7, 8, 9, 10], [7, 8], "Perky leaves, no black spots.", "Stems in a glass on the counter. Never the fridge.", "Tear it over tomatoes."],
+        ["Plums", "#8A1F78", [6, 7, 8, 9], [7, 8], "A little give at the tip and a dusty bloom on the skin.", "Counter, out of the sun.", "Slice into a green salad with goat cheese."],
+        ["Figs", "#54207E", [6, 7, 8, 9, 10], [8, 9], "Heavy, soft, bent at the neck. A drop of syrup is a good sign.", "One layer in the fridge, two days.", "Tear over yogurt, olive oil, salt."],
+        ["Sweet corn", "#FFE833", [6, 7, 8, 9], [7, 8], "Tight green husks, sticky silk.", "Cook it today. The sugar fades fast.", "Cut it raw off the cob with lime and cotija."],
+        ["Tomatoes", "#DE1F1A", [6, 7, 8, 9, 10], [7, 8, 9], "Heavy and fragrant at the stem. Cracks on top are fine.", "Counter, stem side down. Never the fridge.", "Thick slices, flaky salt, good oil. Dinner."],
+        ["Blackberries", "#2B1B5A", [6, 7, 8], [7], "Dull black, not shiny. Shiny means picked early.", "Fridge, unwashed, two days.", "Warm in a pan with sugar, over ice cream."],
+        ["Melons", "#FF5C7C", [7, 8, 9], [8], "Heavy, sweet at the blossom end, a creamy patch underneath.", "Whole on the counter, cut in the fridge.", "Cold wedges with lime after the beach."],
+        ["Grapes", "#6B3FD4", [7, 8, 9, 10], [8, 9], "Taste one. They won't get sweeter at home.", "Fridge in a paper bag.", "Freeze a bunch."],
+        ["Reed avocados", "#A5CF1B", [7, 8, 9, 10], [8, 9], "Round as a softball. Ripe when the stem button wiggles.", "Counter to ripen, then a week in the fridge.", "Halve, lime, salt, spoon."],
+        ["Passion fruit", "#A8127E", [7, 8, 9, 10], [8, 9], "Wrinkled is ripe.", "Counter to ripen, then the fridge.", "Spoon over vanilla ice cream, seeds and all."],
+        ["Peppers", "#FF5236", [7, 8, 9, 10], [8, 9], "Glossy and heavy. Wrinkles at the stem mean it sat.", "Crisper drawer, ten days.", "Char whole, steam in a bowl, peel."],
+        ["Eggplant", "#33124F", [7, 8, 9, 10], [8, 9], "Shiny skin that springs back.", "Cool counter. Cold makes it bitter.", "Slice thick, oil well, grill until it slumps."],
+        ["Dahlias", "#FF4DA0", [7, 8, 9, 10], [8, 9], "Buy them tight. Open blooms fade in days.", "Cut stems at an angle, fresh water daily.", "One stem per room beats a dozen in one vase."],
+        ["Guavas", "#FF7FBB", [8, 9, 10, 11], [9, 10], "You'll smell them first.", "Counter until fragrant, then the fridge.", "Thin slices, lime, chile."],
+        ["Julian apples", "#C8102E", [9, 10, 11], [9, 10], "Firm with tight skin. Smaller and sharper than store apples.", "Fridge. They soften fast on the counter.", "The drive up to Julian."],
+        ["Pomegranates", "#A80038", [9, 10, 11, 12], [10, 11], "Heavy, with the sides starting to square off.", "Counter two weeks, fridge two months.", "Break it open in a bowl of water. Seeds sink."],
+        ["Persimmons", "#FF4D38", [10, 11, 12], [10, 11], "Flat fuyus crisp. Pointed hachiyas only when jelly soft.", "Counter, then the fridge once ripe.", "Fuyu slices in a kale salad with walnuts."],
       ].map(([name, color, months, peak, pick, keep, eat]) => ({ name, color, months, peak, pick, keep, eat }));
 
-      // Status in a whole month (1 to 12), and how ripe that reads on the board.
+      // Status in a whole month (1 to 12), and how ripe that reads: 1 is the biggest block on the board.
       const statusFor = (it, m) => {
         const i = it.months.indexOf(m);
         if (i < 0) return null;
@@ -646,16 +896,36 @@
       const RIPE = { peak: 1, in: 0.66, new: 0.46, last: 0.34 };
       const ripeAt = (it, m) => RIPE[statusFor(it, m)] ?? 0;
       const smooth = (x) => x * x * (3 - 2 * x);
+
+      // Where each name lives, by its place in P. A shape is bands of cells, a cell is a stack of names. The order never
+      // changes, so nothing can jump: the year only changes how big each name is. Placed by search, so every cell has
+      // something in season in all twelve months, names keep a readable shape and lookalike colors rarely touch.
+      const SHAPES = {
+        tall: [
+          [[8, 26, 16, 33, 22, 10, 31, 7, 20, 11, 25, 32]],
+          [[12, 30, 1, 27, 15, 28, 14, 4, 13, 0, 21], [6, 19, 9, 24, 2, 29, 3, 23, 18, 5, 17]],
+        ],
+        mid: [
+          [[27, 2, 14, 7, 33, 24, 32, 8, 29], [11, 28, 21, 6, 22, 20, 30, 12, 0]],
+          [[9, 19, 23, 17, 3, 10, 5, 18], [1, 15, 31, 25, 4, 26, 13, 16]],
+        ],
+        wide: [
+          [[1, 25, 30, 15, 21, 8], [9, 26, 0, 32, 12, 28], [27, 10, 19, 5, 11, 29]],
+          [[2, 20, 7, 31, 16, 33], [24, 14, 13, 22, 4], [6, 23, 3, 18, 17]],
+        ],
+      };
+
     </script>
 
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
     <script>
       (() => {
-        const root = document.documentElement;
         const mq = matchMedia("(prefers-reduced-motion: reduce)");
         let reduce = mq.matches;
         const overlay = document.querySelector(".hl-overlay");
+        const $ = (q) => document.querySelector(q);
+        const $$ = (q) => [...document.querySelectorAll(q)];
 
         const HL = (window.HL = {
           reduce,
@@ -673,121 +943,317 @@
         });
         if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
 
-        // ---------- The board ----------
-        const board = document.querySelector("[data-board]");
-        const cells = P.map((it) => {
-          const li = document.createElement("li");
-          li.textContent = it.name;
-          li.style.setProperty("--c", it.color);
-          board.append(li);
-          return li;
+        // ---------- Color: every block sets its name in leaf or white, whichever reads better on it ----------
+        const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const lum = (c) => {
+          const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const LEAF = "#06291a";
+        const LEAF_L = lum(rgb(LEAF));
+        const inkOn = (c) => {
+          const l = lum(c);
+          return 1.05 / (l + 0.05) > (l + 0.05) / (LEAF_L + 0.05) ? "#ffffff" : LEAF;
+        };
+        P.forEach((it) => {
+          it.rgb = rgb(it.color);
+          it.ink = inkOn(it.rgb);
         });
 
-        const range = document.getElementById("month");
-        const monthsEl = document.querySelector(".rail-months");
-        const ticks = document.querySelector("[data-ticks]");
-        const monthBtns = MONTHS.map((name, i) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "hl-hit rounded-md text-small font-semibold hover:bg-tint";
-          b.textContent = name.slice(0, 3);
-          b.setAttribute("aria-label", name);
-          b.setAttribute("aria-pressed", "false");
-          b.addEventListener("click", () => goTo(i));
-          monthsEl.append(b);
-          const t = document.createElement("span");
-          t.textContent = name[0];
-          ticks.append(t);
-          return b;
+        // ---------- Type: measure every name once per weight, then any size is arithmetic ----------
+        const WEIGHTS = [500, 600, 700, 800, 900];
+        const pen = document.createElement("canvas").getContext("2d");
+        const FACE = '"Big Shoulders Display", "Arial Narrow", sans-serif';
+        let cap = 80; // cap height at 100 px
+        let base = 90; // baseline inside a 100 px line
+        function measure() {
+          for (const w of WEIGHTS) {
+            pen.font = `${w} 100px ${FACE}`;
+            for (const it of P) {
+              const m = pen.measureText(it.name.toUpperCase());
+              (it.left ??= {})[w] = -m.actualBoundingBoxLeft;
+              (it.wide ??= {})[w] = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
+            }
+          }
+          const m = pen.measureText("H");
+          cap = m.actualBoundingBoxAscent;
+          base = (100 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        }
+        const at = (table, w) => {
+          const a = Math.min(800, Math.max(500, Math.floor(w / 100) * 100));
+          return table[a] + ((table[a + 100] - table[a]) * (w - a)) / 100;
+        };
+
+        // ---------- The quilt: bands of cells, cells of names. Sizes move, places do not. ----------
+        // Every name keeps one thin line. What is left of a cell is shared out by ripeness, and the cells and bands
+        // are cut the same way, so the pieces always add up to the whole: no gap, no overlap, at any point of the year.
+        const LOOSE = 0.34; // how much of the width is shared equally before ripeness has its say
+        function cut(shape, W, H, ripe, line) {
+          const out = [];
+          const sum = (cell) => cell.reduce((t, i) => t + ripe[i], 0);
+          const share = (sums) => {
+            const all = sums.reduce((a, b) => a + b, 0) || 1;
+            return sums.map((v) => LOOSE / sums.length + (1 - LOOSE) * (v / all));
+          };
+          const thin = shape.map((band) => Math.max(...band.map((c) => c.length)) * line);
+          const free = H - thin.reduce((a, b) => a + b, 0);
+          const bands = share(shape.map((band) => band.reduce((t, c) => t + sum(c), 0)));
+          let y = 0;
+          shape.forEach((band, b) => {
+            const y1 = b === shape.length - 1 ? H : y + thin[b] + free * bands[b];
+            const cols = share(band.map(sum));
+            let x = 0;
+            band.forEach((cell, c) => {
+              const x1 = c === band.length - 1 ? W : x + W * cols[c];
+              const S = sum(cell);
+              const room = y1 - y - cell.length * line;
+              let t = y;
+              cell.forEach((i, k) => {
+                const d = k === cell.length - 1 ? y1 : t + line + room * (S > 1e-6 ? ripe[i] / S : 1 / cell.length);
+                out.push([i, Math.round(x), Math.round(t), Math.round(x1), Math.round(d)]);
+                t = d;
+              });
+              x = x1;
+            });
+            y = y1;
+          });
+          return out;
+        }
+
+        const fill = (ul) =>
+          P.map((it) => {
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+            span.textContent = it.name;
+            li.append(span);
+            ul.append(li);
+            return { li, span };
+          });
+
+        const TALL = 2.6;
+        // Put one block down and stretch its name to fill it.
+        function place({ li, span }, it, x0, y0, x1, y1, r, minPad) {
+          const w = x1 - x0;
+          const h = y1 - y0;
+          const s = li.style;
+          if (h < 1 || w < 1) return void (s.display = "none");
+          s.display = "";
+          s.transform = `translate(${x0}px, ${y0}px)`;
+          s.width = `${w}px`;
+          s.height = `${h}px`;
+          // Flat ink, like print: a name is either on the ground or on its own color, never on a muddy half-mix.
+          const lit = r > 0.012;
+          s.background = lit ? it.color : "";
+          s.color = lit ? it.ink : "var(--color-quiet)";
+          const full = Math.min(1, r / 0.34);
+          const weight = Math.round(600 + 300 * full);
+          const padX = minPad;
+          const padY = Math.min(minPad, Math.max(2.5, h * 0.15));
+          const nat = at(it.wide, weight);
+          const boxW = w - 2 * padX;
+          const boxH = h - 2 * padY;
+          // Taller than wide by at most TALL, wider than tall by at most WIDE: past that the letters stop reading.
+          const WIDE = 1 + 1.15 * full;
+          let sy = boxH / cap;
+          let sx = Math.min(boxW / nat, sy * WIDE);
+          sy = Math.min(sy, sx * TALL);
+          const ink = (n) => n.toFixed(4);
+          span.style.fontWeight = weight;
+          span.style.transform = `matrix(${ink(sx)}, 0, 0, ${ink(sy)}, ${ink(padX - at(it.left, weight) * sx)}, ${ink(padY - (base - cap) * sy)})`;
+        }
+        
+        const board = $("#board");
+        const pieces = fill(board);
+        const stacks = $$("[data-stack]").map((ul) => ({ ul, kind: ul.dataset.stack, pieces: fill(ul) }));
+
+        // Shortest peak first: what is here for one month goes ahead of what is here for four.
+        const fleeting = (a, b) => a.peak.length - b.peak.length;
+
+        // What goes in each box, month by month. Flowers are extra, so they never count.
+        const FLOWERS = ["Sweet peas", "Dahlias"];
+        const packed = MONTHS.map((_, m) => {
+          const inn = P.map((it, i) => [i, ripeAt(it, m + 1)])
+            .filter(([i, r]) => r && !FLOWERS.includes(P[i].name))
+            .sort((a, b) => b[1] - a[1] || fleeting(P[a[0]], P[b[0]]));
+          const half = Math.min(8, Math.max(6, Math.round(inn.length * 0.6)));
+          const pack = (n) => {
+            const r = P.map(() => 0);
+            inn.slice(0, n).forEach(([i, v]) => (r[i] = v));
+            return r;
+          };
+          return { half: pack(half), full: pack(14) };
         });
+
+        const ONE = [[SHAPES.wide.flat(2)]]; // a box is one tall cell, in the quilt's own order
+
+        const seen = new Map(); // element → on screen?
+        let size = { w: 0, h: 0 };
+        const shapeFor = (w) => (w < 640 ? "tall" : w < 1024 ? "mid" : "wide");
+
+        // ---------- The rail ----------
+        const range = $("#month");
+        const rail = $("[data-rail]");
+        const rows = $$("[data-row]");
+        function letterRail() {
+          const long = innerWidth >= 1200;
+          rows.forEach((row) =>
+            row.replaceChildren(
+              ...MONTHS.map((name) => {
+                const s = document.createElement("span");
+                s.textContent = long ? name : name.slice(0, 3);
+                return s;
+              })
+            )
+          );
+        }
 
         // s runs 0 (January) to 11 (December). Ripeness eases between whole months.
         let s = 11;
         let shown = -1;
+        const ripe = P.map(() => 0);
         function paint(v) {
           s = Math.min(11, Math.max(0, v));
           const a = Math.floor(s);
           const b = Math.min(11, a + 1);
           const f = smooth(s - a);
-          for (let i = 0; i < P.length; i++) {
-            const r = ripeAt(P[i], a + 1) * (1 - f) + ripeAt(P[i], b + 1) * f;
-            cells[i].style.setProperty("--r", r.toFixed(3));
+          if (seen.get(board) !== false && size.w) {
+            for (let i = 0; i < P.length; i++) ripe[i] = ripeAt(P[i], a + 1) * (1 - f) + ripeAt(P[i], b + 1) * f;
+            const small = size.w < 640;
+            const line = small ? 14 : 17;
+            for (const [i, x0, y0, x1, y1] of cut(SHAPES[shapeFor(size.w)], size.w, size.h, ripe, line))
+              place(pieces[i], P[i], x0, y0, x1, y1, ripe[i], small ? 7 : 12);
           }
-          if (Math.abs(range.valueAsNumber - s) > 0.001) range.value = s.toFixed(2);
+          for (const st of stacks) {
+            if (seen.get(st.ul) === false || !st.w) continue;
+            const from = packed[a][st.kind];
+            const to = packed[b][st.kind];
+            const now = P.map((_, i) => from[i] * (1 - f) + to[i] * f);
+            for (const [i, x0, y0, x1, y1] of cut(ONE, st.w, st.h, now, 0))
+              place(st.pieces[i], P[i], x0, y0, x1, y1, now[i] > 0 ? 1 : 0, st.w < 300 ? 8 : 16);
+          }
+          rail.style.setProperty("--s", s.toFixed(4));
+          if (!held && Math.abs(range.valueAsNumber - s) > 0.001) range.value = s.toFixed(2);
           const m = Math.round(s);
-          range.setAttribute("aria-valuetext", MONTHS[m]);
           if (m !== shown) {
             shown = m;
-            document.querySelectorAll("[data-month-name]").forEach((el) => (el.textContent = MONTHS[m]));
-            document.querySelector("[data-month-note]").textContent = NOTES[m];
-            monthBtns.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === m)));
+            range.setAttribute("aria-valuetext", MONTHS[m]);
+            $$("[data-month-name]").forEach((el) => (el.textContent = MONTHS[m]));
+            $("[data-month-note]").textContent = NOTES[m];
           }
         }
 
         // ---------- The stand list and the picking notes, for the settled month ----------
-        const groupsEl = document.querySelector("[data-groups]");
-        const picksEl = document.querySelector("[data-picks]");
-        const countLine = document.querySelector("[data-count-line]");
-        const announce = document.querySelector("[data-announce]");
+        const groupsEl = $("[data-groups]");
+        const notesEl = $("[data-notes]");
+        const countLine = $("[data-count-line]");
+        const announce = $("[data-announce]");
+        const words = (list) => (list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]);
         let listed = -1;
         function list(m, speak) {
           if (m === listed) return;
           listed = m;
-          const by = { new: [], peak: [], in: [], last: [] };
+          const by = { peak: [], new: [], in: [], last: [] };
           P.forEach((it) => {
             const st = statusFor(it, m + 1);
             if (st) by[st].push(it);
           });
-          const total = by.new.length + by.peak.length + by.in.length + by.last.length;
+          const all = Object.values(by).flat();
+          Object.values(by).forEach((g) => g.sort(fleeting));
+          // An orange can sit in the quilt, but it never gets to paint a whole wall.
+          const calm = (g) => g.find((it) => it.name !== "Valencias") ?? { color: "#ff8fa6", ink: LEAF };
           const parts = [
-            [by.peak.length, "at their peak"],
+            [by.peak.length, by.peak.length === 1 ? "at its peak" : "at their peak"],
             [by.new.length, "just in"],
+            [by.in.length, "in season"],
             [by.last.length, "on last call"],
           ]
             .filter(([n]) => n)
             .map(([n, w]) => `${n} ${w}`);
-          const tail = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
-          countLine.textContent = `${total} kinds at the stand. ${tail}.`;
+          countLine.textContent = `${all.length} kinds at the stand. ${words(parts)}.`;
+
+          // One panel per status, each in the color of the first item it holds.
+          const keys = Object.keys(by).filter((k) => by[k].length);
+          const rest = keys.length - 1;
+          groupsEl.style.setProperty("--rest", rest);
           groupsEl.replaceChildren(
-            ...["peak", "new", "in", "last"]
-              .filter((k) => by[k].length)
-              .map((k) => {
-                const d = document.createElement("div");
-                d.className = "col-span-4 border-t border-fg pt-3 sm:col-span-4 lg:col-span-7 lg:grid lg:grid-cols-subgrid";
-                d.innerHTML = `<dt class="font-display text-title font-extrabold lg:col-span-2">${STATUS[k]}</dt><dd class="mt-1 text-body lg:col-span-5 lg:mt-0">${by[k].map((it) => it.name).join(", ")}</dd>`;
-                return d;
-              })
+            ...keys.map((k, n) => {
+              const lead = calm(by[k]);
+              const d = document.createElement("div");
+              d.className = `group${n ? "" : " group-lead"}`;
+              d.style.cssText = `--c:${lead.color};--k:${lead.ink}`;
+              d.innerHTML = `<dt>${k === "peak" && by[k].length > 1 ? "At their peak" : STATUS[k]}</dt><dd class="poster">${by[k].map((it) => `<span>${it.name}</span>`).join(", ")}</dd>`;
+              return d;
+            })
           );
-          const picks = [...by.peak, ...by.new, ...by.in].slice(0, 6);
-          picksEl.replaceChildren(
-            ...picks.map((it) => {
+
+          // Up to eight notes: the most fleeting first, then whatever looks least like the one before it.
+          const picks = [];
+          const pool = [...by.peak, ...by.new, ...by.in, ...by.last];
+          const far = (a, b) => Math.hypot(...a.rgb.map((v, i) => v - b.rgb[i]));
+          picks.push(...pool.splice(Math.max(0, pool.indexOf(calm(pool))), 1));
+          const rank = { peak: 0, new: 1, in: 2, last: 3 };
+          while (picks.length < 8 && pool.length) {
+            const top = Math.min(...pool.map((it) => rank[statusFor(it, m + 1)]));
+            const next = pool
+              .filter((it) => rank[statusFor(it, m + 1)] === top)
+              .sort((a, b) => far(b, picks.at(-1)) - far(a, picks.at(-1)))[0];
+            picks.push(...pool.splice(pool.indexOf(next), 1));
+          }
+          notesEl.classList.remove("is-live");
+          notesEl.style.setProperty("--n", picks.length);
+          notesEl.replaceChildren(
+            ...picks.map((it, n) => {
               const li = document.createElement("li");
-              li.className = "pick col-span-4 border-t-4 pt-4 sm:col-span-4 lg:col-span-4";
-              li.style.borderColor = it.color;
-              const st = statusFor(it, m + 1);
-              li.innerHTML = `<h4 class="text-title font-extrabold">${it.name}</h4><p class="text-small text-soft">${STATUS[st]}</p><p class="text-small"><span class="font-semibold">Pick.</span> ${it.pick}</p><p class="text-small"><span class="font-semibold">Keep.</span> ${it.keep}</p><p class="text-small"><span class="font-semibold">Eat.</span> ${it.eat}</p>`;
+              li.className = `note${n ? "" : " is-open"}`;
+              li.style.cssText = `--c:${it.color};--k:${it.ink}`;
+              li.innerHTML = `<h3><button type="button" class="note-btn poster" aria-expanded="${!n}" aria-controls="note-${n}"><span>${it.name}</span><i data-lucide="plus" class="size-8 shrink-0" aria-hidden="true"></i></button></h3>
+                <div class="note-fold" id="note-${n}"><div><div class="note-in">
+                  <p class="note-pick">${it.pick}</p>
+                  <div class="mt-6 grid gap-4 text-lead sm:grid-cols-2 sm:gap-8"><p><strong class="block font-bold">Keep</strong>${it.keep}</p><p><strong class="block font-bold">Eat</strong>${it.eat}</p></div>
+                </div></div></div>`;
               return li;
             })
           );
+          if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 2.5 } });
+          swell();
+
+          for (const st of stacks)
+            $(`[data-stack-text="${st.kind}"]`).textContent = `In ${MONTHS[m]}: ${words(P.filter((_, i) => packed[m][st.kind][i]).map((it) => it.name))}.`;
           if (speak) announce.textContent = `${MONTHS[m]}. ${countLine.textContent}`;
         }
+        notesEl.addEventListener("click", (e) => {
+          const btn = e.target.closest(".note-btn");
+          if (!btn) return;
+          notesEl.classList.add("is-live");
+          $$(".note").forEach((li) => {
+            const open = li.contains(btn);
+            li.classList.toggle("is-open", open);
+            li.querySelector(".note-btn").setAttribute("aria-expanded", String(open));
+          });
+        });
 
         // ---------- Moving through the year ----------
         let tween = null;
         let aim = null; // the month a running tween is heading for
-        // Where the next step counts from: the month already on its way, else the one showing.
-        const from = () => (tween && aim !== null ? aim : Math.round(s));
-        const stepBy = (d) => goTo(Math.min(11, Math.max(0, from() + d)));
-        function settle(speak) {
-          list(Math.round(s), speak);
-        }
-        function goTo(target, opts = {}) {
+        let held = false; // a hand is on the rail or the quilt
+        let chase = 0; // the frame loop that follows the hand
+        let want = 11;
+        const halt = () => {
           tween?.stop();
           tween = null;
           aim = null;
+          cancelAnimationFrame(chase);
+          chase = 0;
+        };
+        // Where the next step counts from: the month already on its way, else the one showing.
+        const from = () => (tween && aim !== null ? aim : Math.round(s));
+        const stepBy = (d) => goTo(Math.min(11, Math.max(0, from() + d)));
+        function goTo(target, opts = {}) {
+          halt();
+          held = false;
           if (reduce || !window.Motion) {
             paint(target);
-            settle(true);
+            list(Math.round(s), true);
             return;
           }
           const dist = Math.abs(target - s);
@@ -800,19 +1266,32 @@
               if (tween !== t) return;
               tween = null;
               aim = null;
-              settle(opts.speak !== false);
+              paint(target);
+              list(target, opts.speak !== false);
             },
           }));
         }
-        range.addEventListener("input", () => {
-          tween?.stop();
-          tween = null;
-          aim = null;
-          paint(range.valueAsNumber);
-        });
+        // The quilt runs after the hand instead of jumping to it, so a tap far down the rail still sweeps.
+        function follow(v) {
+          if (tween) halt();
+          held = true;
+          want = Math.min(11, Math.max(0, v));
+          if (reduce) return paint(Math.round(want));
+          if (chase) return;
+          let last = performance.now();
+          const tick = (now) => {
+            const k = 1 - Math.exp(-(now - last) / 70);
+            last = now;
+            const gap = want - s;
+            paint(Math.abs(gap) < 0.002 ? want : s + gap * k);
+            chase = held || Math.abs(gap) >= 0.002 ? requestAnimationFrame(tick) : 0;
+          };
+          chase = requestAnimationFrame(tick);
+        }
+        range.addEventListener("input", () => follow(range.valueAsNumber));
         range.addEventListener("change", () => goTo(Math.round(range.valueAsNumber)));
         range.addEventListener("keydown", (e) => {
-          const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+          const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 3, PageDown: -3 }[e.key];
           if (e.key === "Home" || e.key === "End") {
             e.preventDefault();
             goTo(e.key === "Home" ? 0 : 11);
@@ -821,59 +1300,130 @@
             stepBy(step);
           }
         });
-        document.querySelectorAll("[data-step]").forEach((b) =>
-          b.addEventListener("click", () => stepBy(Number(b.dataset.step)))
-        );
+
+        // The quilt can be pulled sideways too. Pulling it left brings on the later months.
+        let grab = null;
+        board.addEventListener("pointerdown", (e) => {
+          if (e.button) return;
+          grab = { x: e.clientX, s, on: false };
+        });
+        board.addEventListener("pointermove", (e) => {
+          if (!grab) return;
+          const dx = e.clientX - grab.x;
+          if (!grab.on) {
+            if (Math.abs(dx) < 6) return;
+            grab.on = true;
+            board.setPointerCapture(e.pointerId);
+          }
+          follow(grab.s - (dx / Math.max(320, size.w * 0.6)) * 5);
+        });
+        const drop = () => {
+          if (grab?.on) goTo(Math.round(want));
+          grab = null;
+        };
+        board.addEventListener("pointerup", drop);
+        board.addEventListener("pointercancel", drop);
 
         // ---------- Boxes ----------
-        const boxLine = document.querySelector("[data-box-line]");
-        document.querySelectorAll("[data-box]").forEach((btn) =>
+        const boxLine = $("[data-box-line]");
+        $$("[data-box]").forEach((btn) =>
           btn.addEventListener("click", () => {
-            document.querySelectorAll("[data-box]").forEach((o) => o.setAttribute("aria-pressed", String(o === btn)));
+            $$("[data-box]").forEach((o) => o.setAttribute("aria-pressed", String(o === btn)));
             boxLine.textContent = `${btn.dataset.box} a week. First pickup this Thursday at the stand, 3 to 7.`;
           })
         );
+
+        // ---------- Sizes ----------
+        // Every stand panel sets its names as big as they will go: three names in December, seventeen in August.
+        function swell() {
+          const wide = innerWidth >= 1024;
+          const boxes = $$(".group");
+          boxes.forEach((box, n) => {
+            const dd = box.querySelector("dd");
+            const css = getComputedStyle(box);
+            const roomW = box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+            const tall = !wide ? (n ? 100 : 400) : 580 / (n ? boxes.length - 1 : 1) - 100;
+            let lo = 26;
+            let hi = n ? (wide ? 92 : 64) : wide ? 260 : 190;
+            while (hi - lo > 1) {
+              const mid = (lo + hi) / 2;
+              dd.style.fontSize = `${mid}px`;
+              if (dd.offsetHeight <= tall && dd.scrollWidth <= roomW) lo = mid;
+              else hi = mid;
+            }
+            dd.style.fontSize = `${lo}px`;
+            // One or two peak names leave the big panel half empty, so they stretch down it like the quilt does.
+            const spare = tall / dd.offsetHeight;
+            dd.style.transform = wide && !n && spare > 1.1 ? `scaleY(${Math.min(3, spare).toFixed(3)})` : "";
+          });
+        }
+        function shout() {
+          pen.font = `900 100px ${FACE}`;
+          $$("[data-shout]").forEach((el) => {
+            const css = getComputedStyle(el.parentElement);
+            const room = el.parentElement.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+            el.style.fontSize = "100px";
+            el.style.fontSize = `${(100 * room) / el.getBoundingClientRect().width}px`;
+          });
+        }
+        let lastW = 0;
+        function resize() {
+          size = { w: board.clientWidth, h: board.clientHeight };
+          stacks.forEach((st) => {
+            st.w = st.ul.clientWidth;
+            st.h = st.ul.clientHeight;
+          });
+          if (lastW !== innerWidth) {
+            lastW = innerWidth;
+            letterRail();
+            shout();
+            swell();
+          }
+          paint(s);
+        }
 
         // ---------- Start: the year turns once, January to now ----------
         const now = new Date().getMonth();
         const params = new URLSearchParams(location.search);
         const start = params.has("m") ? Math.min(11, Math.max(0, Number(params.get("m")) - 1)) : now;
-        paint(0);
         list(start, false);
-        if (reduce || !window.Motion || params.has("still")) {
-          paint(start);
-        } else {
-          setTimeout(() => goTo(start, { duration: 1 + start * 0.3, ease: [0.45, 0, 0.25, 1], speak: false }), 500);
-        }
+        measure();
+        s = reduce || !window.Motion || params.has("still") ? start : 0;
+        const watch = new ResizeObserver(resize);
+        [board, ...stacks.map((st) => st.ul)].forEach((el) => watch.observe(el));
+        const look = new IntersectionObserver(
+          (es) => {
+            es.forEach((e) => seen.set(e.target, e.isIntersecting));
+            paint(s);
+          },
+          { rootMargin: "200px" }
+        );
+        [board, ...stacks.map((st) => st.ul)].forEach((el) => look.observe(el));
+
+        const faces = Promise.race([
+          Promise.all(WEIGHTS.map((w) => document.fonts.load(`${w} 100px "Big Shoulders Display"`))),
+          new Promise((r) => setTimeout(r, 2500)),
+        ]);
+        faces.then(() => {
+          measure();
+          lastW = 0;
+          resize();
+          if (s !== start && !held && !tween)
+            setTimeout(() => !held && !tween && goTo(start, { duration: 1 + start * 0.3, ease: [0.45, 0, 0.25, 1], speak: false }), 300);
+        });
+        document.fonts.ready.then(() => {
+          measure();
+          lastW = 0;
+          resize();
+        });
+        Object.assign(HL, { paint, where: () => s }); // for checks: paint any point of the year, read where it is
+
         mq.addEventListener("change", (e) => {
           reduce = HL.reduce = e.matches;
-          if (reduce && tween) {
-            const m = aim ?? Math.round(s);
-            tween.stop();
-            tween = null;
-            aim = null;
-            paint(m);
-            settle(true);
-          }
+          if (reduce && tween) goTo(aim ?? Math.round(s));
         });
-
-        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
-
-        if (window.Motion && !reduce) {
-          root.classList.add("hl-motion");
-          Motion.inView(
-            "[data-reveal]",
-            (el) => {
-              Motion.animate(
-                el,
-                { opacity: [0, 1], y: [16, 0] },
-                { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 }
-              );
-            },
-            { amount: 0.15 }
-          );
-        }
       })();
+
     </script>
   </body>
 </html>
