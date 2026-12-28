@@ -8,6 +8,25 @@ Two layers.
 
 **The frame is quiet and the same.** The showcase, the social cards and the clip outro are HumanLup's, and they stay plain so the pieces stand out: the piece's own ground and ink, its accent only on the big title, Archivo wide and heavy for the title and the number, Inter for everything else, a thin line and a checker strip. The favicon is a white line mark on `#151515`.
 
+## Color for labs
+
+Cream paper with a rust accent is the most common "an AI made this" look of 2026. It is also what labs drift to when nobody picks a color on purpose. So:
+
+- No cream, beige, tan, brown, rust or orange for a ground, a card or a brand color. `_tools/check.py` fails on it. Real oranges in a produce list are fine.
+- Not the next cliche either: a near-black page with one acid accent, or a purple gradient.
+- Color covers whole surfaces, from the hero to the footer. A gray page with one bright button does not count.
+- Start from something real outside of websites (a building, a film, a textile, a poster, a study) and name it in `SKILL.md`.
+- Look at the last four labs below. Pick a ground from a color family none of them used. Add your row.
+
+| Lab | Ground it opens on | Where the color comes from |
+|---|---|---|
+| 48 Halden | HALDENROW | Verner Panton's one-color textile rooms, 1968 and 1970 |
+| 49 Transom | TRANSOMROW | Luis Barragan's Casa Gilardi, 1976 |
+| 50 Pewter Street | PEWTERROW | Research on color and taste by Charles Spence and others |
+| 51 Pomelo Row | POMELOROW | California citrus crate labels |
+| 52 Poorwill | Midnight blue | Station departure boards |
+| 53 Mirrell | MIRRELLROW | Fashion campaigns shot on one-color paper backdrops |
+
 ## Where the tokens live
 
 There is no shared stylesheet. Each place keeps its own.

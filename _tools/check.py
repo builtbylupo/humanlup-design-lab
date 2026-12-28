@@ -8,12 +8,13 @@ and looks for things that break quietly:
   - every #link on a page points at an id on that page
   - every piece folder has its preview, card and caption, and a row in the README table
   - every lab has its files, a row in the README table and a row in the showcase
+  - no lab uses cream, tan, brown or rust for a ground, a card or its brand color
   - every showcase row has its screenshot
   - the JSON files parse
 
 Problems print as FAIL and the script exits 1. Things worth a look print as NOTE and do not fail.
 Standard library only, nothing to install. Run it from anywhere in the repo."""
-import html.parser, json, os, re, subprocess, sys
+import colorsys, html.parser, json, os, re, subprocess, sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +141,24 @@ for lab in labs:
     for need in ("index.html", "preview.jpg", "card.jpg", "SKILL.md", "PROMPT.md"):
         if f"labs/{lab}/{need}" not in FILESET:
             (fails if need == "index.html" else notes).append(f"labs/{lab}/: no {need}")
+
+# Lab color. Cream paper with a rust accent is the look every AI page falls into, so labs may not use it.
+SURFACE = r"--color-(bg|ground|wall|raised|card|surface|tint|deep|brand|accent-brand)\s*:\s*#([0-9a-fA-F]{6})\b"
+
+
+def warm_neutral(hexcode):
+    """True for cream, beige, tan, clay, rust, orange and brown. Clear yellows, pinks and reds pass."""
+    r, g, b = (int(hexcode[i:i + 2], 16) for i in (0, 2, 4))
+    hue = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)[0] * 360
+    return 12 <= hue <= 46 and max(r, g, b) - min(r, g, b) > 7
+
+
+for lab in labs:
+    if f"labs/{lab}/index.html" in FILESET:
+        text = open(os.path.join(ROOT, "labs", lab, "index.html"), encoding="utf-8").read()
+        for name, value in re.findall(SURFACE, text):
+            if warm_neutral(value):
+                fails.append(f"labs/{lab}: --color-{name} #{value} is cream, tan, brown or orange. Pick another color, see DESIGN.md")
 
 # Showcase rows and their screenshots.
 build = open(os.path.join(ROOT, "showcase", "build.py"), encoding="utf-8").read()
