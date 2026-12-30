@@ -211,7 +211,7 @@ picks.forEach(b=>b.addEventListener('click',()=>{ b.setAttribute('aria-pressed',
 note.addEventListener('input',ready);
 $('nope').addEventListener('click',()=>ask.close());
 // Close on a press outside, but only one that starts there: lifting the finger that opened the panel does not count.
-let outside=false; ask.addEventListener('pointerdown',e=>{ outside=e.target===ask; });
+let outside=false; ask.addEventListener('pointerdown',e=>{ const r=ask.getBoundingClientRect(); outside=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom; });
 ask.addEventListener('click',e=>{ if(e.target===ask&&outside) ask.close(); outside=false; });
 send.addEventListener('click',()=>{
   const d=D[cur], todo=picks.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent.toLowerCase()).join(', ');
