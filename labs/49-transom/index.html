@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Inter:opsz,wght@14..32,400..700&display=swap"
     />
 
     <script>
@@ -64,59 +64,38 @@
 
         /* HUMANLUP: studio frame only (overlay). */
         --color-accent: #2b44c7;
-        --color-white: #ffffff;
 
-        /* BRAND: Transom. Primer paper, can-lid black, oxide for focus. The wall color is live. */
-        --color-bg: #f3efe7;
-        --color-raised: #fbf9f4;
-        --color-fg: #1d1b18;
-        --color-soft: #57524a;
-        --color-line: #dcd5c8;
-        --color-tint: #e9e3d8;
-        --color-brand: #1d1b18;
-        --color-on-brand: #f7f3ec;
-        --color-oxide: #a8401c;
-        --color-wall: var(--wall, #ebe7df);
-        --color-on-wall: var(--on-wall, #1d1b18);
-        --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-        --font-body: "Bricolage Grotesque", system-ui, sans-serif;
-        --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+        /* BRAND: Transom. Every value below is computed from the mixed color. The fallbacks are the first mix. */
+        --color-paint: var(--paint, #ff5aa7);
+        --color-ink: var(--ink, #24000f);
+        --color-tint: var(--tint, #ffc9dd);
+        --color-pale: var(--pale, #ffecf2);
+        --color-deep: var(--deep, #590032);
+        --color-dark: var(--dark, #24000f);
 
-        --text-caption: 12px;
-        --text-caption--line-height: 1.5;
+        --font-display: "Instrument Sans", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-sans: "Inter", system-ui, sans-serif;
+
         --text-small: 14px;
-        --text-small--line-height: 1.5;
+        --text-small--line-height: 1.45;
         --text-body: 16px;
-        --text-body--line-height: 1.55;
-        --text-lead: clamp(18px, 16.5px + 0.4vw, 21px);
-        --text-lead--line-height: 1.45;
-        --text-title: clamp(20px, 17.8px + 0.55vw, 24px);
-        --text-title--line-height: 1.25;
-        --text-title--letter-spacing: -0.01em;
-        --text-heading: clamp(28px, 24.9px + 0.8vw, 36px);
-        --text-heading--line-height: 1.1;
-        --text-heading--letter-spacing: -0.02em;
-        --text-headline: clamp(36px, 6vw, 52px);
-        --text-headline--line-height: 1;
-        --text-headline--letter-spacing: -0.03em;
-        --text-display: clamp(44px, 8vw, 76px);
-        --text-display--line-height: 0.94;
-        --text-display--letter-spacing: -0.035em;
-        --text-poster: clamp(64px, 14vw, 184px);
-        --text-poster--line-height: 0.86;
-        --text-poster--letter-spacing: -0.045em;
+        --text-body--line-height: 1.5;
+        --text-lead: clamp(18px, 16.5px + 0.4vw, 22px);
+        --text-lead--line-height: 1.4;
+        --text-title: clamp(26px, 22px + 1vw, 38px);
+        --text-title--line-height: 1.02;
+        --text-title--letter-spacing: -0.015em;
+        --text-word: clamp(34px, 6.4vw, 104px);
+        --text-word--line-height: 0.92;
+        --text-word--letter-spacing: -0.03em;
+        --text-headline: clamp(46px, 7.6vw, 116px);
+        --text-headline--line-height: 0.9;
+        --text-headline--letter-spacing: -0.035em;
 
-        --radius-xs: 2px;
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
-
-        --shadow-control: 0 0 0 1px #1d1b181a, 0 2px 3px 0 #0000000f, inset 0 2px 0 0 #ffffff99;
-        --shadow-card: 0 0 0 1px #00000014, 0 0 20px 0 #00000008, 0 36px 28px 0 #00000005, 0 4px 5px 0 #0000000f;
-        --shadow-float: 0 0 0 1px #1a18171a, 0 30px 60px -18px #1a181747, 0 12px 24px -12px #1a18172e;
+        --radius-ctl: 6px;
 
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       @layer base {
@@ -124,7 +103,9 @@
           --cols: 4;
           --gutter: 16px;
           --margin: 20px;
-          --maxw: 1280px;
+          --maxw: 1600px;
+          --edge: max(var(--margin), calc(50vw - var(--maxw) / 2));
+          --wd: 86; /* width axis of the line about light; the sun sets it */
         }
         @media (min-width: 640px) {
           :root {
@@ -152,38 +133,31 @@
         }
         body {
           margin: 0;
-          background: var(--color-bg);
-          color: var(--color-fg);
+          background: var(--color-deep);
+          color: var(--color-dark);
           font-family: var(--font-body);
           font-size: var(--text-body);
           line-height: var(--text-body--line-height);
-          font-variation-settings: "opsz" 14;
         }
         h1,
         h2,
         h3 {
-          font-family: var(--font-display);
-          font-weight: 700;
           text-wrap: balance;
-          font-variation-settings: "opsz" 96;
         }
         p {
           text-wrap: pretty;
         }
         :focus-visible {
-          outline: 2px solid var(--color-oxide);
+          outline: 3px solid var(--ring, currentColor);
           outline-offset: 3px;
         }
         ::selection {
-          background: var(--color-fg);
-          color: var(--color-on-brand);
+          background: var(--color-dark);
+          color: var(--color-tint);
         }
         .hl-grid > * {
           grid-column: 1 / -1;
           min-width: 0;
-        }
-        .hl-motion [data-reveal] {
-          opacity: 0;
         }
         @media (prefers-reduced-motion: reduce) {
           html {
@@ -209,16 +183,6 @@
           margin-inline: auto;
           padding-inline: var(--margin);
           box-sizing: border-box;
-        }
-        .hl-sub {
-          display: grid;
-          grid-template-columns: subgrid;
-          column-gap: var(--gutter);
-        }
-        .hl-bleed {
-          grid-column: 1 / -1;
-          width: 100vw;
-          margin-inline: calc(50% - 50vw);
         }
         .hl-hit {
           min-height: 44px;
@@ -268,231 +232,481 @@
           }
         }
 
-        /* Brand pieces */
+        /* Type */
+        .tight {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-stretch: 75%;
+        }
+        .wide {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-stretch: 100%;
+        }
+        .hero-h {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-stretch: 75%;
+          font-size: 22.6vw;
+          line-height: 0.84;
+          letter-spacing: -0.035em;
+        }
+        .hero-h .lit {
+          font-size: 0.69em;
+          line-height: 0.9;
+          margin-top: 0.22em;
+          font-stretch: calc(var(--wd) * 1%);
+        }
+        .hero-h span > span {
+          display: block;
+          white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+          .hero-h .lit {
+            font-size: 0.733em;
+          }
+          .hero-h {
+            font-size: min(13.5vw, 235px);
+          }
+          .hero-h span > span {
+            display: inline;
+          }
+        }
+        .street {
+          font-size: 25vw;
+          line-height: 0.82;
+          letter-spacing: -0.045em;
+        }
+        @media (min-width: 640px) {
+          .street {
+            font-size: min(13.6vw, 238px);
+            white-space: nowrap;
+          }
+        }
+
+        /* Buttons: solid, square-shouldered, no shadow */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-height: 52px;
+          padding-inline: 22px;
+          border-radius: var(--radius-ctl);
+          white-space: nowrap;
+          font-weight: 600;
+          font-size: 16px;
+          transition: transform 140ms var(--ease-out);
+        }
+        .btn:active {
+          transform: scale(0.97);
+        }
+        .btn-tint {
+          background: var(--color-tint);
+          color: var(--color-dark);
+        }
+        .btn-line {
+          box-shadow: inset 0 0 0 2px currentColor;
+        }
+        .btn-deep {
+          background: var(--color-deep);
+          color: var(--color-pale);
+        }
+
+        /* The wall */
         .on-wall {
-          color: var(--color-on-wall);
+          color: var(--color-ink);
+          --ring: var(--color-ink);
           transition: color 420ms var(--ease-out);
         }
-        .wordmark {
-          font-family: var(--font-display);
-          font-weight: 800;
-          font-variation-settings: "opsz" 96, "wdth" 75;
-          letter-spacing: -0.02em;
-        }
-        .poster {
-          font-variation-settings: "opsz" 96, "wdth" 78;
-          font-weight: 700;
-          letter-spacing: -0.022em;
-        }
-        .chip-swatch {
-          background: var(--chip, #e3dccd);
-          box-shadow: inset 0 0 0 1px #0000000f;
+        .floor {
+          background: var(--color-deep);
+          color: var(--color-pale);
+          --ring: var(--color-pale);
           transition: background-color 600ms var(--ease-out);
         }
-        .field {
-          background: #ece6db;
-          box-shadow:
-            inset 0 0 0 1.5px #0000000a,
-            inset 0 0.5px 0.5px 0 #1d1b1840;
+        .room {
+          font-family: var(--font-display);
+          font-weight: 600;
+          font-stretch: 88%;
+          font-size: clamp(22px, 17px + 1.3vw, 34px);
+          line-height: 1.16;
+          letter-spacing: -0.012em;
+          box-shadow: inset 0 -2px 0 var(--color-tint);
+          border-radius: 0;
+        }
+
+        /* The day: a native range with our own drawing under it */
+        .day {
+          --thumb: 134px;
+          position: relative;
+          height: 60px;
+        }
+        @media (min-width: 640px) {
+          .day {
+            --thumb: 164px;
+          }
+          .day span.pill {
+            font-size: 22px;
+          }
+        }
+        .day input {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          background: none;
+          appearance: none;
+          cursor: grab;
+          z-index: 2;
+          outline: none;
+        }
+        .day input:active {
+          cursor: grabbing;
+        }
+        .day input::-webkit-slider-runnable-track {
+          height: 60px;
+          background: none;
+        }
+        .day input::-moz-range-track {
+          height: 60px;
+          background: none;
+        }
+        .day input::-webkit-slider-thumb {
+          appearance: none;
+          width: var(--thumb);
+          height: 60px;
+          background: none;
+          border: 0;
+        }
+        .day input::-moz-range-thumb {
+          width: var(--thumb);
+          height: 60px;
+          background: none;
+          border: 0;
+        }
+        .day .rail {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 28px;
+          height: 4px;
+          background: currentColor;
+        }
+        .day .rail i {
+          position: absolute;
+          top: -6px;
+          height: 16px;
+          background: currentColor;
+        }
+        .day .pill {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: var(--thumb);
+          height: 60px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-inline: 10px;
+          border-radius: 30px;
+          background: var(--color-ink);
+          color: var(--on-ink, #fff);
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-stretch: 86%;
+          font-size: 20px;
+          font-variant-numeric: tabular-nums;
+          will-change: transform;
+        }
+        .day input:focus-visible ~ .pill {
+          outline: 3px solid var(--color-ink);
+          outline-offset: 4px;
+        }
+
+        /* Any painted plane: shade is the ground, sun is a hard-edged shape over it */
+        .plane {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          background: var(--sh);
+        }
+        .plane > .sun {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background: var(--li);
+        }
+
+        /* Six walls */
+        .walls {
+          display: flex;
+          flex-direction: column;
+        }
+        .walls li {
+          flex: none;
+          min-width: 0;
+        }
+        .walls button {
+          display: grid;
+          width: 100%;
+          min-height: 172px;
+          align-content: end;
+          text-align: left;
+          padding: 20px 38% 20px var(--margin);
+          outline-offset: -8px;
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+          .walls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+          }
+          .walls button {
+            min-height: 380px;
+            padding: 24px 20px;
+          }
+        }
+        @media (min-width: 1024px) {
+          .walls {
+            flex-direction: row;
+            height: min(78svh, 760px);
+          }
+          .walls li {
+            flex: 1 1 0;
+            transition: flex-grow 420ms var(--ease-out);
+          }
+          .walls li:hover,
+          .walls li:focus-within {
+            flex-grow: 1.5;
+          }
+          .walls button {
+            height: 100%;
+            padding: 28px 22px;
+          }
+        }
+
+        /* Before and after, split on a slant */
+        .step {
+          display: grid;
+          grid-template-columns: 45fr 55fr;
+          min-height: clamp(148px, 17vw, 270px);
+        }
+        .step > * {
+          display: flex;
+          align-items: center;
+          min-width: 0;
+        }
+        .step .from {
+          padding: 20px 12px 20px var(--edge);
+        }
+        .step .to {
+          --cut: clamp(28px, 7vw, 120px);
+          margin-left: calc(var(--cut) * -0.5);
+          padding: 20px var(--margin) 20px calc(var(--cut) + 12px);
+          clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .seg button {
+          padding-inline: 18px;
+          font-weight: 600;
+          box-shadow: inset 0 0 0 2px currentColor;
+        }
+        .seg button:first-child {
+          border-radius: var(--radius-ctl) 0 0 var(--radius-ctl);
+        }
+        .seg button:last-child {
+          border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0;
+        }
+        .seg button + button {
+          margin-left: -2px;
         }
         .seg button[aria-pressed="true"] {
-          background: var(--color-raised);
-          box-shadow: 0 0 0 1px #4040401f, 0 1px 2px 0 #0000000d;
-          color: var(--color-fg);
+          background: var(--color-ink);
+          color: var(--on-ink, #fff);
+          box-shadow: inset 0 0 0 2px var(--color-ink);
         }
       }
     </style>
   </head>
   <body>
     <main id="top">
-      <!-- The wall: the page's one grid break, edge to edge. -->
-      <section class="hl-grid" aria-label="Transom">
-        <div id="wall" class="hl-bleed relative isolate overflow-hidden bg-wall">
+      <!-- The wall and the floor -->
+      <section aria-label="Mix a color">
+        <div id="wall" class="on-wall relative isolate overflow-hidden bg-paint">
           <canvas id="paint" class="absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
           <div class="wall-cols hl-grid pointer-events-none invisible absolute inset-0" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
 
-          <nav class="hl-grid on-wall items-center pt-6 lg:pt-8" aria-label="Main">
-            <a href="#top" class="wordmark hl-hit col-span-2 inline-flex items-center text-title sm:col-span-3 lg:col-span-3">Transom</a>
-            <div class="col-span-2 flex items-center justify-end gap-1 sm:col-span-5 lg:col-span-9 lg:gap-4">
-              <a href="#mixed" class="hl-hit hidden items-center px-2 text-small font-medium hover:underline underline-offset-4 sm:inline-flex">Colors</a>
-              <a href="#how" class="hl-hit hidden items-center px-2 text-small font-medium hover:underline underline-offset-4 sm:inline-flex">How we mix</a>
-              <a href="#counter" class="hl-hit hidden items-center px-2 text-small font-medium hover:underline underline-offset-4 sm:inline-flex">Counter</a>
-              <a href="#buy" class="hl-hit inline-flex items-center gap-2 px-2 text-small font-medium" aria-label="Bag, 0 items" id="bag">
-                <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
-                <span>Bag</span>
-                <span id="bag-n" class="grid min-w-6 place-items-center rounded-full bg-fg px-2 text-caption font-semibold text-on-brand">0</span>
-              </a>
+          <div class="flex min-h-[560px] flex-col justify-between lg:min-h-[max(520px,calc(100svh-268px))]">
+            <div>
+              <nav class="hl-grid items-center pt-3 lg:pt-5" aria-label="Main">
+                <a href="#top" class="wide hl-hit col-span-2 inline-flex items-center text-[24px] tracking-[-0.03em] lg:col-span-3">Transom</a>
+                <div class="col-span-2 flex items-center justify-end gap-1 sm:col-span-6 lg:col-span-9 lg:gap-5">
+                  <a href="#mixed" class="hl-hit hidden items-center px-2 font-medium underline-offset-4 hover:underline sm:inline-flex">Colors</a>
+                  <a href="#how" class="hl-hit hidden items-center px-2 font-medium underline-offset-4 hover:underline sm:inline-flex">How we mix</a>
+                  <a href="#counter" class="hl-hit hidden items-center px-2 font-medium underline-offset-4 hover:underline sm:inline-flex">Counter</a>
+                  <a href="#buy" class="hl-hit -mr-2 inline-flex items-center gap-2 px-2 font-medium" aria-label="Bag, 0 items" id="bag">
+                    <i data-lucide="shopping-bag" class="size-5" aria-hidden="true"></i>
+                    <span>Bag</span>
+                    <span id="bag-n" class="min-w-3 font-bold tabular-nums">0</span>
+                  </a>
+                </div>
+              </nav>
+              <div class="hl-grid pt-6 sm:pt-8 lg:pt-6">
+                <h1 class="hero-h">
+                  <span class="block"><span>Paint is only </span><span>half of it. </span></span>
+                  <span class="lit block"><span>The other half </span><span>is light.</span></span>
+                </h1>
+              </div>
             </div>
-          </nav>
 
-          <div class="hl-grid gap-y-8 pt-12 pb-12 sm:pt-16 lg:min-h-[calc(100svh-96px)] lg:items-end lg:pt-16 lg:pb-16">
-            <div class="on-wall col-span-4 sm:col-span-8 lg:col-span-7 lg:self-end">
-              <h1 class="poster text-poster tracking-[-0.008em]">Mixed for <span class="sm:block">your light.</span></h1>
-              <p id="lead" class="mt-6 max-w-[34ch] text-lead">
-                One color, mixed in Providence from what you say about the room. Samples ship in two days.
-              </p>
+            <div class="hl-grid gap-y-4 pt-16 pb-6 lg:pb-8">
+              <p class="text-lead font-medium"><strong class="font-bold">Drag the day.</strong> <span id="light"></span></p>
+              <div class="day">
+                <input id="day" type="range" min="6" max="20" step="0.1666667" value="17.5" aria-label="Time of day" />
+                <span class="rail" aria-hidden="true"></span>
+                <span class="pill" id="pill" aria-hidden="true"><i data-lucide="chevron-left" class="size-5"></i><span id="clock">5:30 pm</span><i data-lucide="chevron-right" class="size-5"></i></span>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <form
-              id="mixer"
-              class="col-span-4 rounded-lg bg-raised p-6 text-fg shadow-float sm:col-span-6 lg:col-span-4 lg:col-start-9 lg:self-end"
-              autocomplete="off"
-            >
-              <label for="room" class="text-small font-semibold">Tell us about the room</label>
+        <div class="floor">
+          <div class="hl-grid gap-y-10 py-8 lg:py-9">
+            <form id="mixer" class="col-span-4 sm:col-span-8 lg:col-span-7" autocomplete="off">
+              <label for="room" class="font-medium">Tell us about the room. Which way it faces, when you use it, what is in it.</label>
               <textarea
                 id="room"
                 name="room"
-                rows="3"
+                rows="2"
                 maxlength="160"
-                class="field mt-2 block w-full resize-none rounded-md px-4 py-3 text-body text-fg outline-none placeholder:text-soft focus-visible:outline-2 focus-visible:outline-oxide"
-                placeholder="Which way it faces, when you use it, what is in it."
-              >West kitchen, terracotta floor, dinners with friends.</textarea>
-              <button
-                type="submit"
-                class="hl-hit mt-3 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control transition-transform duration-150 hover:-translate-y-px active:translate-y-px"
-              >
-                <i data-lucide="paint-roller" class="size-5" aria-hidden="true"></i>
-                Mix it
-              </button>
-
-              <div class="mt-6 flex gap-4 border-t border-line pt-6">
-                <div id="chip" class="chip-swatch h-28 w-20 shrink-0 rounded-sm" aria-hidden="true"></div>
-                <div class="min-w-0">
-                  <p class="text-caption text-soft"><span id="chip-no">No. 000</span>, LRV <span id="chip-lrv">0</span></p>
-                  <h2 id="chip-name" class="text-title">Plaster</h2>
-                  <ul id="chip-why" class="mt-2 space-y-1 text-small text-soft"></ul>
+                class="room mt-2 block w-full resize-none bg-transparent pt-1 pb-3 text-pale"
+              >Southwest kitchen, terracotta floor, loud dinners with friends.</textarea>
+              <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <button type="submit" class="btn btn-tint max-sm:w-full">
+                  <i data-lucide="paint-roller" class="size-5" aria-hidden="true"></i>Mix it
+                </button>
+                <div class="flex flex-wrap items-center gap-x-5" id="examples" role="group" aria-label="Rooms to try">
+                  <button type="button" class="hl-hit font-medium underline decoration-2 underline-offset-[6px]">North bedroom, old oak</button>
+                  <button type="button" class="hl-hit font-medium underline decoration-2 underline-offset-[6px]">East bath, white tile</button>
+                  <button type="button" class="hl-hit font-medium underline decoration-2 underline-offset-[6px]">Hallway full of plants</button>
                 </div>
               </div>
-              <div class="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" data-add="sample" class="hl-hit inline-flex items-center justify-center whitespace-nowrap rounded-md bg-raised px-3 text-small font-semibold shadow-control hover:-translate-y-px transition-transform duration-150">Sample, $9</button>
-                <button type="button" data-add="gallon" class="hl-hit inline-flex items-center justify-center whitespace-nowrap rounded-md bg-raised px-3 text-small font-semibold shadow-control hover:-translate-y-px transition-transform duration-150">Gallon, $72</button>
-              </div>
             </form>
+
+            <div class="col-span-4 flex gap-5 sm:col-span-8 lg:col-span-5 lg:pl-6">
+              <div class="w-24 shrink-0 self-stretch bg-paint transition-colors duration-500 sm:w-32" aria-hidden="true"></div>
+              <div class="min-w-0">
+                <h2 id="name" class="tight text-title">Loud Fuchsia</h2>
+                <p class="mt-1">Number <span id="no">000</span>. Bounces back <span id="lrv">0</span> percent of the light.</p>
+                <p id="why" class="mt-1 lg:min-h-12"></p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button type="button" data-add="sample" class="btn btn-line !min-h-11 !px-4">Sample, $9</button>
+                  <button type="button" data-add="gallon" class="btn btn-line !min-h-11 !px-4">Gallon, $72</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <p id="say" class="sr-only" aria-live="polite"></p>
 
-      <!-- Mixed this week -->
-      <section id="mixed" class="hl-grid gap-y-8 py-16 lg:py-24" aria-labelledby="mixed-h">
-        <div class="col-span-4 sm:col-span-5 lg:col-span-5" data-reveal="0">
-          <h2 id="mixed-h" class="text-headline">Mixed this week</h2>
+      <!-- Mixed this week: six walls, one band of sun across all of them -->
+      <section id="mixed" class="bg-tint text-dark transition-colors duration-500" aria-labelledby="mixed-h">
+        <div class="hl-grid items-end gap-y-5 pt-16 pb-10 lg:pt-28 lg:pb-14">
+          <h2 id="mixed-h" class="tight col-span-4 text-headline sm:col-span-5 lg:col-span-8">Mixed this week</h2>
+          <p class="col-span-4 text-lead sm:col-span-3 lg:col-span-4">
+            Six rooms people described at the counter. Pick one and we roll it on your wall.
+          </p>
         </div>
-        <p class="col-span-4 text-body text-soft sm:col-span-3 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal="1">
-          Six rooms people described at the counter. Pick one to see it on the wall.
-        </p>
-        <ul id="recent" class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-12"></ul>
+        <ul id="recent" class="walls"></ul>
       </section>
 
-      <!-- How we mix -->
-      <section id="how" class="hl-grid gap-y-8 border-t border-line py-16 lg:py-24" aria-labelledby="how-h">
-        <h2 id="how-h" class="col-span-4 text-headline sm:col-span-6 lg:col-span-4" data-reveal="0">
-          We read the room, not a fan deck.
-        </h2>
-        <div class="hl-sub col-span-4 gap-y-8 sm:col-span-8 lg:col-span-7 lg:col-start-6">
-          <div class="col-span-4 sm:col-span-4 lg:col-span-7" data-reveal="1">
-            <h3 class="text-title">Which way it faces</h3>
-            <p class="mt-2 text-body text-soft">
-              North rooms get cool, blue light all day, so we warm the mix. South rooms are warm already, so we let it cool
-              a little. West rooms go orange after four; east rooms are brightest before ten.
-            </p>
-          </div>
-          <div class="col-span-4 sm:col-span-4 lg:col-span-7" data-reveal="2">
-            <h3 class="text-title">When you are in it</h3>
-            <p class="mt-2 text-body text-soft">
-              A bedroom you see at seven in the morning and a study you see at ten at night need different weights.
-              Evenings get a deeper color, mornings a lighter one.
-            </p>
-          </div>
-          <div class="col-span-4 sm:col-span-4 lg:col-span-7" data-reveal="3">
-            <h3 class="text-title">What is already there</h3>
-            <p class="mt-2 text-body text-soft">
-              Oak pulls toward honey, brick toward clay, a shelf of plants toward green. We match the room you have, not
-              the one in a catalog.
-            </p>
-          </div>
-          <div class="col-span-4 sm:col-span-4 lg:col-span-7" data-reveal="4">
-            <h3 class="text-title">Type always reads on it</h3>
-            <p class="mt-2 text-body text-soft">
-              Every color we mix holds dark or light lettering at 4.5 to 1 or better, so a kid's name or a house number
-              painted on top stays legible. The LRV on the chip says how much light it bounces back.
-            </p>
+      <!-- How we mix: the visitor's own words, one at a time -->
+      <section id="how" class="bg-paint text-ink [--ring:var(--color-ink)]" aria-labelledby="how-h">
+        <div class="hl-grid justify-items-center py-16 text-center lg:py-28">
+          <h2 id="how-h" class="tight max-w-[14ch] text-headline">We read the room, not a fan deck.</h2>
+          <p class="mt-6 max-w-[46ch] text-lead">
+            Every mix starts from the same clear blue. Then your words move it, the quietest one first. <span id="did">This is what yours did.</span>
+          </p>
+        </div>
+        <ol id="steps"></ol>
+        <div class="plane" data-plane id="reads">
+          <span class="sun" aria-hidden="true"></span>
+          <div class="hl-grid gap-y-6 py-16 lg:py-24">
+            <p id="reads-name" class="tight text-center text-[clamp(56px,15.5vw,248px)] leading-[0.84] tracking-[-0.04em] pb-[0.12em]"></p>
+            <p id="reads-why" data-small class="mx-auto max-w-[52ch] text-center text-lead"></p>
           </div>
         </div>
       </section>
 
-      <!-- Buy -->
-      <section id="buy" class="hl-grid gap-y-8 border-t border-line py-16 lg:py-24" aria-labelledby="buy-h">
-        <div class="col-span-4 sm:col-span-8 lg:col-span-5" data-reveal="0">
-          <h2 id="buy-h" class="text-headline">Live with it for three days first.</h2>
-          <p class="mt-4 text-body text-soft">
-            You are buying <strong id="buy-name" class="font-semibold text-fg">Plaster</strong>. Paint a patch where the
-            light is worst, and look at it morning and night before you order the gallons.
-          </p>
+      <!-- Buy: both sizes drawn to the same scale -->
+      <section id="buy" class="grid text-dark lg:grid-cols-2" aria-labelledby="buy-h">
+        <div class="flex flex-col justify-between gap-12 bg-pale pl-(--edge) pr-(--margin) py-14 transition-colors duration-500 lg:min-h-[820px] lg:py-20 [--ring:var(--color-dark)]">
+          <h2 id="buy-h" class="tight max-w-[11ch] text-headline">Live with it for three days first.</h2>
+          <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <div id="patch" class="shrink-0 bg-paint transition-colors duration-500 sm:order-2" aria-hidden="true"></div>
+            <div class="max-w-[44ch]">
+              <h3 class="tight text-title">Sample pot, $9</h3>
+              <p class="mt-2 text-lead">
+                Eight ounces. Enough for a 2 by 2 ft patch, two coats. Paint it where the light is worst and look at it
+                morning and night.
+              </p>
+              <button type="button" data-add="sample" class="btn btn-deep mt-6 max-sm:w-full">Add a sample</button>
+            </div>
+          </div>
         </div>
-        <ul class="hl-sub col-span-4 gap-y-4 sm:col-span-8 lg:col-span-6 lg:col-start-7">
-          <li class="col-span-4 flex flex-col gap-4 rounded-lg bg-raised p-6 shadow-card sm:col-span-8 sm:flex-row sm:items-center lg:col-span-6" data-reveal="1">
-            <div class="chip-swatch h-16 w-12 shrink-0 rounded-sm" aria-hidden="true"></div>
-            <div class="flex-1">
-              <h3 class="text-title">Sample pot, $9</h3>
-              <p class="text-small text-soft">Eight ounces. Enough for a 2 by 2 ft patch, two coats.</p>
+        <div id="gallon" class="plane on-wall flex min-h-[680px] flex-col justify-end px-(--margin) py-14 max-lg:px-(--edge) lg:py-20" data-plane="gloss">
+          <span class="sun" aria-hidden="true"></span>
+          <div class="max-w-[46ch]">
+            <h3 class="tight text-headline">Gallon, $72</h3>
+            <p class="mt-4 text-lead" data-small>
+              About 400 sq ft a coat, so two coats cover this much wall. The little square is the sample pot at the same scale.
+            </p>
+            <div class="seg mt-6 flex" role="group" aria-label="Finish">
+              <button type="button" aria-pressed="true" class="hl-hit">Flat</button>
+              <button type="button" aria-pressed="false" class="hl-hit">Eggshell</button>
+              <button type="button" aria-pressed="false" class="hl-hit">Satin</button>
             </div>
-            <button type="button" data-add="sample" class="hl-hit inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control">
-              <i data-lucide="plus" class="size-4" aria-hidden="true"></i>Add a sample
-            </button>
-          </li>
-          <li class="col-span-4 flex flex-col gap-4 rounded-lg bg-raised p-6 shadow-card sm:col-span-8 lg:col-span-6" data-reveal="2">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div class="chip-swatch h-16 w-12 shrink-0 rounded-sm" aria-hidden="true"></div>
-              <div class="flex-1">
-                <h3 class="text-title">Gallon, $72</h3>
-                <p class="text-small text-soft">About 400 sq ft a coat. A 12 by 12 ft bedroom takes two.</p>
-              </div>
-              <button type="button" data-add="gallon" class="hl-hit inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-small font-semibold text-on-brand shadow-control">
-                <i data-lucide="plus" class="size-4" aria-hidden="true"></i>Add a gallon
-              </button>
-            </div>
-            <div class="seg flex gap-1 self-start rounded-md bg-tint p-1" role="group" aria-label="Finish">
-              <button type="button" aria-pressed="true" class="hl-hit rounded-sm px-4 text-small font-medium text-soft">Flat</button>
-              <button type="button" aria-pressed="false" class="hl-hit rounded-sm px-4 text-small font-medium text-soft">Eggshell</button>
-              <button type="button" aria-pressed="false" class="hl-hit rounded-sm px-4 text-small font-medium text-soft">Satin</button>
-            </div>
-          </li>
-        </ul>
+            <p id="finish" class="mt-3 min-h-12">Flat drinks the light and hides a bumpy wall.</p>
+            <button type="button" data-add="gallon" class="btn mt-4 bg-ink text-(--on-ink) max-sm:w-full">Add a gallon</button>
+          </div>
+        </div>
       </section>
 
-      <!-- Counter -->
-      <section id="counter" class="hl-grid gap-y-6 border-t border-line py-16 lg:py-24" aria-labelledby="counter-h">
-        <h2 id="counter-h" class="col-span-4 text-headline sm:col-span-8 lg:col-span-5" data-reveal="0">
-          Or come to the counter.
-        </h2>
-        <div class="col-span-4 sm:col-span-4 lg:col-span-3 lg:col-start-7" data-reveal="1">
-          <p class="flex items-start gap-2 text-body">
-            <i data-lucide="map-pin" class="mt-1 size-4 shrink-0" aria-hidden="true"></i>
-            <span>61 Fennick Street<br />Providence, Rhode Island</span>
+      <!-- Counter: the last patch of sun turns the address over -->
+      <section id="counter" class="floor" aria-labelledby="counter-h">
+        <div class="hl-grid pt-16 pb-6 sm:justify-items-center lg:pt-24 lg:pb-8">
+          <h2 id="counter-h" class="wide text-title">Or come to the counter.</h2>
+        </div>
+        <div class="relative isolate overflow-hidden" data-turn>
+          <div class="turn">
+            <div class="hl-grid py-10 sm:justify-items-center lg:py-16">
+              <p class="street tight">61 Fennick <span class="max-sm:block">Street</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="hl-grid gap-y-8 pt-10 pb-16 lg:pt-14 lg:pb-24">
+          <p class="col-span-4 text-lead sm:col-span-4 lg:col-span-5">
+            Providence, Rhode Island<br />Wednesday to Sunday, 9 to 5<br />
+            <a href="tel:+14015550148" class="hl-hit inline-flex items-center underline decoration-2 underline-offset-[6px]">(401) 555-0148</a>
           </p>
-          <p class="mt-3 flex items-start gap-2 text-body">
-            <i data-lucide="clock" class="mt-1 size-4 shrink-0" aria-hidden="true"></i>
-            <span>Wednesday to Sunday, 9 to 5</span>
-          </p>
-          <p class="mt-3 flex items-start gap-2 text-body">
-            <i data-lucide="phone" class="mt-1 size-4 shrink-0" aria-hidden="true"></i>
-            <a href="tel:+14015550148" class="hl-hit -my-3 inline-flex items-center underline-offset-4 hover:underline">(401) 555-0148</a>
+          <p class="col-span-4 text-lead sm:col-span-4 lg:col-span-6 lg:col-start-7">
+            Bring a photo of the room at the hour you use it most. We mix while you wait, about twenty minutes, and the
+            first sample pot is on us.
           </p>
         </div>
-        <p class="col-span-4 text-body text-soft sm:col-span-4 lg:col-span-3" data-reveal="2">
-          Bring a photo of the room at the hour you use it most. We mix while you wait, about twenty minutes, and the
-          first sample pot is on us.
-        </p>
       </section>
     </main>
 
-    <footer class="hl-grid border-t border-line py-8">
-      <a href="https://humanlup.com" class="hl-hit inline-flex items-center text-caption text-soft hover:text-fg">Built by Lupo</a>
+    <footer class="floor">
+      <div class="hl-grid py-4">
+        <a href="https://humanlup.com" class="hl-hit inline-flex items-center justify-self-start text-small underline-offset-4 hover:underline">Built by Lupo</a>
+      </div>
     </footer>
 
     <div class="hl-overlay" aria-hidden="true" hidden>
@@ -522,7 +736,7 @@
         addEventListener("keydown", (e) => {
           if (e.key !== "g" && e.key !== "G") return;
           if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
-          if (e.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+          if (e.target.closest?.("textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
           HL.toggleGrid();
         });
         if (new URLSearchParams(location.search).has("grid")) HL.toggleGrid(true);
@@ -530,6 +744,12 @@
         /* ---------- Color: OKLCH to sRGB, gamut, contrast ---------- */
         const toLin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
         const toGam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const mixN = (a, b, k) => a + (b - a) * k;
+        const smooth = (a, b, v) => {
+          const k = clamp((v - a) / (b - a), 0, 1);
+          return k * k * (3 - 2 * k);
+        };
         function oklchToLinear(L, C, h) {
           const a = C * Math.cos((h * Math.PI) / 180);
           const b = C * Math.sin((h * Math.PI) / 180);
@@ -541,6 +761,14 @@
             -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
             -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
           ];
+        }
+        function toOklch([r, g, b]) {
+          const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+          const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+          const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+          const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+          const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+          return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, Math.hypot(A, B), ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360];
         }
         const inGamut = (rgb) => rgb.every((v) => v >= -0.0005 && v <= 1.0005);
         // Keep lightness and hue, pull chroma in until the color fits sRGB.
@@ -554,111 +782,180 @@
           }
           return lo;
         }
+        const linOf = (L, C, h) => oklchToLinear(L, fit(L, C, h), h).map((v) => clamp(v, 0, 1));
         const lum = (lin) => 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
         const hexOf = (lin) =>
-          "#" +
-          lin
-            .map((v) => Math.round(Math.min(1, Math.max(0, toGam(Math.min(1, Math.max(0, v))))) * 255)
-              .toString(16)
-              .padStart(2, "0"))
-            .join("");
-        const DARK = "#1d1b18";
-        const LIGHT = "#f7f3ec";
-        const lumHex = (hex) => {
-          const n = [1, 3, 5].map((i) => toLin(parseInt(hex.slice(i, i + 2), 16) / 255));
-          return lum(n);
-        };
+          "#" + lin.map((v) => Math.round(toGam(clamp(v, 0, 1)) * 255).toString(16).padStart(2, "0")).join("");
         const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-        const Ldark = lumHex(DARK),
-          Llight = lumHex(LIGHT);
-        // The wall's light-and-shadow wash (10 percent) plus the stipple's average pull (about 2 percent).
-        const FINISH = 0.12;
+
+        /* ---------- The light: where the sun is over Providence in late May ---------- */
+        const T0 = 6,
+          T1 = 20,
+          NOON = 12.7; // solar noon on the clock, daylight time
+        const LAT = (41.8 * Math.PI) / 180,
+          DEC = (20 * Math.PI) / 180;
+        const FACES = { north: 0, northeast: 45, east: 90, southeast: 135, south: 180, southwest: 225, west: 270, northwest: 315 };
+        const BLIND = /\bno windows?\b|\bwindowless\b|\bbasement\b/;
+        const compass = (s) => s.toLowerCase().replace(/\b(north|south)[ -]?(east|west)/g, "$1$2");
+        function facing(sentence) {
+          const text = compass(sentence);
+          if (BLIND.test(text)) return { name: "none", az: 0 };
+          const m = text.match(/\b(north(?:east|west)?|south(?:east|west)?|east|west)(?:ern)?\b/);
+          return m ? { name: m[1], az: FACES[m[1]] } : { name: "", az: 180 };
+        }
+        function sun(t, face) {
+          const H = ((t - NOON) * 15 * Math.PI) / 180;
+          const elev = Math.asin(Math.sin(LAT) * Math.sin(DEC) + Math.cos(LAT) * Math.cos(DEC) * Math.cos(H));
+          const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(LAT) - Math.tan(DEC) * Math.cos(LAT)) + Math.PI;
+          const e = (elev * 180) / Math.PI;
+          let phi = (az * 180) / Math.PI - face.az;
+          phi = ((phi + 540) % 360) - 180; // sun against the window: -90 just arriving, 0 head on, 90 leaving
+          const inFront = Math.cos((phi * Math.PI) / 180);
+          const on = face.name === "none" ? 0 : smooth(-1, 5, e) * smooth(0, 0.22, inFront);
+          return { e, phi, on, low: 1 - clamp(e / 62, 0, 1) };
+        }
+        // What the light multiplies the paint by, in linear light: sky only (shade) and full
+        // sun. Sky runs blue early and late; sun runs gold as it drops.
+        const unit = (v) => {
+          const y = lum(v);
+          return v.map((x) => x / y);
+        };
+        const shadeLevel = (t, face) => {
+          const s = sun(t, face);
+          if (face.name === "none") return { sky: unit([1.06, 1, 0.86]).map((v) => v * 0.86), sun: [1, 1, 1], s };
+          const cool = face.name.startsWith("north") ? 0.35 : 0;
+          const k = clamp(s.low + cool, 0, 1);
+          const sky = unit([mixN(1, 0.8, k), mixN(1, 0.98, k), mixN(1.02, 1.42, k)]).map((v) => v * mixN(0.66, 0.57, s.low));
+          const beam = unit([mixN(1.08, 1.5, s.low), mixN(1, 0.92, s.low), mixN(0.72, 0.1, s.low)]);
+          const pow = mixN(0.54, 0.5, s.low) * s.on;
+          return { sky, sun: sky.map((v, i) => v + beam[i] * pow), s };
+        };
+        // A painted room lights itself: some of the light bounces off the paint and picks up its color.
+        const bounce = (lin, v) => 1 + 0.32 * v + 0.26 * lum(lin);
+        const under = (c, light, gloss = 0) => {
+          const o = c.lin.map((v, i) => v * light[i] * bounce(c.lin, v) + gloss);
+          const over = Math.max(0, ...o.map((v) => v - 1)) * 0.22; // too bright for one channel: it pales, as paint in sun does
+          let [L, C, h] = toOklch(o.map((v) => clamp(v + over, 0, 1)));
+          // Still paint, never a lit screen: a pale wall in sun never gains color the can does not have.
+          L = Math.min(L, 0.955);
+          C = Math.min(C, c.C * (L <= c.L ? 1 : L > 0.6 ? 0.94 : 1.12));
+          if (L > c.L && c.h > 138 && c.h < 232) (L = Math.min(L, Math.max(0.92, c.L))), (C = Math.min(C, c.C * 0.8)); // aqua is the first to go neon
+          // Yellow holds its own in shade. Let it drop or turn green and it reads as olive.
+          if (c.h > 94 && c.h < 112 && c.C > 0.1) {
+            L = Math.max(L, c.L - 0.035);
+            C = Math.max(C, c.C * 0.96);
+            h = c.h + clamp(h - c.h, -3, 1);
+          }
+          // Low sun can push a pink or a yellow toward orange. Stop at the edge of it.
+          if (h > 24 && h < 100 && h < Math.max(94, c.h - 3)) (h = c.h > 60 && c.h < 200 ? 101 : 20);
+          if (c.C < 0.09 && h > 20 && h < 115) C = Math.min(C, 0.006); // near-white in low sun stays white, not cream
+          return linOf(L, C, h);
+        };
+        const GLOSS = { Flat: 0, Eggshell: 0.03, Satin: 0.07 };
 
         /* ---------- The lexicon: what a room sentence does to a paint ---------- */
-        // L and C are nudges in OKLCH; h with w pulls the hue; cmin sets a chroma floor for named colors.
+        // L and C are nudges in OKLCH; h with w pulls the hue; cmin and cmax bound a color you named.
+        // Materials pull toward the color that flatters them, never toward a copy of them.
         const RULES = [
           // light
-          { re: /\bno windows?\b|\bwindowless\b|\bbasement\b/, L: 0.06, C: -0.01, why: "No daylight, so we lifted it for lamps.", mod: "Lamp", k: "light" },
-          { re: /\bnorth(ern)?\b/, h: 72, w: 0.7, C: 0.012, why: "North light runs blue, so we warmed it.", mod: "North", k: "light" },
-          { re: /\bsouth(ern)?\b/, h: 230, w: 0.35, C: -0.006, why: "South light is warm all day, so we let it cool off.", mod: "South", k: "light" },
-          { re: /\beast(ern)?\b/, L: 0.02, h: 90, w: 0.2, why: "East rooms are brightest early; it holds up to that.", mod: "East", k: "light" },
-          { re: /\bwest(ern)?\b/, h: 240, w: 0.3, why: "West light goes orange after four; we leaned it cool to meet it.", mod: "West", k: "light" },
-          { re: /\bbig windows?\b|\bsunny\b|\bsun\b|\bskylights?\b/, L: -0.02, C: 0.012, why: "Plenty of daylight, so it can carry more color.", mod: "Sun", k: "light" },
+          { re: BLIND, L: 0.05, h: 100, w: 1, C: 0.02, why: "No daylight, so we mixed the sun in.", mod: "Lamp" },
+          { re: /\bnorth(east|west)?(ern)?\b/, h: 348, w: 0.45, C: 0.02, why: "North light runs blue, so we warmed it with pink.", mod: "North" },
+          { re: /\bsouth(ern)?\b/, h: 225, w: 0.35, why: "South light is warm all day, so we let it cool off.", mod: "South" },
+          { re: /\b(south)?east(ern)?\b/, L: 0.02, h: 150, w: 0.2, why: "East rooms are brightest early, so it starts fresh.", mod: "East" },
+          { re: /\b(south)?west(ern)?\b/, h: 325, w: 0.3, C: 0.01, why: "West light goes gold after four, so we leaned it violet to meet it.", mod: "West" },
+          { re: /\bbig windows?\b|\bsunny\b|\bsun\b|\bskylights?\b/, C: 0.03, why: "Plenty of daylight, so it can carry more color.", mod: "Sun" },
           // time
-          { re: /\bmornings?\b|\bbreakfast\b|\bearly\b/, L: 0.04, why: "Mornings: kept it light so the room wakes up with you.", mod: "Morning", k: "time" },
-          { re: /\bevenings?\b|\bnights?\b|\bdinners?\b|\blate\b/, L: -0.08, h: 60, w: 0.25, why: "Used under lamps at night, so it goes deeper.", mod: "Evening", k: "time" },
-          { re: /\bgr[ae]y\b|\bovercast\b|\brain(y)?\b|\bfog(gy)?\b/, C: -0.012, h: 75, w: 0.2, why: "Grey days flatten color, so we kept some warmth in it.", mod: "Grey", k: "time" },
+          { re: /\bmornings?\b|\bbreakfasts?\b|\bearly\b|\bpancakes\b/, L: 0.04, why: "Mornings, so we kept it light.", mod: "Morning" },
+          { re: /\bevenings?\b|\bnights?\b|\bdinners?\b|\blate\b|\bsuppers?\b/, L: -0.04, C: 0.015, why: "Used under lamps at night, so it goes deeper.", mod: "Late" },
+          { re: /\bgr[ae]y\b|\bovercast\b|\brain(y)?\b|\bfog(gy)?\b/, C: 0.025, why: "Grey days flatten color, so we put more in.", mod: "Grey Day" },
           // things in the room
-          { re: /\boak\b/, h: 74, w: 0.8, C: 0.02, why: "Oak pulls it toward honey.", noun: "Oak" },
-          { re: /\bwalnut\b/, h: 52, w: 0.8, L: -0.08, C: 0.01, why: "Walnut wants something deeper beside it.", noun: "Walnut" },
-          { re: /\bpine\b|\bbirch\b/, h: 88, w: 0.5, L: 0.02, why: "Pale wood, so we kept it soft and a little yellow.", noun: "Pine" },
-          { re: /\bbricks?\b/, h: 40, w: 0.9, C: 0.03, why: "Brick pulls it toward clay.", noun: "Brick" },
-          { re: /\bterracotta\b|\bclay\b|\bsaltillo\b/, h: 46, w: 1, C: 0.04, why: "Terracotta underfoot, so the walls lean clay.", noun: "Clay" },
-          { re: /\bconcrete\b|\bcement\b|\bsteel\b/, h: 250, w: 0.25, C: -0.02, why: "Concrete wants a grey that is not cold.", noun: "Stone" },
-          { re: /\bwhite tiles?\b|\btiles?\b|\bmarble\b|\bporcelain\b/, L: 0.04, h: 220, w: 0.25, C: -0.008, why: "Hard white surfaces, so we cleaned it up.", noun: "Tile" },
-          { re: /\bbrass\b|\bgold\b|\bcopper\b/, h: 82, w: 0.5, C: 0.02, why: "Brass in the room, so a little gold in the wall.", noun: "Brass" },
-          { re: /\blinen\b|\bcotton\b|\bwool\b/, L: 0.03, h: 82, w: 0.35, C: -0.006, why: "Soft fabrics, so we kept it quiet and pale.", noun: "Linen" },
-          { re: /\bvelvet\b|\bleather\b/, L: -0.1, C: 0.03, why: "Velvet and leather can take a richer color.", noun: "Velvet" },
-          { re: /\bbooks?\b|\bshelves\b|\blibrary\b/, L: -0.05, h: 55, w: 0.3, why: "A wall of books reads better on something warm and low.", noun: "Library" },
-          { re: /\bplants?\b|\bferns?\b|\bgarden\b|\bleaves\b|\btrees?\b/, h: 135, w: 0.8, C: 0.025, why: "Plants in the room, so we let a little green in.", noun: "Fern" },
-          { re: /\bsea\b|\bocean\b|\bharbou?r\b|\bcoast\b|\blake\b|\bbay\b|\briver\b/, h: 222, w: 1.2, C: 0.02, why: "Water outside the window, so it borrows some of that blue.", noun: "Harbor" },
-          { re: /\bsand\b|\bbeach\b|\bdunes?\b/, h: 82, w: 0.5, L: 0.03, why: "Sandy, so a dry, pale warmth.", noun: "Dune" },
-          { re: /\bcoffee\b|\bespresso\b/, h: 55, w: 0.4, L: -0.12, why: "Coffee all day, so it went darker and warmer.", noun: "Coffee" },
-          { re: /\btea\b|\bkettle\b|\bsteam\b/, L: 0.04, C: -0.01, why: "Kettle on, so something light and clean.", noun: "Kettle" },
-          { re: /\bsmoke\b|\bfireplace\b|\bash\b/, C: -0.015, L: -0.04, h: 60, w: 0.2, why: "A fireplace, so we took it toward ash.", noun: "Ash" },
+          { re: /\boak\b/, h: 272, w: 0.9, why: "Honey oak looks best beside blue, so the wall goes that way." },
+          { re: /\bwalnut\b|\bmahogany\b/, h: 165, w: 0.9, L: -0.05, why: "Walnut is dark and red, so we put green next to it." },
+          { re: /\bpine\b|\bbirch\b|\bmaple\b/, h: 235, w: 0.8, L: 0.03, why: "Pale yellow wood, so a clear blue behind it." },
+          { re: /\bbricks?\b/, h: 158, w: 1, C: 0.02, why: "Brick is already red, so the wall goes green." },
+          { re: /\bterracotta\b|\bclay\b|\bsaltillo\b/, h: 3, w: 1.7, L: -0.03, C: 0.06, why: "Terracotta is already orange, so the wall goes pink beside it." },
+          { re: /\bbrown\b|\btan\b|\bbeige\b|\btaupe\b|\bkhaki\b|\bcamel\b/, h: 256, w: 0.9, C: 0.02, why: "There is enough brown in here, so we went blue." },
+          { re: /\bconcrete\b|\bcement\b|\bsteel\b/, h: 103, w: 0.9, C: 0.03, why: "Concrete is grey enough, so we gave it yellow." },
+          { re: /\btiles?\b|\bmarble\b|\bporcelain\b/, h: 200, w: 0.6, L: 0.03, why: "Hard white surfaces, so a clean aqua." },
+          { re: /\bbrass\b|\bgold\b|\bcopper\b/, h: 303, w: 0.9, why: "Warm metal glows against violet, so we went there." },
+          { re: /\blinen\b|\bcotton\b|\bwool\b/, L: 0.07, C: -0.05, why: "Soft fabrics, so we kept it light and quiet." },
+          { re: /\bleather\b/, h: 215, w: 0.9, C: 0.01, why: "Leather is warm and brown, so the wall goes cool behind it." },
+          { re: /\bwood(en)?\b(?! ?stove)|\btimber\b|\bteak\b|\bcedar\b/, h: 262, w: 0.8, why: "Wood is the orange in the room, so the wall goes blue." },
+          { re: /\bvelvet\b/, h: 348, w: 0.9, L: -0.08, C: 0.04, why: "Velvet can stand next to a rich color, so it gets one." },
+          { re: /\bbooks?\b|\bshelves\b|\blibrary\b/, h: 158, w: 0.6, L: -0.04, why: "Books bring every color, so one steady green behind them." },
+          { re: /\bplants?\b|\bferns?\b|\bgarden\b|\bleaves\b|\btrees?\b/, h: 104, w: 1, C: 0.03, why: "Plants already bring the green, so the wall goes yellow." },
+          { re: /\bsea\b|\bocean\b|\bharbou?r\b|\bcoast\b|\blake\b|\bbay\b|\briver\b|\bpool\b/, h: 246, w: 1.2, C: 0.02, why: "Water outside, so the wall borrows its blue." },
+          { re: /\bsand\b|\bbeach\b|\bdunes?\b|\bdeserts?\b/, h: 205, w: 0.8, L: 0.03, why: "Sand is warm and dry, so we brought the water in." },
+          { re: /\bpeon(y|ies)\b|\broses\b|\bbougainvillea\b|\bdahlias?\b|\bflowers?\b/, h: 354, w: 1.1, C: 0.04, why: "Flowers on the table, so the wall joins in." },
+          { re: /\bcoffee\b|\bespresso\b/, h: 5, w: 0.5, L: -0.03, why: "Coffee is brown enough, so we went rosy." },
+          { re: /\btea\b|\bkettle\b|\bsteam\b/, h: 165, w: 0.5, L: 0.04, why: "Kettle on, so something light and green." },
+          { re: /\bfireplace\b|\bfire\b|\bwood ?stove\b/, h: 280, w: 0.6, L: -0.04, why: "Fire is orange, so the wall stays blue around it." },
           // rooms
-          { re: /\bbedrooms?\b/, C: -0.01, L: -0.02, why: "Bedrooms stay calm, so we took the edge off.", k: "room" },
-          { re: /\bkitchens?\b/, L: 0.03, h: 85, w: 0.2, why: "Kitchens show every smudge, so we kept it a touch lighter.", k: "room" },
-          { re: /\bbath(room)?s?\b/, L: 0.04, h: 205, w: 0.2, why: "Bathrooms read fresher a little cool.", k: "room" },
-          { re: /\bhall(way)?s?\b|\bentry\b|\bstairs?\b|\bfoyer\b/, L: 0.04, why: "Halls are dark, so it went lighter.", k: "room" },
-          { re: /\bstudy\b|\boffice\b|\bden\b/, L: -0.05, C: -0.005, why: "A room for working, so nothing that shouts.", k: "room" },
-          { re: /\bnursery\b|\bkids?\b/, L: 0.06, C: -0.008, why: "A nursery stays soft and light.", k: "room" },
+          { re: /\bbedrooms?\b/, h: 302, w: 0.35, C: -0.02, why: "Bedrooms stay calm, so we took the edge off." },
+          { re: /\bkitchens?\b|\bgalley\b/, L: 0.02, h: 155, w: 0.3, why: "Kitchens show every smudge, so it went fresher and lighter." },
+          { re: /\bliving\b|\blounge\b/, h: 300, w: 0.25, why: "Living rooms get the evening, so a little violet." },
+          { re: /\bdining\b/, h: 0, w: 0.4, why: "Skin looks good at the table with some pink around." },
+          { re: /\bbath(room)?s?\b|\bshower\b/, h: 200, w: 0.5, L: 0.02, why: "Bathrooms read fresher a little cool." },
+          { re: /\bhall(way)?s?\b|\bentry\b|\bstairs?\b|\bfoyer\b/, h: 103, w: 0.5, L: 0.05, why: "Halls are dark, so we turned the light on." },
+          { re: /\bstudy\b|\boffice\b|\bdesk\b/, h: 160, w: 0.4, L: -0.03, why: "A room for working, so a green you can think in." },
+          { re: /\bnursery\b|\bkids?\b|\bbaby\b/, h: 170, w: 0.5, L: 0.07, C: -0.03, why: "A nursery stays soft and light." },
           // moods
-          { re: /\bcalm\b|\bquiet\b|\bsoft\b|\bgentle\b|\brestful\b/, C: -0.015, why: "You asked for calm, so we lowered the color.", mod: "Quiet" },
-          { re: /\bcozy\b|\bcosy\b|\bsnug\b|\bwarm\b/, L: -0.05, h: 58, w: 0.45, C: 0.01, why: "Cozy means warmer and a step deeper.", mod: "Low" },
-          { re: /\bbright\b|\bairy\b|\bfresh\b|\bopen\b/, L: 0.05, why: "Airy, so it went lighter.", mod: "Open" },
-          { re: /\bmoody\b|\bdark\b|\bdeep\b|\bdramatic\b/, L: -0.2, C: 0.01, why: "Moody, so we took it down hard.", mod: "Deep" },
-          { re: /\bbold\b|\bloud\b|\bhappy\b|\bfun\b/, C: 0.06, why: "You asked for bold, so it carries real color.", mod: "Loud" },
-          { re: /\bcool\b|\bcrisp\b|\bclean\b/, h: 225, w: 0.45, why: "Crisp, so it leans cool.", mod: "Crisp" },
+          { re: /\bcalm\b|\bquiet\b|\bsoft\b|\bgentle\b|\brestful\b/, L: 0.05, C: -0.05, why: "You asked for calm, so we lowered the color.", mod: "Quiet" },
+          { re: /\bcozy\b|\bcosy\b|\bsnug\b|\bwarm\b/, h: 5, w: 0.5, L: -0.03, C: 0.01, why: "Cozy, so it leans rosy and a step deeper.", mod: "Snug" },
+          { re: /\bbright\b|\bairy\b|\bfresh\b|\bopen\b/, L: 0.06, why: "Airy, so it went lighter.", mod: "Open" },
+          { re: /\bmoody\b|\bdark\b|\bdeep\b|\bdramatic\b/, L: -0.26, C: 0.03, why: "Moody, so we took it down hard.", mod: "Deep" },
+          { re: /\bbold\b|\bloud\b|\bhappy\b|\bfun\b/, C: 0.07, why: "Loud, so it carries all the color it can hold.", mod: "Loud" },
+          { re: /\bcool\b|\bcrisp\b|\bclean\b/, h: 215, w: 0.6, why: "Crisp, so it leans cool.", mod: "Crisp" },
           // named colors set the hue hard
-          { re: /\bsage\b/, h: 130, w: 3, cmin: 0.05, why: "Sage, like you said.", noun: "Sage" },
-          { re: /\bgreen\b|\bolive\b|\bmoss\b/, h: 125, w: 3, cmin: 0.07, why: "Green, like you said.", noun: "Moss" },
-          { re: /\bnavy\b/, h: 262, w: 3, cmin: 0.08, L: -0.3, why: "Navy, like you said.", noun: "Navy" },
-          { re: /\bblue\b/, h: 245, w: 3, cmin: 0.07, why: "Blue, like you said.", noun: "Slate" },
-          { re: /\bteal\b/, h: 195, w: 3, cmin: 0.07, why: "Teal, like you said.", noun: "Teal" },
-          { re: /\bpink\b|\bblush\b|\brose\b/, h: 15, w: 3, cmin: 0.05, L: 0.02, why: "Pink, like you said.", noun: "Blush" },
-          { re: /\bred\b|\brust\b/, h: 35, w: 3, cmin: 0.1, L: -0.1, why: "Red, like you said.", noun: "Rust" },
-          { re: /\borange\b/, h: 55, w: 3, cmin: 0.1, why: "Orange, like you said.", noun: "Marigold" },
-          { re: /\byellow\b|\bmustard\b|\bochre\b/, h: 90, w: 3, cmin: 0.09, why: "Yellow, like you said.", noun: "Ochre" },
-          { re: /\bplum\b|\bpurple\b|\bburgundy\b/, h: 345, w: 3, cmin: 0.07, L: -0.18, why: "Plum, like you said.", noun: "Plum" },
-          { re: /\blilac\b|\blavender\b/, h: 305, w: 3, cmin: 0.05, L: 0.04, why: "Lilac, like you said.", noun: "Lilac" },
-          { re: /\bwhite\b|\bcream\b/, L: 0.07, C: -0.012, why: "You want it pale, so it stays near white.", noun: "Cream" },
-          { re: /\bblack\b|\bcharcoal\b/, L: -0.42, C: -0.015, why: "Near black, like you said.", noun: "Coal" },
+          { re: /\bsage\b/, h: 145, w: 5, cmax: 0.07, L: 0.04, why: "Sage, like you said.", noun: "Sage" },
+          { re: /\bgreen\b|\bmoss\b/, h: 148, w: 5, cmin: 0.14, why: "Green, like you said." },
+          { re: /\bolive\b/, h: 122, w: 5, cmin: 0.11, why: "Olive, like you said.", noun: "Olive" },
+          { re: /\bnavy\b/, h: 264, w: 5, cmin: 0.12, L: -0.42, why: "Navy, like you said.", noun: "Navy" },
+          { re: /\bblue\b/, h: 254, w: 5, cmin: 0.14, why: "Blue, like you said." },
+          { re: /\bteal\b/, h: 196, w: 5, cmin: 0.1, L: -0.2, why: "Teal, like you said.", noun: "Teal" },
+          { re: /\bpink\b|\bblush\b|\brose\b/, h: 356, w: 5, cmin: 0.17, why: "Pink, like you said." },
+          { re: /\bred\b/, h: 19, w: 5, cmin: 0.2, L: -0.2, why: "Red, like you said.", noun: "Cherry" },
+          { re: /\borange\b|\btangerine\b|\bpumpkin\b|\bamber\b/, h: 18, w: 5, cmin: 0.17, L: -0.02, why: "Orange turns brown in shade, so we stopped at coral pink." },
+          { re: /\brust(y)?\b|\bcinnamon\b|\bcaramel\b/, h: 12, w: 5, cmin: 0.17, L: -0.03, why: "Rust turns brown in shade, so we kept only the pink in it." },
+          { re: /\bpeach\b|\bapricot\b|\bcoral\b|\bsalmon\b/, h: 16, w: 5, cmin: 0.13, L: 0.04, why: "Kept on the pink side, so it stays clear in shade." },
+          { re: /\byellow\b|\bmustard\b|\bochre\b/, h: 102, w: 5, cmin: 0.16, L: 0.1, why: "Yellow, like you said." },
+          { re: /\bplum\b|\bburgundy\b/, h: 340, w: 5, cmin: 0.12, L: -0.34, why: "Plum, like you said.", noun: "Plum" },
+          { re: /\bpurple\b|\bviolet\b/, h: 302, w: 5, cmin: 0.17, L: -0.22, why: "Purple, like you said." },
+          { re: /\blilac\b|\blavender\b/, h: 305, w: 5, cmin: 0.1, L: 0.05, why: "Lilac, like you said.", noun: "Lilac" },
+          { re: /\bwhite\b(?! (tiles?|marble|porcelain))|\bcream\b/, L: 0.2, C: -0.11, why: "You want it pale, so it stays near white." },
+          { re: /\bblack\b|\bcharcoal\b/, L: -0.5, C: -0.1, why: "Near black, like you said." },
         ];
 
-        const BASE = { L: 0.84, C: 0.026, h: 80, w: 0.5 };
+        // Every mix starts from the same clear blue. Your words move it.
+        const BASE = { L: 0.75, C: 0.14, h: 250, w: 0.22 };
+        // Name the color by what it is: hue band, then light, middle or deep.
+        const FAMILY = [
+          [12, "Peony", "Fuchsia", "Beet"], [30, "Guava", "Hibiscus", "Pomegranate"], [112, "Lemon", "Mimosa", "Olive"], [134, "Pear", "Lime", "Moss"], [172, "Mint", "Parrot", "Ivy"],
+          [214, "Mist", "Pool", "Lagoon"], [244, "Sky", "Bluebird", "Harbor"], [284, "Bluebell", "Cornflower", "Midnight"],
+          [318, "Lilac", "Jacaranda", "Iris"], [342, "Orchid", "Magenta", "Plum"], [361, "Peony", "Fuchsia", "Beet"],
+        ];
         function family(L, C, h) {
-          if (C < 0.03) return L > 0.86 ? "Plaster" : L > 0.6 ? "Putty" : L > 0.4 ? "Flint" : "Slate";
-          const fam = [
-            [25, "Rose"], [50, "Clay"], [72, "Biscuit"], [98, "Straw"], [120, "Olive"], [160, "Fern"],
-            [200, "Lichen"], [238, "Harbor"], [275, "Slate"], [325, "Heather"], [361, "Plum"],
-          ];
-          return fam.find(([max]) => h < max)[1];
+          if (C < 0.03) return L > 0.86 ? "Chalk" : L > 0.6 ? "Pebble" : L > 0.35 ? "Flint" : "Soot";
+          const f = FAMILY.find(([max]) => h < max);
+          return L > (h > 80 && h < 134 ? 0.93 : 0.785) ? f[1] : L > 0.56 ? f[2] : f[3];
         }
         const hash = (s) => {
           let x = 2166136261;
           for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619);
-          return (x >>> 0);
+          return x >>> 0;
         };
+        // Deep yellow is brown and deep coral is rust, so their shades borrow a neighbor: bottle green, wine.
+        const shadeHue = (h) => (h > 74 && h < 130 ? 160 : h > 10 && h <= 74 ? 4 : h);
+        const HOURS = Array.from({ length: 29 }, (_, i) => T0 + i / 2);
 
-        function mix(sentence) {
-          const text = (sentence || "").toLowerCase();
-          const hits = RULES.filter((r) => r.re.test(text));
-          let L = BASE.L,
-            C = BASE.C,
+        // Add the hits up, then make the sum a paint: no accidental brown, in gamut, and lettering that
+        // reads on it at every hour, in sun and in shade, for the way this room faces.
+        function resolve(hits, face) {
+          let { L, C } = BASE,
             hx = BASE.w * Math.cos((BASE.h * Math.PI) / 180),
             hy = BASE.w * Math.sin((BASE.h * Math.PI) / 180),
-            cmin = 0;
+            cmin = 0,
+            cmax = 1;
           for (const r of hits) {
             L += r.L || 0;
             C += r.C || 0;
@@ -667,44 +964,134 @@
               hy += r.w * Math.sin((r.h * Math.PI) / 180);
             }
             if (r.cmin) cmin = Math.max(cmin, r.cmin);
+            if (r.cmax) cmax = Math.min(cmax, r.cmax);
           }
           let h = ((Math.atan2(hy, hx) * 180) / Math.PI + 360) % 360;
-          C = Math.min(0.17, Math.max(0.008, Math.max(C, cmin)));
-          L = Math.min(0.95, Math.max(0.26, L));
-
-          // Lettering must read on the wall as drawn, not on the flat color: the finish lightens it up to
-          // FINISH toward white (top left, light ink's worst case) and darkens it as much toward black
-          // (bottom right, dark ink's worst case). Push lightness out of the middle band until one ink
-          // clears 4.6:1 against its worst case.
-          let lin, Y, onDark, onLight;
-          for (let i = 0; i < 60; i++) {
-            const c = fit(L, C, h);
-            lin = oklchToLinear(L, c, h);
-            Y = lum(lin);
-            const g = lin.map((v) => toGam(Math.min(1, Math.max(0, v))));
-            const lighter = lum(g.map((v) => toLin(v * (1 - FINISH) + FINISH)));
-            const darker = lum(g.map((v) => toLin(v * (1 - FINISH))));
-            onDark = ratio(darker, Ldark);
-            onLight = ratio(lighter, Llight);
-            if (Math.max(onDark, onLight) >= 4.6) {
-              C = c;
-              break;
-            }
-            L += L >= 0.6 ? 0.006 : -0.006;
+          C = clamp(Math.min(Math.max(C, cmin), cmax), 0.012, 0.25);
+          L = clamp(L, 0.24, 0.95);
+          let bent = "";
+          if (h > 24 && h < 94) {
+            // Orange, rust, tan and brown: never, whatever was said.
+            bent = h < 58 ? "That added up to orange, which turns brown in shade, so we bent it to coral." : "That added up to gold, which turns brown in shade, so we bent it to clear yellow.";
+            h = h < 58 ? 18 : 102;
           }
-          const hex = hexOf(lin);
-          const ink = onDark >= onLight ? DARK : LIGHT;
-
-          const strength = (r) => (r.w || 0) + Math.abs(r.L || 0) * 6 + Math.abs(r.C || 0) * 12 + (r.cmin ? 3 : 0);
-          const ranked = [...hits].sort((a, b) => strength(b) - strength(a));
-          const mod = ranked.find((r) => r.mod)?.mod;
-          const noun = ranked.find((r) => r.noun)?.noun || family(L, C, h);
-          const name = mod && mod !== noun ? `${mod} ${noun}` : noun;
-          const why = ranked.slice(0, 3).map((r) => r.why);
-          if (!why.length) why.push("Nothing to go on yet, so a warm off-white. Tell us which way the windows face.");
-          const no = 100 + (hash(text.trim()) % 900);
-          return { hex, ink, name, why, no, lrv: Math.round(Y * 100), L, C, h };
+          if (h > 90 && h < 118 && C > 0.06) {
+            if (L > 0.6) (L = Math.max(L, 0.9)), (h = clamp(h, 100, 104)); // yellow only looks yellow when it is light
+            else {
+              h = 142; // and goes muddy when it is dark, so deep ones turn green
+              bent = "Yellow turns muddy this deep, so we bent it to green.";
+            }
+          }
+          if (h > 138 && h < 232) C = Math.min(C, 0.118); // greens and aquas past this look like a screen, not paint
+          const dark = linOf(0.19, Math.min(C, 0.07), shadeHue(h)),
+            light = linOf(0.975, Math.min(C, 0.018), h);
+          let lin, rd, rl;
+          for (let i = 0; i < 80; i++) {
+            lin = linOf(L, C, h);
+            const can = { lin, L, C: fit(L, C, h), h };
+            rd = rl = 99;
+            for (const t of HOURS) {
+              const v = shadeLevel(t, face);
+              for (const [m, g] of [[v.sky, 0], [v.sun, 0], [v.sun, GLOSS.Satin]]) {
+                const y = lum(under(can, m, g));
+                rd = Math.min(rd, ratio(y * 0.97, lum(dark))); // 3 percent for the roller's stipple
+                rl = Math.min(rl, ratio(y * 1.03, lum(light)));
+              }
+            }
+            const y = lum(lin); // the can itself, in plain light
+            rd = Math.min(rd, ratio(y, lum(dark)));
+            rl = Math.min(rl, ratio(y, lum(light)));
+            if (Math.max(rd, rl) >= 4.6) break;
+            L += L >= 0.61 ? 0.006 : -0.006;
+          }
+          C = fit(L, C, h);
+          const onDark = rd >= rl;
+          return { lin, bent, sh: shadeHue(h), hex: hexOf(lin), L, C, h, ink: hexOf(onDark ? dark : light), inkDark: onDark, holds: Math.max(rd, rl), lrv: Math.round(lum(lin) * 100) };
         }
+
+        const reach = (r) => (r.w || 0) + Math.abs(r.L || 0) * 5 + Math.abs(r.C || 0) * 6;
+        // Distance between two mixes in OKLab.
+        const apart = (a, b) => {
+          const xy = (c) => [c.C * Math.cos((c.h * Math.PI) / 180), c.C * Math.sin((c.h * Math.PI) / 180)];
+          const [p, q] = [xy(a), xy(b)];
+          return Math.hypot(a.L - b.L, p[0] - q[0], p[1] - q[1]);
+        };
+        function mix(sentence) {
+          const text = compass(sentence || "");
+          const face = facing(text);
+          const hits = RULES.map((r) => ({ ...r, word: text.match(r.re)?.[0] }))
+            .filter((r) => r.word)
+            .sort((a, b) => reach(b) - reach(a));
+          const c = resolve(hits, face);
+          const mod = hits.find((r) => r.mod)?.mod;
+          // A color you named keeps its name only if the mix still is that color.
+          const kept = hits.find((r) => r.noun && Math.abs(((c.h - r.h + 540) % 360) - 180) < 18 && ((r.L || 0) < -0.15 ? c.L < 0.6 : c.L > 0.45 || r.noun === "Olive"));
+          const noun = kept?.noun || family(c.L, c.C, c.h);
+          const name = mod ? `${mod} ${noun}` : noun;
+          const why = hits.slice(0, 3).map((r) => r.why);
+          if (c.bent) why[0] = `${why[0]} ${c.bent}`;
+          if (!why.length) why.push("Nothing to go on yet, so this is the blue every mix starts from. Say which way it faces, when you use it and what is in it.");
+          // The same sum, one word at a time, quietest first. Words too small to see share a row with the next.
+          const order = [...hits].reverse();
+          const steps = [];
+          let from = resolve([], face);
+          order.forEach((r, i) => {
+            const to = i === order.length - 1 ? c : resolve(order.slice(0, i + 1), face);
+            steps.push({ words: [r.word], whys: [to.bent && to.bent !== from.bent ? `${r.why} ${to.bent}` : r.why], from, to });
+            from = to;
+          });
+          while (steps.length > 1) {
+            const seen = steps.map((x) => apart(x.from, x.to));
+            const i = seen.indexOf(Math.min(...seen));
+            if (seen[i] > 0.045 && steps.length <= 5) break;
+            const j = i === steps.length - 1 || (i > 0 && seen[i - 1] < seen[i + 1]) ? i - 1 : i; // join the quieter neighbor
+            const [p, q] = steps.splice(j, 2);
+            steps.splice(j, 0, { words: [...p.words, ...q.words], whys: [...p.whys, ...q.whys], from: p.from, to: q.to });
+          }
+          return { ...c, name, why, steps, face, no: 100 + (hash(text.trim()) % 900) };
+        }
+
+        // The page's own colors: strong tints and deep shades of the mix.
+        function scheme(c) {
+          const L = c.L > 0.5 ? 0.31 : clamp(c.L - 0.15, 0.13, 0.3);
+          const yellow = c.sh === 160 && c.h < 130;
+          const C = Math.max(c.C, 0.05);
+          return {
+            paint: c.hex,
+            ink: c.ink,
+            "on-ink": hexOf(c.inkDark ? linOf(0.955, Math.min(c.C, 0.03), c.sh) : linOf(0.2, Math.min(c.C, 0.07), c.sh)),
+            tint: hexOf(yellow ? linOf(0.955, Math.min(c.C, 0.12), 109) : linOf(0.89, Math.min(C * 0.55, 0.1), c.sh)),
+            pale: hexOf(yellow ? linOf(0.985, 0.02, 160) : linOf(0.96, Math.min(C * 0.25, 0.035), c.sh)),
+            deep: hexOf(linOf(L, clamp(c.C * 0.8, 0.045, 0.14), c.sh)),
+            dark: hexOf(linOf(0.2, Math.min(c.C, 0.07), c.sh)),
+          };
+        }
+
+        /* ---------- The patch: sun through one long high window ---------- */
+        // It enters on one side as the sun arrives at the window, crosses, and leaves on the other. Low sun
+        // throws it long and flat; high sun throws it short and steep. `floor` keeps it above small lettering.
+        function patch(w, h, s, count = 3, floor = Infinity) {
+          if (s.on < 0.02) return [];
+          const p = clamp(s.phi / 90, -1, 1);
+          const span = Math.max(w, h * 0.85);
+          const len = span * (0.42 + 0.36 * s.low);
+          const tall = h * (0.6 + 0.3 * (1 - s.low));
+          const mid = w * (0.44 + 0.5 * p);
+          const top = h * (0.05 + 0.1 * (1 - s.low));
+          const lean = h * (0.16 + 0.75 * p);
+          const fall = 0.05 + 0.2 * p;
+          const bar = Math.max(6, len * 0.018);
+          const low = Math.max(top + tall - (len * fall) / 2, top + tall + (len * fall) / 2);
+          const fit = Math.min(1, floor / low);
+          const at = (u, v) => [mid + (u - 0.5) * len + (v - 0.5) * lean, (top + v * tall + (u - 0.5) * len * fall) * fit];
+          const each = (len - (count - 1) * bar) / count / len;
+          return Array.from({ length: count }, (_, i) => {
+            const a = i * (each + bar / len);
+            return [at(a, 0), at(a + each, 0), at(a + each, 1), at(a, 1)];
+          });
+        }
+        const pathOf = (panes) =>
+          panes.length ? `path("${panes.map((q) => "M" + q.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") + "Z").join("")}")` : "inset(100%)";
 
         /* ---------- The wall: roller passes on the column grid ---------- */
         const wall = $("#wall");
@@ -713,6 +1100,7 @@
         let W = 0,
           H = 0,
           dpr = 1;
+        let hour = 17.5;
         let current = null; // color on the wall now
         let roll = null; // { to, bands, t0 }
         let raf = 0;
@@ -725,9 +1113,8 @@
           const img = n.createImageData(160, 160);
           for (let i = 0; i < img.data.length; i += 4) {
             const v = Math.random();
-            const light = v > 0.5;
-            img.data[i] = img.data[i + 1] = img.data[i + 2] = light ? 255 : 0;
-            img.data[i + 3] = Math.abs(v - 0.5) * 2 * 14;
+            img.data[i] = img.data[i + 1] = img.data[i + 2] = v > 0.5 ? 255 : 0;
+            img.data[i + 3] = Math.abs(v - 0.5) * 2 * 11;
           }
           n.putImageData(img, 0, 0);
         }
@@ -751,8 +1138,8 @@
           const g = parseFloat(getComputedStyle(root).getPropertyValue("--gutter")) || 16;
           return spans.map((s, i) => {
             const r = s.getBoundingClientRect();
-            const x0 = i === 0 ? 0 : r.left - wr.left - g / 2 - 3;
-            const x1 = i === spans.length - 1 ? W : r.right - wr.left + g / 2 + 3;
+            const x0 = i === 0 ? -10 : r.left - wr.left - g / 2 - 3;
+            const x1 = i === spans.length - 1 ? W + 10 : r.right - wr.left + g / 2 + 3;
             return { x0, x1 };
           });
         }
@@ -777,79 +1164,71 @@
           STAGGER = 105,
           SHEEN = 1500;
 
-        function bandPath(b, p) {
+        // k scales the ragged edge: 1 while the pass is fresh, 0 once the paint has flowed together.
+        function bandPath(b, p, rag) {
           const step = 24;
           const n = Math.ceil(H / step) + 1;
-          const reach = p * (H + 40) - 20;
+          const reachY = p * (H + 40) - 20;
           ctx.beginPath();
+          const k = 10;
+          const l = (i) => b.x0 + b.l[i] * rag,
+            r = (i) => b.x1 - b.r[i] * rag;
           if (b.down) {
-            ctx.moveTo(b.x0 + b.l[0], -2);
-            for (let i = 0; i < n && i * step < reach; i++) ctx.lineTo(b.x0 + b.l[i], i * step);
-            // leading edge: a soft, uneven bead of wet paint
-            const k = 10;
-            for (let j = 0; j <= k; j++) {
-              const x = b.x0 + ((b.x1 - b.x0) * j) / k;
-              ctx.lineTo(x, reach + b.lead[j] + Math.sin((j / k) * Math.PI) * 6);
-            }
-            for (let i = Math.min(n - 1, Math.floor(reach / step)); i >= 0; i--) ctx.lineTo(b.x1 - b.r[i], i * step);
-            ctx.lineTo(b.x1 - b.r[0], -2);
+            ctx.moveTo(l(0), -2);
+            for (let i = 0; i < n && i * step < reachY; i++) ctx.lineTo(l(i), i * step);
+            for (let j = 0; j <= k; j++) ctx.lineTo(b.x0 + ((b.x1 - b.x0) * j) / k, reachY + b.lead[j] + Math.sin((j / k) * Math.PI) * 6);
+            for (let i = Math.min(n - 1, Math.floor(reachY / step)); i >= 0; i--) ctx.lineTo(r(i), i * step);
+            ctx.lineTo(r(0), -2);
           } else {
-            const top = H - reach;
-            ctx.moveTo(b.x0 + b.l[n - 1], H + 2);
-            for (let i = n - 1; i >= 0 && i * step > top; i--) ctx.lineTo(b.x0 + b.l[i], i * step);
-            const k = 10;
-            for (let j = 0; j <= k; j++) {
-              const x = b.x0 + ((b.x1 - b.x0) * j) / k;
-              ctx.lineTo(x, top - b.lead[j] - Math.sin((j / k) * Math.PI) * 6);
-            }
-            for (let i = Math.max(0, Math.ceil(top / step)); i < n; i++) ctx.lineTo(b.x1 - b.r[i], i * step);
-            ctx.lineTo(b.x1 - b.r[n - 1], H + 2);
+            const top = H - reachY;
+            ctx.moveTo(l(n - 1), H + 2);
+            for (let i = n - 1; i >= 0 && i * step > top; i--) ctx.lineTo(l(i), i * step);
+            for (let j = 0; j <= k; j++) ctx.lineTo(b.x0 + ((b.x1 - b.x0) * j) / k, top - b.lead[j] - Math.sin((j / k) * Math.PI) * 6);
+            for (let i = Math.max(0, Math.ceil(top / step)); i < n; i++) ctx.lineTo(r(i), i * step);
+            ctx.lineTo(r(n - 1), H + 2);
           }
           ctx.closePath();
         }
 
-        function finish() {
-          // Light from the window side and a faint floor shadow, so it reads as a wall in a room.
-          const g = ctx.createLinearGradient(0, 0, W, H);
-          g.addColorStop(0, "rgba(255,255,255,0.10)");
-          g.addColorStop(0.55, "rgba(255,255,255,0)");
-          g.addColorStop(1, "rgba(0,0,0,0.10)");
-          ctx.fillStyle = g;
+        // One paint under the light of this hour: shade edge to edge, then the sun.
+        function lightOn(c, face) {
+          const v = shadeLevel(hour, face);
+          ctx.fillStyle = hexOf(under(c, v.sky));
           ctx.fillRect(0, 0, W, H);
-          ctx.fillStyle = napPattern;
-          ctx.fillRect(0, 0, W, H);
+          const panes = patch(W, H, v.s);
+          if (!panes.length) return;
+          ctx.fillStyle = hexOf(under(c, v.sun));
+          ctx.beginPath();
+          for (const q of panes) {
+            q.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+            ctx.closePath();
+          }
+          ctx.fill();
         }
 
         function draw(now) {
-          ctx.clearRect(0, 0, W, H);
-          ctx.fillStyle = current ? current.hex : "#ebe7df";
-          ctx.fillRect(0, 0, W, H);
+          const face = chosen ? chosen.face : current.face;
+          lightOn(current, face);
           if (roll) {
             const t = now - roll.t0;
             for (const b of roll.bands) {
-              const p = Math.min(1, Math.max(0, (t - b.delay) / PASS));
+              const p = clamp((t - b.delay) / PASS, 0, 1);
               if (p <= 0) continue;
-              bandPath(b, easeInOut(p));
-              ctx.fillStyle = roll.to.hex;
-              ctx.fill();
+              ctx.save();
+              bandPath(b, easeInOut(p), 1 - smooth(0, 700, t - b.delay - PASS * 0.8));
+              ctx.clip();
+              lightOn(roll.to, face);
               // wet sheen: a lighter wash down the fresh pass that dries off
-              const age = t - b.delay;
-              const wet = Math.max(0, 1 - Math.max(0, age - PASS * 0.4) / SHEEN);
+              const wet = Math.max(0, 1 - Math.max(0, t - b.delay - PASS * 0.4) / SHEEN);
               if (wet > 0) {
-                ctx.save();
-                ctx.clip();
-                const sg = ctx.createLinearGradient(b.x0, 0, b.x1, 0);
-                sg.addColorStop(0, `rgba(255,255,255,${0.02 * wet})`);
-                sg.addColorStop(0.35, `rgba(255,255,255,${0.16 * wet})`);
-                sg.addColorStop(0.6, `rgba(255,255,255,${0.04 * wet})`);
-                sg.addColorStop(1, `rgba(0,0,0,${0.06 * wet})`);
-                ctx.fillStyle = sg;
-                ctx.fillRect(b.x0, 0, b.x1 - b.x0, H);
-                ctx.restore();
+                ctx.fillStyle = `rgba(255,255,255,${0.16 * wet})`;
+                ctx.fillRect(b.x0 + (b.x1 - b.x0) * 0.2, 0, (b.x1 - b.x0) * 0.22, H);
               }
+              ctx.restore();
             }
           }
-          finish();
+          ctx.fillStyle = napPattern;
+          ctx.fillRect(0, 0, W, H);
         }
 
         function tick(now) {
@@ -859,7 +1238,7 @@
           const last = roll.bands.reduce((m, b) => Math.max(m, b.delay), 0);
           if (!roll.flipped && t > last * 0.5 + PASS * 0.5) {
             roll.flipped = true;
-            setInk(roll.to);
+            dress(roll.to);
           }
           if (t > last + PASS + SHEEN) {
             current = roll.to;
@@ -869,19 +1248,23 @@
           }
           raf = requestAnimationFrame(tick);
         }
+        const redraw = () => {
+          if (!roll) draw(performance.now());
+        };
 
-        function setInk(c) {
-          root.style.setProperty("--on-wall", c.ink);
-          root.style.setProperty("--wall", c.hex);
+        function dress(c) {
+          for (const [k, v] of Object.entries(scheme(c))) root.style.setProperty(`--${k}`, v);
+          for (const el of document.querySelectorAll("[data-plane]")) el.mix = c;
+          sunlight();
         }
 
         function paint(c) {
           cancelAnimationFrame(raf);
           if (roll) current = roll.to; // a new mix lands on top of the last one
-          if (reduce || !current) {
+          if (reduce) {
             roll = null;
             current = c;
-            setInk(c);
+            dress(c);
             draw(performance.now());
             return;
           }
@@ -890,7 +1273,7 @@
         }
 
         // Passes for the current wall size. Called again on resize so a roll keeps going when the wall
-        // grows or shrinks under it (on phones the card's reasons can change its height mid-roll).
+        // grows or shrinks under it.
         function bands(c) {
           const n = Math.ceil(H / 24) + 2;
           return columns().map((col, i) => ({
@@ -903,36 +1286,161 @@
           }));
         }
 
-        /* ---------- The chip, the bag, the words ---------- */
+        /* ---------- The day ---------- */
+        const day = $("#day"),
+          pill = $("#pill"),
+          rail = $(".rail");
+        const clock = (t) => {
+          const m = Math.round(t * 6) * 10;
+          const h = Math.floor(m / 60);
+          return `${((h + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+        };
+        // The hours when direct sun reaches this room.
+        function sunHours(face) {
+          const out = [];
+          for (let i = 0; i <= 84; i++) {
+            const t = T0 + i / 6;
+            if (sun(t, face).on > 0.12) {
+              const l = out[out.length - 1];
+              if (l && i - l.i === 1) (l.b = t), (l.i = i);
+              else out.push({ a: t, b: t, i });
+            }
+          }
+          return out;
+        }
+        function describe(face, spans) {
+          if (face.name === "none") return "No window, so the light never moves. This is lamplight.";
+          const who = face.name ? face.name[0].toUpperCase() + face.name.slice(1) + " window." : "No direction given, so this is a south window.";
+          const parts = spans.map((s) => (s.a <= T0 ? `until ${clock(s.b)}` : s.b >= T1 - 0.01 ? `from ${clock(s.a)} to sunset` : `from ${clock(s.a)} to ${clock(s.b)}`));
+          return `${who} Sun on the wall ${parts.join(", then ")}.`;
+        }
+        function placePill() {
+          const k = (hour - T0) / (T1 - T0);
+          pill.style.transform = `translateX(${k * (day.clientWidth - pill.offsetWidth)}px)`;
+          $("#clock").textContent = clock(hour);
+        }
+        function showDay() {
+          const face = chosen.face;
+          const spans = sunHours(face);
+          $("#light").textContent = describe(face, spans);
+          const w = day.clientWidth;
+          const half = pill.offsetWidth / 2;
+          const px = (t) => half + ((t - T0) / (T1 - T0)) * (w - 2 * half);
+          rail.replaceChildren(
+            ...spans.map((s) => {
+              const i = document.createElement("i");
+              const a = s.a <= T0 ? 0 : px(s.a),
+                b = s.b >= T1 - 0.01 ? w : px(s.b);
+              i.style.cssText = `left:${a}px;width:${b - a}px`;
+              return i;
+            })
+          );
+          placePill();
+        }
+        function setHour(t) {
+          hour = clamp(t, T0, T1);
+          const s = sun(hour, chosen.face);
+          root.style.setProperty("--wd", (75 + (innerWidth < 640 ? 17 : 25) * s.on * clamp(s.low * 1.25, 0.12, 1)).toFixed(1));
+          day.setAttribute("aria-valuetext", `${clock(hour)}, ${s.on > 0.12 ? "sun on the wall" : "even light"}`);
+          placePill();
+          redraw();
+          sunlight();
+        }
+
+        // Everything below the hero stands in the same hour.
+        let finish = "Flat";
+        const turned = $("[data-turn]");
+        let turnedTop = null;
+        function sunlight() {
+          if (!chosen) return;
+          const v = shadeLevel(hour, chosen.face);
+          for (const el of document.querySelectorAll("[data-plane]")) {
+            if (!el.mix) continue;
+            el.style.setProperty("--sh", hexOf(under(el.mix, v.sky)));
+            el.style.setProperty("--li", hexOf(under(el.mix, v.sun, el.dataset.plane === "gloss" ? GLOSS[finish] : 0)));
+            const small = el.querySelector("[data-small]");
+            const floor = small.getBoundingClientRect().top - el.getBoundingClientRect().top - 14;
+            el.querySelector(".sun").style.clipPath = pathOf(patch(el.clientWidth, el.clientHeight, v.s, 3, floor));
+          }
+          // One band of sun per row of walls, held above the captions. Stacked on a phone, it runs down the right side.
+          const boxes = weeks.map((w) => ({ w, r: w.el.getBoundingClientRect(), t: w.words.getBoundingClientRect().top }));
+          const stacked = boxes[0].r.top !== boxes[1].r.top;
+          for (const { w, r } of boxes) {
+            const row = stacked ? boxes : boxes.filter((o) => Math.abs(o.r.top - r.top) < 2);
+            const x0 = Math.min(...row.map((o) => o.r.left)),
+              x1 = Math.max(...row.map((o) => o.r.right)),
+              y0 = row[0].r.top,
+              y1 = Math.max(...row.map((o) => o.r.bottom));
+            const left = stacked ? x0 + (x1 - x0) * 0.66 : x0;
+            const floor = stacked ? Infinity : Math.min(...row.map((o) => o.t)) - y0 - 14;
+            w.el.style.setProperty("--sh", hexOf(under(w.c, v.sky)));
+            w.el.style.setProperty("--li", hexOf(under(w.c, v.sun)));
+            w.sun.style.cssText = `inset:auto;left:${left - r.left}px;top:${y0 - r.top}px;width:${x1 - left}px;height:${y1 - y0}px`;
+            let band = patch(x1 - left, y1 - y0, v.s, 3, floor);
+            if (stacked && band.length) {
+              // Six low walls: the band runs down the right side, clear of the lettering, and leans with the sun.
+              const R = x1 - left,
+                p = clamp(v.s.phi / 90, -1, 1);
+              const a = R * (0.24 + 0.12 * p),
+                lean = R * (0.1 + 0.55 * p);
+              band = [[[a - lean / 2, 0], [a + R * 0.5 - lean / 2, 0], [a + R * 0.5 + lean / 2, y1 - y0], [a + lean / 2, y1 - y0]]];
+            }
+            w.sun.style.clipPath = pathOf(band);
+          }
+          // On the address the light fills the strip top to bottom, so only its slanted sides cut the letters.
+          const [tw, th] = [turned.clientWidth, turned.clientHeight];
+          if (turnedTop) turnedTop.style.clipPath = pathOf(patch(tw, th, v.s, 1).map((q) => q.map(([x], i) => [x, i < 2 ? 0 : th])));
+        }
+
+        /* ---------- The words, the bag ---------- */
         let chosen = null;
         const say = (s) => {
           $("#say").textContent = s;
         };
         function show(c) {
-          chosen = c;
-          root.style.setProperty("--chip", c.hex);
-          $("#chip-name").textContent = c.name;
-          $("#chip-no").textContent = `No. ${c.no}`;
-          $("#chip-lrv").textContent = c.lrv;
-          $("#buy-name").textContent = c.name;
-          const ul = $("#chip-why");
-          ul.replaceChildren(
-            ...c.why.map((w) => {
+          $("#name").textContent = c.name;
+          $("#no").textContent = c.no;
+          $("#lrv").textContent = c.lrv;
+          $("#why").textContent = c.why[0];
+          $("#reads-name").textContent = c.name;
+          $("#reads-why").textContent = `Then we check that lettering reads on it, in the brightest sun and the deepest shade, so a kid's name painted on top stays legible. ${c.name} holds ${c.inkDark ? "dark" : "light"} letters at ${(Math.floor(c.holds * 10) / 10).toFixed(1)} to 1 or better, all day.`;
+          $("#did").textContent = c.steps.length ? "This is what yours did." : "Yours has not moved it yet.";
+          if (!c.steps.length) {
+            const li = document.createElement("li");
+            li.className = "px-(--margin) py-16 text-center lg:py-24";
+            li.style.cssText = `background:${c.hex};color:${c.ink}`;
+            li.innerHTML = `<p class="tight mx-auto max-w-[17ch] text-word">Still the first blue.</p><p class="mx-auto mt-5 max-w-[44ch] text-lead">We could not find a room in that. Tell us which way it faces, when you use it and what is in it, and the color starts to move.</p><button type="button" class="btn mt-7" data-retell>Tell us about the room</button>`;
+            const b = li.querySelector("button");
+            b.style.cssText = `background:${c.ink};color:${c.hex}`;
+            b.style.setProperty("--ring", c.ink);
+            $("#steps").replaceChildren(li);
+          } else
+          $("#steps").replaceChildren(
+            ...c.steps.map((s) => {
               const li = document.createElement("li");
-              li.textContent = w;
+              li.className = "step";
+              li.innerHTML = `<div class="from tight text-word"><span class="min-w-0 [overflow-wrap:anywhere]"></span></div><div class="to"><p class="max-w-[30ch] font-medium text-[clamp(15px,10px+1.15vw,27px)] leading-[1.25]"></p></div>`;
+              li.children[0].style.cssText = `background:${s.from.hex};color:${s.from.ink}`;
+              li.children[1].style.cssText = `background:${s.to.hex};color:${s.to.ink}`;
+              li.style.background = s.from.hex;
+              const w = li.querySelector("span");
+              const words = s.words.join(", ");
+              w.textContent = words;
+              if (words.length > 11) w.style.fontSize = "0.6em";
+              li.querySelector("p").textContent = s.whys.slice(-2).join(" ");
               return li;
             })
           );
-          if (window.Motion && !reduce) {
-            Motion.animate("#chip-name, #chip-why li", { opacity: [0, 1], y: [6, 0] }, { duration: 0.4, delay: Motion.stagger(0.06), ease: [0.22, 1, 0.36, 1] });
-          }
+          if (window.Motion && !reduce) Motion.animate("#name", { fontStretch: ["100%", "75%"] }, { duration: 0.5, ease: [0.22, 1, 0.36, 1] });
         }
 
         function mixFrom(sentence, { announce = true } = {}) {
           const c = mix(sentence);
+          chosen = c;
           paint(c);
-          const land = reduce ? 0 : 520;
-          setTimeout(() => show(c), land);
+          setHour(hour);
+          showDay();
+          setTimeout(() => chosen === c && (show(c), sunlight()), reduce ? 0 : 520);
           if (announce) say(`Mixed ${c.name}, number ${c.no}. ${c.why.join(" ")}`);
           try {
             const u = new URL(location.href);
@@ -945,8 +1453,7 @@
         const room = $("#room");
         $("#mixer").addEventListener("submit", (e) => {
           e.preventDefault();
-          const s = room.value.trim() || room.placeholder;
-          mixFrom(s);
+          mixAndLight(room.value.trim());
         });
         room.addEventListener("keydown", (e) => {
           if (e.key === "Enter" && !e.shiftKey) {
@@ -954,7 +1461,57 @@
             $("#mixer").requestSubmit();
           }
         });
+        $("#examples").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          room.value = b.textContent;
+          pick(b.textContent);
+        });
+        // Roll it where the visitor can see it.
+        function pick(s) {
+          if (wall.getBoundingClientRect().bottom > innerHeight * 0.3) return mixAndLight(s);
+          scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          setTimeout(() => mixAndLight(s), reduce ? 0 : 620);
+        }
 
+        // Let the day run to an hour. A drag stops it.
+        let sweep = 0;
+        function runTo(target, wait, ms) {
+          cancelAnimationFrame(sweep);
+          day.value = target;
+          if (reduce) return setHour(target);
+          const a = hour,
+            t0 = performance.now() + wait;
+          const run = (now) => {
+            const k = clamp((now - t0) / ms, 0, 1);
+            if (k > 0) setHour(mixN(a, target, 1 - (1 - k) ** 3));
+            if (k < 1) sweep = requestAnimationFrame(run);
+          };
+          sweep = requestAnimationFrame(run);
+        }
+        // A new room may have no sun at this hour. Move the day to when it does.
+        function findSun(face, at) {
+          if (sun(at, face).on > 0.6) return at;
+          const span = sunHours(face).sort((p, q) => q.b - q.a - (p.b - p.a))[0];
+          return span ? Math.round((span.a + (span.b - span.a) * 0.6) * 6) / 6 : at;
+        }
+        function mixAndLight(s) {
+          const at = Number(day.value);
+          const c = mixFrom(s);
+          const best = findSun(c.face, at);
+          if (best !== at) runTo(best, 900, 1600);
+        }
+
+        day.addEventListener("input", () => {
+          cancelAnimationFrame(sweep);
+          setHour(Number(day.value));
+        });
+
+        const FINISH = {
+          Flat: "Flat drinks the light and hides a bumpy wall.",
+          Eggshell: "Eggshell gives a little of the sun back. Good for halls.",
+          Satin: "Satin throws the sun around and wipes clean. Good for kitchens.",
+        };
         let bag = 0;
         document.addEventListener("click", (e) => {
           const add = e.target.closest("[data-add]");
@@ -962,85 +1519,122 @@
             bag++;
             $("#bag-n").textContent = bag;
             $("#bag").setAttribute("aria-label", `Bag, ${bag} item${bag === 1 ? "" : "s"}`);
-            say(`Added ${add.dataset.add === "sample" ? "a sample pot" : "a gallon"} of ${chosen.name}.`);
-            if (window.Motion && !reduce) Motion.animate("#bag-n", { scale: [1.35, 1] }, { duration: 0.35, ease: [0.34, 1.56, 0.64, 1] });
+            const what = add.dataset.add === "sample" ? "a sample pot" : `a gallon in ${finish.toLowerCase()}`;
+            say(`Added ${what} of ${chosen.name}.`);
+            const was = (add.dataset.label ||= add.textContent.trim());
+            add.style.minWidth = `${add.offsetWidth}px`;
+            add.textContent = "Added";
+            clearTimeout(add.back);
+            add.back = setTimeout(() => (add.textContent = was), 1400);
+          }
+          if (e.target.closest("[data-retell]")) {
+            room.focus();
+            room.select();
           }
           const seg = e.target.closest(".seg button");
-          if (seg) for (const b of seg.parentElement.children) b.setAttribute("aria-pressed", String(b === seg));
+          if (seg) {
+            for (const b of seg.parentElement.children) b.setAttribute("aria-pressed", String(b === seg));
+            finish = seg.textContent.trim();
+            $("#finish").textContent = FINISH[finish];
+            sunlight();
+          }
         });
 
         /* ---------- Mixed this week ---------- */
         const WEEK = [
-          "West kitchen, terracotta floor, dinners with friends.",
           "North bedroom, grey mornings, a lot of old oak.",
-          "Bathroom with no window and white tile.",
-          "Small study, walnut desk, mostly at night, moody.",
           "Hallway full of plants that gets the morning sun.",
+          "Dining room facing west, peonies, dinners with friends.",
+          "Bathroom, white tile, one small east window.",
+          "Small den, velvet sofa, mostly at night, moody.",
           "Living room by the harbor, big windows, calm.",
         ];
         const list = $("#recent");
-        WEEK.forEach((s, i) => {
+        const weeks = WEEK.map((s) => {
           const c = mix(s);
           const li = document.createElement("li");
-          li.className = "col-span-2 sm:col-span-2 lg:col-span-2";
-          li.dataset.reveal = String(i % 4);
+          li.className = "plane";
+          li.style.color = c.ink;
+          li.style.setProperty("--ring", c.ink);
           li.innerHTML = `
-            <button type="button" class="group block w-full text-left" aria-label="Put ${c.name} on the wall">
-              <span class="block aspect-[3/4] w-full rounded-sm transition-transform duration-300 group-hover:-translate-y-1" style="background:${c.hex};box-shadow:inset 0 0 0 1px #0000000f"></span>
-              <span class="mt-3 block text-title font-semibold">${c.name}</span>
-              <span class="block text-caption text-soft">No. ${c.no}, LRV ${c.lrv}</span>
-              <span class="mt-2 block text-small text-soft">${s}</span>
+            <span class="sun" aria-hidden="true"></span>
+            <button type="button" aria-label="Put ${c.name} on the wall. ${s}">
+              <span class="name tight block text-[clamp(34px,3.1vw,54px)] leading-[0.9] tracking-[-0.025em]">${c.name}</span>
+              <span class="mt-3 block max-w-[30ch] lg:min-h-[96px]">${s}</span>
+              <span class="mt-2 block text-small font-medium">Number ${c.no}. Bounces back ${c.lrv}\u00a0percent.</span>
             </button>`;
           li.querySelector("button").addEventListener("click", () => {
             room.value = s;
-            const go = () => mixFrom(s);
-            if (scrollY > 40) {
-              scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-              setTimeout(go, reduce ? 0 : 520);
-            } else go();
+            pick(s);
           });
           list.appendChild(li);
+          return { el: li, c, sun: li.querySelector(".sun"), words: li.querySelector(".name") };
         });
 
-        /* ---------- Start ---------- */
-        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });
-        if (window.Motion && !reduce) {
-          root.classList.add("hl-motion");
-          Motion.inView(
-            "[data-reveal]",
-            (el) => {
-              Motion.animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: (Number(el.dataset.reveal) || 0) * 0.07 });
-            },
-            { amount: 0.15 }
-          );
+        /* ---------- Both sizes at one scale ---------- */
+        // A gallon does 400 sq ft a coat, so 200 sq ft in two. That is the painted field; the patch is 2 by 2 ft.
+        function scale() {
+          const g = $("#gallon");
+          const side = 2 * Math.sqrt((g.clientWidth * g.clientHeight) / 200);
+          $("#patch").style.cssText = `width:${side.toFixed(1)}px;height:${side.toFixed(1)}px`;
         }
 
-        const params = new URLSearchParams(location.search);
-        if (params.get("room")) room.value = params.get("room").slice(0, 160);
+        /* ---------- Start ---------- */
+        if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 2 } });
 
+        // The counter is set twice, once for shade and once for sun; the patch decides which you read.
+        turnedTop = turned.querySelector(".turn").cloneNode(true);
+        turnedTop.setAttribute("aria-hidden", "true");
+        turnedTop.inert = true;
+        turnedTop.className = "pointer-events-none absolute inset-0 bg-paint text-ink";
+        turnedTop.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+        turned.appendChild(turnedTop);
+
+        const params = new URLSearchParams(location.search);
+        if (params.has("room")) room.value = params.get("room").slice(0, 160);
+        
+        // Start on bare primer, then roll the first color on and let the day run up to half past five.
+        const first = mix(room.value.trim());
+        const start = params.has("t") ? clamp(Number(params.get("t")) || 17.5, T0, T1) : findSun(first.face, 17.5);
+        current = { ...first, L: 0.94, C: 0.02, lin: linOf(0.94, 0.02, first.h) };
         size();
-        // Start on bare primer, then roll the first color on.
-        current = { hex: "#ebe7df", ink: DARK };
-        setInk(current);
-        draw(performance.now());
-        const first = room.value.trim();
-        setTimeout(() => mixFrom(first, { announce: false }), reduce ? 0 : 650);
+        chosen = first;
+        dress(first);
+        if (!first.inkDark) root.style.setProperty("--ink", hexOf(linOf(0.2, 0.05, first.h)));
+        show(first);
+        hour = reduce ? start : Math.max(T0, start - 5);
+        day.value = start;
+        setHour(hour);
+        showDay();
+        scale();
+        setTimeout(() => {
+          mixFrom(room.value.trim(), { announce: false });
+          runTo(start, 900, 2200);
+        }, reduce ? 0 : 500);
 
         let rt;
-        new ResizeObserver(() => {
+        const refit = () => {
           clearTimeout(rt);
           rt = setTimeout(() => {
             size();
             if (roll) roll.bands = bands(roll.to);
-            else draw(performance.now());
+            redraw();
+            showDay();
+            scale();
+            sunlight();
           }, 60);
-        }).observe(wall);
-        document.fonts?.ready.then(() => {
-          size();
-          draw(performance.now());
-        });
+        };
+        const ro = new ResizeObserver(refit);
+        ro.observe(wall);
+        ro.observe(turned);
+        ro.observe($("#gallon"));
+        ro.observe($("#reads"));
+        // The six walls open under the pointer, so keep the band of sun lined up while they move.
+        const wo = new ResizeObserver(() => sunlight());
+        for (const w of weeks) wo.observe(w.el);
+        document.fonts?.ready.then(refit);
 
-        window.Transom = { mix, mixFrom };
+        window.Transom = { mix, mixFrom, setHour, sunHours, shadeLevel, under, hexOf };
       })();
     </script>
   </body>

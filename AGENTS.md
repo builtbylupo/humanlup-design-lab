@@ -32,7 +32,7 @@ Then open http://localhost:8000/showcase/. Any piece also opens straight from di
 python3 _tools/check.py
 ```
 
-It reads only the files git tracks and fails on a missing `lang`, title, viewport tag or alt text, a local link to a file that is not there, a piece or lab with no README row or no showcase row, or a showcase row with no screenshot. It needs nothing installed.
+It reads only the files git tracks and fails on a missing `lang`, title, viewport tag or alt text, a local link to a file that is not there, a piece or lab with no README row or no showcase row, a showcase row with no screenshot, or a lab with a cream, tan, brown or orange ground. It needs nothing installed.
 
 Then open what you changed in a real browser at 390 and 1440 wide. Look for sideways scroll, console errors, text you cannot read on its background, and buttons smaller than 44 px.
 
@@ -54,7 +54,7 @@ Commit messages, PR bodies and captions in plain English, short sentences. Say w
 
 New work goes here. Do all of it in the lab's own pull request.
 
-1. Make `labs/NN-name/` with `index.html`, `SKILL.md`, `PROMPT.md`, `preview.jpg` (1440 by 900) and `card.jpg` (1080 by 1350). Use the next free number.
+1. Make `labs/NN-name/` with `index.html`, `SKILL.md`, `PROMPT.md`, `preview.jpg` (1440 by 900) and `card.jpg` (1080 by 1350). Use the next free number. Pick the ground color with the "Color for labs" rules in `DESIGN.md` and add your row to its table.
 2. Copy `preview.jpg` to `showcase/shots/NN-name.jpg`.
 3. Add a row to the README table and a `"labs/NN-name"` row to `PIECES` in `showcase/build.py`.
 4. Run `python3 showcase/build.py`, then `python3 _tools/meta.py https://humanlup-design-lab.vercel.app`.

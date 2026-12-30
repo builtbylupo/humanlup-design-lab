@@ -2,21 +2,26 @@
 
 ## Minimal
 
-Use the season-weight skill to set a board of seasonal items whose weight and color ripen as you drag through the year.
+Use the season-quilt skill to turn a list of seasonal items into a full-bleed quilt of flat color that reflows as you slide through the year.
 
 ## Recreate
 
-Build a one-page site for Pomelo Row, a made-up weekly produce box from San Diego County that packs only what is peaking, as one HTML file with no build step: Tailwind v4 browser build, Lucide icons, Motion, a 12-column grid (8 on tablet, 4 on phone) with a G key that toggles a column overlay.
+Build a one-page site for Pomelo Row, a made-up weekly produce box from San Diego County that packs only what is in season, as one HTML file with no build step: Tailwind v4 browser build, Lucide icons, Motion, a 12-column grid (8 on tablet, 4 on phone) with a G key that toggles a column overlay.
 
-- Faces: Big Shoulders Display (variable weight 100 to 900) for the board and headings, Figtree for text. Paper `#f3ecdf`, ink `#1f1c17`, leaf green `#28563a` for buttons, pomelo pink `#f1b9ab` for the slider thumb.
-- Hero: "Only what's peaking." with "A box of San Diego County produce, packed every Thursday with whatever is at its best that week. If it isn't peaking, it waits." and a one-line note for the month. Under it a month rail: a range input with a 44 px pink thumb over twelve month buttons, one per desktop column. On phones, letter ticks and Previous and Next buttons.
-- The board, the page's one grid break: 34 produce names (Pomelos, Navels, Tangerines, Cherimoyas, Kale ... Pomegranates, Persimmons), ordered by when they peak, in columns ruled by hairlines, sized so "Reed avocados" fits a column at full weight. Each name has its own produce color.
-- Ripeness: out 0, last call 0.34, just in 0.46, in season 0.66, peak 1, blended between months with smoothstep. Each name gets `--r`; CSS sets `font-weight: calc(100 + 800 * var(--r))` and mixes its color with a faint paper tone.
-- The moment: on load the year turns from January to this month in about four seconds. Dragging follows the hand; buttons and arrow keys tween with Motion.
-- Below: "At the stand in December" with a count line and the items grouped by At its peak, Just in, In season, Last call; "How to pick them" with up to six items, each with Pick, Keep and Eat, rows aligned with subgrid; "Two sizes. Packed Thursday morning." with Half box $32 and Full box $54; "Thursday, three to seven." with the stand address, porch drop, Saturday hours and phone.
+- Direction: the board is the orchard. Take the attitude of 1930s citrus crate labels, flat loud color you can spot across a market. No aging, no drawings, no rounded corners, no shadows, no browns, no orange (Valencias are lime-yellow, tangerines and persimmons coral).
+- Color: rind `#ddeb8a` ground, deep leaf `#06291a` ink, pomelo flesh `#ff8fa6` accent, white. Each of the 34 items has its own vivid color. Text on a block is leaf or white, whichever reads better, 4.5 to 1 or more.
+- Type: Big Shoulders Display 900 in capitals for everything large, Inter for text.
+- Header: flush blocks. Pink name block on the left, ink "Start a box" block on the right.
+- Hero: "Only what's in season." on one line, with "A box of San Diego County produce, packed every Thursday with what's in season that week. Slide through the year. The closer to its peak, the bigger the name."
+- Month rail: full bleed, sticky for the whole page. Twelve months on ink, the current one on a pink block that slides. A real range input does the work.
+- The moment: 34 names fill the window edge to edge as a treemap with a fixed order. The closer to its peak, the bigger the block, with the name stretched to fill it. Out of season it is one thin line of type on the ground, and on a phone it leaves the board. On load the year turns once from January to this month. Dragging the rail or the quilt reflows it with no gap and no overlap. A phone gets its own arrangement: two narrow stacks over one wide one.
+- "At the stand in December": centered, then one color panel per status, each a single big sentence with heavy names and light words ("Brussels, Kale and Cilantro are at their peak", "Last call for Pomegranates and Persimmons"). No labels above.
+- "How to pick them": up to eight color strips, one open at a time, with Pick set large and Keep and Eat under it.
+- "Two sizes. Packed Thursday morning.": Half box $32 and Full box $54, side by side at 32 to 54, each over a stack of color bars showing what goes in this month. Half is six to eight kinds. Full is everything edible in season, up to fourteen. Pressing a button turns the line above it into the confirmation.
+- "Thursday, three to seven.": set to the full width on pink, over four uneven panels for the address, porch drop, Saturday hours and phone.
 - Footer: only "Built by Lupo" linked to https://humanlup.com.
-- Reduced motion: no intro and no tween. Controls 44 px or more.
+- Reduced motion: no intro and no easing. Controls 44 px or more.
 
 ## Remix
 
-Keep the mechanism (a board of names in one variable face, each name's weight and color driven by where it sits in a repeating window, blended between steps, with a readable text twin below), and change the subject. Ideas: a flower farm's cutting calendar by week; a fish counter where species thicken by season and moon; a café menu that ripens through the hours of a day; a ski area whose runs fill in by snow depth. Pick a new made-up brand, a different variable face (a width axis instead of weight works too) and its own palette.
+Keep the mechanism (a fixed-order treemap, sizes driven by where each name sits in a repeating window, type stretched to fill, a readable text twin below) and change the subject. Ideas: a flower farm's cutting calendar by week; a fish counter by season and moon; a café menu through the hours of a day; ski runs by snow depth. Pick a new made-up brand, a different display face and its own palette, and search again for which name goes in which cell.

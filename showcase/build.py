@@ -36,10 +36,12 @@ PIECES = [  # folder, title, ground, ink, title color, caption
  ("029-oclock","O’clock","#efeadd","#1b2fc4","#1b2fc4","A clock you count. Bumps are the hour, the dot is the minute."),
  ("030-nosy","Nosy","#edeae3","#191714","#c2410c","A page full of little guys that watch your cursor. Sit still and they drift off."),
  ("031-fold","Fold","#dfe3e0","#111512","#0d6e4b","A sheet of paper. Drag it and it folds, and it keeps the creases."),
- ("labs/48-halden","Halden","#ebe7df","#1f1e1c","#7a3420","Felt panels for rooms that echo. The headline rings until you hang six."),
- ("labs/49-transom","Transom","#f3efe7","#1d1b18","#a8401c","Describe the room and it mixes one paint, then rolls it on the wall."),
- ("labs/50-pewter-street","Pewter Street","#efe5d6","#21150e","#9c4a1c","Pull a shot and the espresso pours down the page."),
- ("labs/51-pomelo-row","Pomelo Row","#f4ecdf","#201c17","#1f5a3a","Drag through the year. Each name gets heavier as it comes into season."),
+ ("labs/48-halden","Halden","#0046cf","#ffffff","#ffe600","Clap once and hear the echo. Hang six felt panels and clap again."),
+ ("labs/49-transom","Transom","#ff72b6","#24000f","#5c0034","Drag the sun across the wall. Same paint, all day long."),
+ ("labs/50-pewter-street","Pewter Street","#c6cdd8","#160a2e","#c4002a","Pull a shot. Sour pours yellow, sweet pours cherry, bitter pours violet."),
+ ("labs/51-pomelo-row","Pomelo Row","#ddeb8a","#06291a","#0c6b3c","Drag through the year. The closer to its peak, the bigger the block."),
+ ("labs/52-poorwill","Poorwill","#00524f","#ffffff","#fff27a","One night on a sleeper train. Scroll from the platform to sunrise."),
+ ("labs/53-mirrell","Mirrell","#b391ff","#0b0a10","#3a1596","Pick a scent and it floods the whole room."),
 ]
 def lum(h):
     h=h.lstrip('#'); r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]

@@ -68,10 +68,12 @@ For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and
 | 29 | O'clock | A clock you count. Bumps are the hour, the dot is the minute. |
 | 30 | Nosy | A page full of little guys that watch your cursor. Sit still and they drift off. |
 | 31 | Fold | A sheet of paper. Drag it and it folds, and it keeps the creases. |
-| 48 | Halden | Felt panels for rooms that echo. The headline rings until you hang six. |
-| 49 | Transom | Describe the room and it mixes one paint, then rolls it on the wall. |
-| 50 | Pewter Street | Pull a shot and the espresso pours down the page. |
-| 51 | Pomelo Row | Drag through the year. Each name gets heavier as it comes into season. |
+| 48 | Halden | Clap once and hear the echo. Hang six felt panels and clap again. |
+| 49 | Transom | Drag the sun across the wall. Same paint, all day long. |
+| 50 | Pewter Street | Pull a shot. Sour pours yellow, sweet pours cherry, bitter pours violet. |
+| 51 | Pomelo Row | Drag through the year. The closer to its peak, the bigger the block. |
+| 52 | Poorwill | One night on a sleeper train. Scroll from the platform to sunrise. |
+| 53 | Mirrell | Pick a scent and it floods the whole room. |
 
 The numbers skip on purpose. 01 and 22 are private, and 32 to 47 are not in this repo.
 
