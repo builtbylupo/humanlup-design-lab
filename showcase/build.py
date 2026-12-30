@@ -57,7 +57,7 @@ dev,proj=[],[]
 for slug,title,g,i,a,cap in PIECES:
     assert cr(g,i)>=7,(slug,'ink',cr(g,i)); assert cr(g,a)>=3,(slug,'title',round(cr(g,a),2))
     name=slug.split('/')[-1]; nn=str(int(name.split('-')[0])).zfill(2); shot=os.path.join(here,'shots',name+'.jpg'); assert os.path.exists(shot),shot
-    base=dict(nn=nn,title=title,g=g,i=i,a=a,cap=cap)
+    base=dict(nn=nn,folder=slug,title=title,g=g,i=i,a=a,cap=cap)
     dev.append(dict(base,img='shots/'+name+'.jpg',href='../'+slug+'/index.html'))
     proj.append(dict(base,img=small(shot,720,58)))
 def emit(name,data,links):

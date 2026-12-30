@@ -82,6 +82,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grid i{font-style:normal;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
 .grid [aria-current=true] img{box-shadow:0 0 0 3px var(--a)}
 .end{text-align:center;padding:0 16px 28px;font-size:14px;color:var(--soft)}
+/* hidden panel: hold the number, or press N, to leave a request for the next run */
+.num{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:default}
+#ask{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:28px;border:0;border-radius:16px;background:#fff;color:#151515;font:400 16px/1.5 Inter,system-ui,sans-serif;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+#ask::backdrop{background:rgba(0,0,0,.45)}
+#ask :focus-visible{outline-color:#2f6bff}
+#ask h2{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 16px}
+.picks button{min-height:48px;padding:0 12px;border-radius:8px;border:1.5px solid #cfd3da;font-weight:600;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.picks button:hover{border-color:#151515}
+.picks [aria-pressed=true]{background:#2450d8;border-color:#2450d8;color:#fff}
+#ask label{display:block;font-weight:600}
+#ask textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid #8a909b;border-radius:8px;font:inherit;color:inherit;background:#fff;resize:vertical}
+#ask .acts{display:flex;gap:8px;margin-top:20px}
+#ask .acts button{min-height:48px;padding:0 18px;border-radius:8px;font-weight:600;white-space:nowrap}
+#ask .send{flex:1;background:#151515;color:#fff}
+#ask .send:disabled{background:#e6e8ec;color:#5d6470;cursor:default}
+#ask .hint{margin-top:12px;font-size:14px;color:#565c67}
 .ck{height:12px;background:conic-gradient(var(--i) 25%,var(--g) 0 50%,var(--i) 0 75%,var(--g) 0) 0 0/24px 24px}
 
 @media (max-width:767px){
@@ -127,6 +144,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 <p class="end">Built by Lupo</p>
 <div class="ck"></div>
+<dialog id="ask" aria-labelledby="askT">
+  <h2 id="askT"></h2>
+  <div class="picks" id="picks" role="group" aria-label="What to do">
+    <button type="button" aria-pressed="false">Less noise</button>
+    <button type="button" aria-pressed="false">Better branding</button>
+    <button type="button" aria-pressed="false">Easier to use</button>
+    <button type="button" aria-pressed="false">Design polish</button>
+    <button type="button" aria-pressed="false">Test and fix</button>
+    <button type="button" aria-pressed="false">Something new</button>
+  </div>
+  <label for="note">Anything else?</label>
+  <textarea id="note" rows="3" maxlength="1200"></textarea>
+  <div class="acts"><button type="button" class="send" id="send" disabled>Send it</button><button type="button" id="nope">Cancel</button></div>
+  <p class="hint">GitHub opens with this filled in. Press Create there. It is public.</p>
+</dialog>
 <script>
 const D=/*DATA*/;
 const LINKS=/*LINKS*/;
@@ -164,11 +196,34 @@ function show(k,dir,quiet){
   const nx=D[(k+1)%D.length]; new Image().src=nx.img;
 }
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>show(cur+ +b.dataset.go,+b.dataset.go)));
-addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') show(cur+1,1); if(e.key==='ArrowLeft') show(cur-1,-1); });
+addEventListener('keydown',e=>{ if(e.target.closest('input,textarea,dialog')) return; if(e.key==='ArrowRight') show(cur+1,1); if(e.key==='ArrowLeft') show(cur-1,-1); });
 grid.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const k=+b.dataset.k; show(k,k>cur?1:-1); scrollTo({top:0,behavior:calm?'auto':'smooth'}); });
 let x0=null; shot.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 shot.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40){ e.preventDefault(); show(cur+(dx<0?1:-1),dx<0?1:-1); } });
 addEventListener('resize',fit);
+
+// Hidden panel. Hold the big number for half a second, or press N. It fills in a GitHub issue that
+// the next run reads with _tools/queue.py. Only requests from the repo's owner are ever acted on.
+const ask=$('ask'), picks=[...$('picks').children], note=$('note'), send=$('send');
+const ready=()=>{ send.disabled=!picks.some(b=>b.getAttribute('aria-pressed')==='true')&&!note.value.trim(); };
+function openAsk(){ if(ask.open) return; $('askT').textContent=`What should the next run do to ${D[cur].title}?`; picks.forEach(b=>b.setAttribute('aria-pressed','false')); note.value=''; ready(); outside=false; ask.showModal(); }
+picks.forEach(b=>b.addEventListener('click',()=>{ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); ready(); }));
+note.addEventListener('input',ready);
+$('nope').addEventListener('click',()=>ask.close());
+// Close on a press outside, but only one that starts there: lifting the finger that opened the panel does not count.
+let outside=false; ask.addEventListener('pointerdown',e=>{ const r=ask.getBoundingClientRect(); outside=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom; });
+ask.addEventListener('click',e=>{ if(e.target===ask&&outside) ask.close(); outside=false; });
+send.addEventListener('click',()=>{
+  const d=D[cur], todo=picks.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent.toLowerCase()).join(', ');
+  const body=`Lab: ${d.folder}\nDo: ${todo||'see note'}\nNote: ${note.value.trim()||'none'}\n\nSent from the showcase.`;
+  window.open('https://github.com/builtbylupo/humanlup-design-lab/issues/new?title='+encodeURIComponent(`[next run] ${d.title}: ${todo||'see note'}`)+'&body='+encodeURIComponent(body),'_blank','noopener');
+  ask.close();
+});
+let hold=0; const letGo=()=>clearTimeout(hold), big=n.parentElement;
+big.addEventListener('pointerdown',()=>{ letGo(); hold=setTimeout(openAsk,500); });
+['pointerup','pointerleave','pointercancel'].forEach(k=>big.addEventListener(k,letGo));
+big.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{ if((e.key==='n'||e.key==='N')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest('input,textarea,dialog')){ e.preventDefault(); openAsk(); } });
 const want=D.findIndex(d=>'#'+d.nn===location.hash);
 show(want>=0?want:D.findIndex(d=>d.nn==='24'),1,true);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
