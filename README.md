@@ -33,7 +33,7 @@ python3 _tools/check.py
 
 It looks for broken local links, missing alt text, pages without a language or viewport tag, and pieces missing from this README or the showcase. It prints PASS or a list of what to fix. Standard Python, nothing to install.
 
-For agents working here: `AGENTS.md` has the rules. `DESIGN.md` has the look and where the colors live.
+For agents working here: `RUN.md` is the prompt for the next run. `AGENTS.md` has the rules. `DESIGN.md` has the look and where the colors live.
 
 ## The pieces
 

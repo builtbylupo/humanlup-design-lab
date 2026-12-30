@@ -4,7 +4,7 @@
 
 Two layers.
 
-**The pieces are loud and different.** Every piece is a made-up brand with its own palette, its own pair of Google fonts and one moment worth recording: a drag, a key, a slider. No two pieces share a palette or a face on purpose. The rule is one idea per page, real content (no lorem), and type that does the work instead of pictures.
+**The pieces are different from each other.** Every piece is a made-up brand with its own color, its own object and one moment worth recording: a drag, a key, a slider. The older root pieces each have their own pair of Google fonts. Labs use Inter and Instrument Sans, so the object does the talking. The rule is one idea per page, real content (no lorem), and type that does the work instead of pictures.
 
 **The frame is quiet and the same.** The showcase, the social cards and the clip outro are HumanLup's, and they stay plain so the pieces stand out: the piece's own ground and ink, its accent only on the big title, Archivo wide and heavy for the title and the number, Inter for everything else, a thin line and a checker strip. The favicon is a white line mark on `#151515`.
 
@@ -14,9 +14,10 @@ Cream paper with a rust accent is the most common "an AI made this" look of 2026
 
 - No cream, beige, tan, brown, rust or orange for a ground, a card or a brand color. `_tools/check.py` fails on it. Real oranges in a produce list are fine.
 - Not the next cliche either: a near-black page with one acid accent, or a purple gradient.
-- Color covers whole surfaces, from the hero to the footer. A gray page with one bright button does not count.
+- Keep it quiet. White or a very light cool gray is the usual ground, and the color sits in the one object the page is about. At most one full color ground per page. (Changed December 30, 2026: Labs 48 to 53 put full color and giant type in every section, and Lupo called them "really noisy".) The limits are in `RUN.md`.
+- Two typefaces in a lab at most: Inter, and Instrument Sans bold for headings.
 - Start from something real outside of websites (a building, a film, a textile, a poster, a study) and name it in `SKILL.md`.
-- Look at the last four labs below. Pick a ground from a color family none of them used. Add your row.
+- Look at the last four labs below. Do not repeat their layout or their main color. Add your row.
 
 | Lab | Ground it opens on | Where the color comes from |
 |---|---|---|
