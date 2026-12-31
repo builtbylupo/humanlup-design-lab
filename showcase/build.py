@@ -28,7 +28,7 @@ PIECES = [  # folder, title, ground, ink, title color, caption
  ("020-your-line-first","Your Line","#ffffff","#111111","#111111","Draw one line and the headline moves out of its way."),
  ("021-lets-talk","Let’s Talk","#111211","#f2f2ee","#86e39a","A contact page with no form. Change three sentences and it writes the email."),
  ("023-call-sheet","Call Sheet","#e5e1d8","#17181a","#17181a","A call sheet for a prompt. Fill five lines."),
- ("024-you-need-both","Grow","#ffffff","#151515","#2f6bff","Love how the flowers turned out. Thought it was a good idea for a creative studio."),
+ ("024-you-need-both","Grow","#ffffff","#151515","#2563eb","A fictional creative studio where ideas grow into brands."),
  ("025-eight-at-a-time","Eight","#f6f2ea","#1a1a1a","#2552d0","A style guide where every box sits on an 8 px line."),
  ("026-any-color","Any Color","#F8F8F8","#0A0A0A","#E04F26","Every dot is a different color at the same lightness. Type on it."),
  ("027-one-card","One Card","#f1efea","#151515","#b3541c","One social card that holds at any shape. Drag the corner."),

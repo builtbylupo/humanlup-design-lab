@@ -67,7 +67,7 @@ One card per piece, 3200 × 1800. Captions are drafts in my voice. Change anythi
 
 **Lab 23, Call Sheet.** A call sheet for a prompt. Fill five lines and it comes out the side.
 
-**Lab 24, Grow.** Love how the flowers turned out, thought it was a good idea for a creative studio. Fable 5.2 did really well with the animation on this.
+**Lab 24, Grow.** A fictional creative studio where ideas grow into brands. Change the balance between order and wild, or plant another flower.
 
 **Lab 25, Eight.** A style guide where every box sits on an 8 px line, and the page checks itself. Pull a handle and the button grows one square at a time.
 
