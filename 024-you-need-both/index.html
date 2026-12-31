@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What if a brand could grow? · HumanLup</title>
+<title>Grow · Creative studio</title>
 <!-- humanlup:meta -->
 <!-- HumanLup Design Lab 24 · Anthony Lupo · humanlup.com · X @humanlup · IG humanlup.ai · anthony@humanlup.com -->
 <meta name="author" content="Anthony Lupo">
@@ -15,19 +15,19 @@
 <link rel="me" href="https://www.instagram.com/humanlup.ai">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanLup Design Lab 24">
-<meta property="og:title" content="What if a brand could grow? · HumanLup">
-<meta property="og:description" content="A concept for a creative studio. Eight colors, three typefaces and more flowers than it needs.">
+<meta property="og:title" content="Grow · Creative studio">
+<meta property="og:description" content="A creative studio for ideas, identities and digital things.">
 <meta property="og:image" content="https://humanlup-design-lab.vercel.app/024-you-need-both/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@humanlup">
 <meta name="twitter:creator" content="@humanlup">
-<meta name="twitter:title" content="What if a brand could grow? · HumanLup">
-<meta name="twitter:description" content="A concept for a creative studio. Eight colors, three typefaces and more flowers than it needs.">
+<meta name="twitter:title" content="Grow · Creative studio">
+<meta name="twitter:description" content="A creative studio for ideas, identities and digital things.">
 <meta name="twitter:image" content="https://humanlup-design-lab.vercel.app/024-you-need-both/preview.jpg">
 <link rel="canonical" href="https://humanlup-design-lab.vercel.app/024-you-need-both/">
 <meta property="og:url" content="https://humanlup-design-lab.vercel.app/024-you-need-both/">
 <!-- /humanlup:meta -->
-<meta name="description" content="A concept for a creative studio. Eight colors, three typefaces and more flowers than it needs.">
+<meta name="description" content="A creative studio for ideas, identities and digital things.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -153,6 +153,23 @@ footer code{font:400 14px/1.4 var(--mono)}
 .strip{height:12px;background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/24px 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
+.nav{border-color:transparent}
+.nav b{font-size:15px;letter-spacing:-.04em;color:var(--blue)}
+.nav .mono{font-family:var(--body);font-size:15px}
+.hero{min-height:max(100vh,760px);border-color:var(--blue)}
+.heroText{grid-column:1/8}
+h1{font-size:clamp(72px,12vw,172px);line-height:.9;letter-spacing:-.075em;color:var(--blue)}
+.lede{max-width:18em;font-size:clamp(20px,2vw,27px);line-height:1.3;color:var(--ink)}
+.dial{margin-top:42px}
+.say,.hint{font-size:15px}
+.stops button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.studio{padding:100px 0}
+.studio h2{grid-column:1/7;max-width:10em;color:var(--blue)}
+.studio p{grid-column:8/13;max-width:24em;font-size:20px;line-height:1.5}
+footer{margin-top:0}
+footer .wrap{border-color:var(--blue)}
+.strip{background:var(--blue)}
+
 @media (max-width:860px){
   :root{--gap:16px}
   .wrap{padding:0 16px}
@@ -174,6 +191,12 @@ footer code{font:400 14px/1.4 var(--mono)}
   #rest .b{margin-top:56px}
   .voice div{grid-template-columns:1fr;gap:6px}
   footer{margin-top:88px}
+  .hero{min-height:0}
+  .heroText{padding-bottom:8px}
+  .studio{padding:72px 0}
+  .studio h2,.studio p{grid-column:1/-1}
+  .studio p{margin-top:24px}
+  footer{margin-top:0}
 }
 </style>
 </head>
@@ -182,9 +205,9 @@ footer code{font:400 14px/1.4 var(--mono)}
 
 <header class="nav">
   <div class="wrap">
-    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="28" height="28" rx="2" fill="#18181b"/><rect x="16" y="16" width="28" height="28" rx="14" stroke="#18181b" stroke-width="2.5"/></svg>
-    <b>HumanLup</b>
-    <span class="mono">brand system</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c1.8-3 5.4-.9 4.5 2.4C19.8 4.5 22 8.2 19 10c3 1.8.8 5.5-2.5 4.6.9 3.3-2.7 5.4-4.5 2.4-1.8 3-5.4.9-4.5-2.4C4.2 15.5 2 11.8 5 10 2 8.2 4.2 4.5 7.5 5.4 6.6 2.1 10.2 0 12 3Z" fill="#2563EB"/><path d="M12 18v4" stroke="#2563EB" stroke-width="2"/></svg>
+    <b>grow.</b>
+    <span class="mono">Creative studio</span>
     <div class="navdial" id="navdial">
       <label for="r2">Texture</label>
       <input id="r2" type="range" min="0" max="100" step="1" value="50" tabindex="-1">
@@ -196,112 +219,39 @@ footer code{font:400 14px/1.4 var(--mono)}
 <div class="wrap"><div id="gridref"></div></div>
 
 <section class="hero" id="top">
-  <div class="bed" data-bed="hero" data-n="13" data-nm="6" data-s="1.5" data-avoid="heroText"></div>
+  <div class="bed" data-bed="hero" data-n="13" data-nm="6" data-s="1.5" data-pal="6" data-avoid="heroText"></div>
   <div class="wrap"><div class="row">
     <div class="heroText" id="heroText">
-      <h1><span>What if a brand</span><span>could grow?</span></h1>
-      <p class="lede">A concept for a creative studio, made on a slow afternoon. It has eight colors, three typefaces and more flowers than it needs.</p>
+      <h1>Grow.</h1>
+      <p class="lede">A creative studio for ideas, identities and digital things.</p>
       <div class="dial">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect id="lgA" x="4" y="4" width="28" height="28" rx="2" fill="#18181b"/><rect id="lgB" x="16" y="16" width="28" height="28" rx="14" stroke="#18181b" stroke-width="2.5"/></svg>
         <div>
           <label class="sr" for="r1">How much texture, from all structure to all texture</label>
           <input id="r1" type="range" min="0" max="100" step="1" value="50">
           <div class="stops">
-            <button type="button" data-t="0">Cold</button>
+            <button type="button" data-t="0">Order</button>
             <button type="button" data-t="50">Both</button>
-            <button type="button" data-t="100">Chaos</button>
+            <button type="button" data-t="100">Wild</button>
           </div>
         </div>
         <p class="say" id="say" aria-live="polite"></p>
-        <p class="hint"><span>Click the grid to plant one more.</span><button type="button" class="text" id="plant">Plant one</button></p>
+        <p class="hint"><button type="button" class="text" id="plant">Plant a flower</button></p>
       </div>
     </div>
   </div></div>
 </section>
 
-<section class="sec wrap" id="colors"><div class="row">
-  <div class="copy">
-    <p class="num">Colors</p>
-    <h2>Eight colors, warm to cool</h2>
-    <p class="intro">Each color is one plant. Click a color to copy its hex.</p>
-    <ul class="sws" id="sws">
-      <li><button class="sw" type="button" data-hex="#C13820" style="--c:var(--red)"><i></i><b>Red</b><small>Alerts, warmth accent</small><code>#C13820</code></button></li>
-      <li><button class="sw" type="button" data-hex="#E5AE63" style="--c:var(--amber)"><i></i><b>Amber</b><small>Warnings, highlights</small><code>#E5AE63</code></button></li>
-      <li><button class="sw" type="button" data-hex="#E8D44D" style="--c:var(--yellow)"><i></i><b>Yellow</b><code>#E8D44D</code></button></li>
-      <li><button class="sw" type="button" data-hex="#D5EBB6" style="--c:var(--sage)"><i></i><b>Sage</b><small>Success, natural accent</small><code>#D5EBB6</code></button></li>
-      <li><button class="sw" type="button" data-hex="#2B9E8F" style="--c:var(--teal)"><i></i><b>Teal</b><small>Secondary actions, data</small><code>#2B9E8F</code></button></li>
-      <li><button class="sw" type="button" data-hex="#A0C8DB" style="--c:var(--softblue)"><i></i><b>Soft Blue</b><small>Backgrounds, surfaces</small><code>#A0C8DB</code></button></li>
-      <li><button class="sw" type="button" data-hex="#2563EB" style="--c:var(--blue)"><i></i><b>Blue</b><small>Primary actions, links</small><code>#2563EB</code></button></li>
-      <li><button class="sw" type="button" data-hex="#1D4ED8" style="--c:var(--bluedeep)"><i></i><b>Blue Deep</b><code>#1D4ED8</code></button></li>
-    </ul>
-  </div>
-  <div class="bed" data-bed="colors" data-pal="0,1,2,3,4,5,6,7" data-order data-s="1.3"></div>
-</div></section>
-
-<section class="sec wrap" id="type"><div class="row">
-  <div class="copy">
-    <p class="num">Type</p>
-    <h2>Three typefaces, three jobs</h2>
-    <div class="faces">
-      <div class="face f1"><div class="big">Poppins</div><p>Headings. Weights 400 to 800.</p></div>
-      <div class="face f2"><div class="big">Inter</div><p>Body and interface text. Weights 400 to 600.</p></div>
-      <div class="face f3"><div class="big">IBM Plex Mono</div><p>Code, data and tokens. Weights 400 and 500.</p></div>
-    </div>
-  </div>
-  <div class="bed" data-bed="type" data-n="3" data-ink data-s="1.2"></div>
-</div></section>
-
-<section class="sec wrap" id="voice"><div class="row">
-  <div class="bed" data-bed="voice" data-pal="0,1,4,6" data-order data-s="1.25"></div>
-  <div class="copy">
-    <p class="num">Voice</p>
-    <h2>How it talks</h2>
-    <dl class="voice">
-      <div><dt>Direct</dt><dd>Start with what matters. Cut the preamble. Respect people's time and intelligence.</dd></div>
-      <div><dt>Transparent</dt><dd>Name the friction. Acknowledge trade-offs. Confidence comes from honesty, not polish.</dd></div>
-      <div><dt>Accessible</dt><dd>No jargon without a plain-English definition. Technical rigor, human delivery.</dd></div>
-      <div><dt>Warm</dt><dd>Serious about craft, never cold. The work is rigorous. The way we talk about it is not.</dd></div>
-    </dl>
-    <div class="pair">
-      <p class="no"><b>Avoid</b>"We leverage cutting-edge AI-powered solutions to synergize cross-functional creative workflows and unlock unprecedented value."</p>
-      <p><b>Use</b>"We build with AI. Not as a buzzword, as a material. The same way a carpenter uses a lathe."</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec wrap" id="rest"><div class="row">
-  <div class="a">
-    <p class="num">Icons</p>
-    <h2>Icons sit beside words</h2>
-    <p class="intro">Lucide, 1.5 px stroke, 24 px. An icon never carries the meaning alone.</p>
-    <ul class="icons">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>layers</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>palette</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>code</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/></svg>flower</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>leaf</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>grid</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>pen</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>terminal</li>
-    </ul>
-  </div>
-  <div class="b">
-    <h3>Five things to leave out</h3>
-    <ul class="out">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Grain, noise or turbulence overlays</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Equal-width column grids as the default</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>The same corner radius on everything</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>The generic card with a shadow</li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Purple as a primary or accent color</li>
-    </ul>
-  </div>
+<section class="studio wrap"><div class="row">
+  <h2>Good ideas need room to grow.</h2>
+  <p>From the first sketch to the final screen, we make thoughtful brands with a little life in them.</p>
 </div></section>
 </main>
 
 <footer>
   <div class="wrap"><div class="row">
-    <p class="l">@humanlup</p>
-    <p>Built by Lupo</p>
+    <p class="l"><b>grow.</b> Creative studio</p>
+    <p class="r">A fictional studio concept by HumanLup.</p>
   </div></div>
   <div class="strip" aria-hidden="true"></div>
 </footer>
@@ -317,7 +267,7 @@ const SP = [
   {hex:'#D5EBB6', n:3,  rho:1, L:4.2, W:3.2, d:2.5, c:'#2B9E8F', leafy:true, leaf:'#2B9E8F'},
   {hex:'#2B9E8F', n:6,  rho:1, L:4,   W:2.4, d:2.9, c:'#E8D44D'},
   {hex:'#A0C8DB', n:4,  rho:1, L:4,   W:4,   d:2.8, c:INK},
-  {hex:'#2563EB', n:7,  rho:1, L:4.4, W:1.8, d:3.1, c:'#E8D44D', ring:true},
+  {hex:'#2563EB', n:7,  rho:1, L:4.4, W:1.8, d:3.1, c:INK, ring:true},
   {hex:'#1D4ED8', n:9,  rho:2, L:3.6, W:1.4, d:2.9, c:'#E5AE63'}
 ];
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -439,7 +389,7 @@ function drawPlant(p, now, dens) {
     const cx = lerp(b[0] + l.side * (q / 2 + 2.5 * s), b[0] + Math.cos(ang) * len / 2, o), cy = lerp(b[1] - q / 2, b[1] + Math.sin(ang) * len / 2, o);
     rr(cx, cy, lerp(q - 2, len, o), lerp(q - 2, wd, o), ang * o, lerp(2 * s, wd / 2, o));
     if (p.ink) { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.5 * s; ctx.stroke(); }
-    else { ctx.fillStyle = sp.leaf || '#D5EBB6'; ctx.fill(); }
+    else { ctx.fillStyle = sp.leaf || '#cbdcff'; ctx.fill(); }
   }
   /* stem */
   ctx.globalCompositeOperation = 'source-over';
@@ -500,7 +450,7 @@ const lgA = document.getElementById('lgA'), lgB = document.getElementById('lgB')
 const SAY = [
   ['All structure.', 'A grid, squares and labels.'],
   ['Mostly structure.', 'The squares are starting to round off.'],
-  ['Both.', 'A straight skeleton with a round skin, the way the logo draws it: one square, one circle.'],
+  ['Both.', 'A little structure and a little wild.'],
   ['Mostly texture.', 'The stems are leaving the grid lines.'],
   ['All texture.', 'The grid is gone and nothing lines up.']
 ];
@@ -552,21 +502,6 @@ document.getElementById('plant').addEventListener('click', () => {
   const bed = beds.find(b => b.key === 'hero'); if (!bed || !bed.cand.length) return;
   const x = bed.cand[Math.floor(Math.random() * bed.cand.length)], room = bed.ground - bed.ceil(x);
   plantAt(bed, x, room * (.35 + Math.random() * .5));
-});
-
-/* copy a hex */
-document.getElementById('sws').addEventListener('click', ev => {
-  const b = ev.target.closest('.sw'); if (!b) return;
-  const code = b.querySelector('code'), hex = b.dataset.hex;
-  const done = () => { code.textContent = 'Copied'; clearTimeout(b._t); b._t = setTimeout(() => code.textContent = hex, 1300); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, fallback); else fallback();
-  function fallback() { const ta = document.createElement('textarea'); ta.value = hex; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
-});
-
-/* point at a color and its plant opens up */
-document.querySelectorAll('.sw').forEach((b, i) => {
-  const on = () => { hot = i; kick(); }, off = () => { if (hot === i) { hot = -1; kick(); } };
-  b.addEventListener('pointerenter', on); b.addEventListener('focus', on); b.addEventListener('pointerleave', off); b.addEventListener('blur', off);
 });
 
 const m = /t=(\d{1,3})/.exec(location.hash);

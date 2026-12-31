@@ -60,7 +60,7 @@ For agents working here: `RUN.md` is the prompt for the next run. `AGENTS.md` ha
 | 20 | Your Line | Draw one line and the headline moves out of its way. |
 | 21 | Let's Talk | A contact page with no form. Change three sentences and it writes the email. |
 | 23 | Call Sheet | A call sheet for a prompt. Fill five lines. |
-| 24 | Grow | What if a brand could grow? More flowers than it needs. |
+| 24 | Grow | A fictional creative studio where ideas grow into brands. |
 | 25 | Eight | A style guide where every box sits on an 8 px line. |
 | 26 | Any Color | Every dot is a different color at the same lightness. Type on it. |
 | 27 | One Card | One social card that holds at any shape. Drag the corner. |
